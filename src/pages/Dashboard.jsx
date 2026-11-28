@@ -3,8 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { Link } from 'react-router-dom';
 import { 
-  ShoppingBag, Loader2, TrendingDown, 
-  TrendingUp, ChevronRight, Calendar, FileText, MessageCircle, Wallet
+  ShoppingBag, Loader2, TrendingDown, Activity,
+  TrendingUp, ChevronRight, Calendar, MessageCircle, Wallet
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Legend
@@ -13,6 +13,7 @@ import RiyalSign from '../components/RiyalSign';
 import { getTotalRewardPoints, getTotalRewardValue } from '../utils/walletBalances';
 import { normalizeRewardRules } from '../utils/rewardPoints';
 import { buildPaymentReminderWhatsAppUrl, normalizePhoneKey } from '../utils/paymentReminderWhatsApp';
+import { calculateFinancialSummary } from '../utils/financialSummary';
 
 export default function Dashboard() {
   const [stats, setStats] = useState({
@@ -21,6 +22,7 @@ export default function Dashboard() {
     totalCashReceived: 0,
     totalDebt: 0,
     totalExpenses: 0,
+    deliveredDebt: 0,
     pendingOrders: 0,
     newOrders: 0,
     lateOrders: 0,
@@ -153,11 +155,20 @@ export default function Dashboard() {
             subscription_code: subscriptionsByPhone.get(normalizePhoneKey(order.phone)) || '',
           }));
 
+        const financialSummary = calculateFinancialSummary({
+          payments,
+          orders,
+          storeOrders,
+          expenses,
+          packageTransactions,
+        });
+
         setStats({
           totalOrders, totalExpenses,
           totalRevenue:      totalRevenue      + storeSalesAmount,
-          totalCashReceived: totalCashReceived + storePaidAmount,
-          totalDebt:         totalDebt         + storeDebtAmount,
+          totalCashReceived: financialSummary.collectedIncome,
+          totalDebt:         financialSummary.totalDebt,
+          deliveredDebt:     financialSummary.deliveredPrintDebt,
           totalWalletBalance, totalPointsBalance, totalPackageBalance, packagesTotal,
           pendingOrders, newOrders: newOrdersCount, lateOrders,
         });
@@ -210,7 +221,12 @@ export default function Dashboard() {
     </div>
   );
 
-  const realNetProfit = stats.totalCashReceived + (stats.packagesTotal || 0) - stats.totalExpenses;
+  const collectedNet = stats.totalCashReceived - stats.totalExpenses;
+  const expectedNet = collectedNet + stats.totalDebt;
+  const formatMoney = (value) => Number(value || 0).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 
   return (
     <div className="w-full max-w-none space-y-5 lg:space-y-6 pb-12 text-[#171717]">
@@ -219,70 +235,74 @@ export default function Dashboard() {
       <div className="flex items-center justify-between pt-2">
         <div>
           <h1 className="text-2xl font-black text-[#171717] tracking-tight">لوحة القيادة</h1>
-          <p className="text-sm text-[#171717]/50 mt-0.5">ملخص الأداء المالي والتشغيلي</p>
+          <p className="text-sm text-[#171717]/50 mt-0.5">{stats.totalOrders} طلب إجمالاً · {stats.newOrders} جديد</p>
         </div>
         <div className="text-3xl select-none">🚀</div>
       </div>
 
       {/* ── KPI Cards ── */}
       <div className="grid grid-cols-2 min-[430px]:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 2xl:gap-4">
-        {/* رصيد الباقات */}
-        <div className="min-h-[104px] bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl shadow-md shadow-amber-500/15 p-3 sm:p-4 flex flex-col justify-between gap-2">
+        {/* الدخل المحصل */}
+        <div className="min-h-[104px] bg-white rounded-xl border border-emerald-100 shadow-sm p-3 sm:p-4 flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-white/75">رصيد الباقات</span>
-            <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
-              <Wallet size={14} className="text-white"/>
+            <span className="text-[11px] font-bold text-emerald-700">الدخل المحصّل</span>
+            <div className="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
+              <TrendingUp size={14} className="text-emerald-600"/>
             </div>
           </div>
           <div>
-            <p className="text-xl sm:text-2xl font-black leading-none text-white break-words">{(stats.totalPackageBalance || 0).toLocaleString()}</p>
-            <span className="mt-1.5 block text-[10px] leading-tight text-white/65">ريال مشحون مسبقاً</span>
+            <p className="text-xl sm:text-2xl font-black leading-none text-[#171717] break-words">{formatMoney(stats.totalCashReceived)}</p>
+            <span className="mt-1.5 block text-[10px] leading-tight text-[#171717]/40">دفعات + متجر + باقات</span>
           </div>
         </div>
 
-        {/* المديونية */}
+        {/* المصروفات */}
         <div className="min-h-[104px] bg-white rounded-xl border border-red-100 shadow-sm p-3 sm:p-4 flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-red-400/90">المديونية</span>
+            <span className="text-[11px] font-bold text-red-500">المصروفات</span>
             <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center shrink-0">
               <TrendingDown size={14} className="text-red-400"/>
             </div>
           </div>
           <div>
-            <p className="text-xl sm:text-2xl font-black leading-none text-red-500 break-words">{stats.totalDebt.toLocaleString()}</p>
-            <span className="mt-1.5 block text-[10px] leading-tight text-red-400/70">ريال غير محصّل</span>
+            <p className="text-xl sm:text-2xl font-black leading-none text-red-500 break-words">{formatMoney(stats.totalExpenses)}</p>
+            <span className="mt-1.5 block text-[10px] leading-tight text-red-400/70">إجمالي الصرف المسجل</span>
           </div>
         </div>
 
-        {/* صافي الربح */}
-        <div className={`min-h-[104px] rounded-xl shadow-md p-3 sm:p-4 flex flex-col justify-between gap-2 ${realNetProfit >= 0 ? 'bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-emerald-500/15' : 'bg-gradient-to-br from-red-500 to-red-600 shadow-red-500/15'}`}>
+        {/* الصافي المحصل */}
+        <div className={`min-h-[104px] rounded-xl shadow-md p-3 sm:p-4 flex flex-col justify-between gap-2 ${collectedNet >= 0 ? 'bg-emerald-600 shadow-emerald-500/15' : 'bg-red-600 shadow-red-500/15'}`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-white/75">صافي الربح</span>
+            <span className="text-[11px] font-bold text-white/80">الصافي المحصّل</span>
             <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
-              <TrendingUp size={14} className="text-white"/>
+              <Activity size={14} className="text-white"/>
             </div>
           </div>
           <div>
-            <p className="text-xl sm:text-2xl font-black leading-none text-white break-words">{realNetProfit.toLocaleString()}</p>
-            <span className="mt-1.5 block text-[10px] leading-tight text-white/65">ريال (محصّل - مصروفات)</span>
+            <p className="text-xl sm:text-2xl font-black leading-none text-white break-words">{formatMoney(collectedNet)}</p>
+            <span className="mt-1.5 block text-[10px] leading-tight text-white/70">الدخل − المصروفات</span>
           </div>
         </div>
 
-        {[
-          { label: 'طلبات جديدة', value: stats.newOrders, color: 'text-[#E8B4BC]', bg: 'bg-[#E8B4BC]/8', icon: <ShoppingBag size={15}/>, iconColor: 'text-[#E8B4BC]' },
-          { label: 'مجموع الطلبات', value: stats.totalOrders, color: 'text-[#171717]', bg: 'bg-slate-50', icon: <FileText size={15}/>, iconColor: 'text-slate-400' },
-        ].map((item, i) => (
-          <div key={i} className="min-h-[104px] bg-white rounded-xl border border-slate-100 shadow-sm p-3 sm:p-4 flex flex-col justify-between gap-2">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-[11px] text-[#171717]/50 font-bold leading-tight">{item.label}</p>
-              <div className={`w-7 h-7 ${item.bg} rounded-lg flex items-center justify-center shrink-0 ${item.iconColor}`}>
-                {item.icon}
-              </div>
-            </div>
-            <p className={`text-xl sm:text-2xl font-black leading-none ${item.color}`}>{item.value}</p>
-            <span className="text-[10px] leading-tight text-[#171717]/35">طلب</span>
+        {/* المبالغ المتبقية */}
+        <div className="min-h-[104px] bg-white rounded-xl border border-amber-200 shadow-sm p-3 sm:p-4 flex flex-col justify-between gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold leading-tight text-amber-700">المبالغ المتبقية</span>
+            <div className="w-7 h-7 bg-amber-50 rounded-lg flex items-center justify-center shrink-0 text-amber-600"><Wallet size={14}/></div>
           </div>
-        ))}
+          <p className="text-xl sm:text-2xl font-black leading-none text-amber-700">{formatMoney(stats.totalDebt)}</p>
+          <span className="text-[10px] leading-tight text-[#171717]/40">منها مسلّم {formatMoney(stats.deliveredDebt)}</span>
+        </div>
+
+        {/* الصافي المتوقع */}
+        <div className="min-h-[104px] bg-[#171717] rounded-xl shadow-md p-3 sm:p-4 flex flex-col justify-between gap-2 text-white">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold leading-tight text-white/80">الصافي المتوقع</span>
+            <div className="w-7 h-7 bg-white/10 rounded-lg flex items-center justify-center shrink-0"><TrendingUp size={14}/></div>
+          </div>
+          <p className="text-xl sm:text-2xl font-black leading-none">{formatMoney(expectedNet)}</p>
+          <span className="text-[10px] leading-tight text-white/55">الصافي + المتبقي</span>
+        </div>
       </div>
 
       {/* ── Chart + Debts ── */}

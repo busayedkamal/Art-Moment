@@ -3,7 +3,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { supabase } from '../lib/supabase';
 import {
   BarChart3, Calendar, Download, TrendingDown, TrendingUp,
-  PieChart as PieIcon, Activity, CheckCircle2, MapPin, Crown, Users, Copy, ChevronDown, Wallet,
+  Activity, CheckCircle2, MapPin, Crown, Users, Copy, ChevronDown, Wallet,
   ShoppingBag, Banknote
 } from 'lucide-react';
 import { 
@@ -16,6 +16,7 @@ import { arSA } from 'date-fns/locale';
 import toast from 'react-hot-toast';
 import { getTotalRewardPoints, getTotalRewardValue } from '../utils/walletBalances';
 import { normalizeRewardRules } from '../utils/rewardPoints';
+import { calculateFinancialSummary } from '../utils/financialSummary';
 
 export default function Reports() {
   const [loading, setLoading] = useState(true);
@@ -148,20 +149,10 @@ export default function Reports() {
       }
     });
 
-    // حساب الباقات المشحونة شهرياً
-    packageTransactions.forEach(pt => {
-      const dateInfo = getMonthKey(pt.created_at);
-      if (!dateInfo) return;
-      const { key } = dateInfo;
-      if (monthlyMap[key]) {
-        monthlyMap[key].packagesTotal += Number(pt.amount_value || 0);
-      }
-    });
-
-    // حساب الربح الشهري لكل شهر
+    // التفاصيل الشهرية تعتمد على دفعات الطباعة فقط؛ ملخص الدخل العلوي يشمل المتجر والباقات أيضاً.
     Object.keys(monthlyMap).forEach(monthKey => {
       const monthData = monthlyMap[monthKey];
-      monthData.profit = (monthData.revenue + monthData.packagesTotal) - monthData.expenses;
+      monthData.profit = monthData.revenue - monthData.expenses;
     });
 
     const monthlyData = Object.values(monthlyMap).sort((a, b) => a.date - b.date);
@@ -205,30 +196,16 @@ export default function Reports() {
     
     const totalWalletBalance = getTotalRewardValue(wallets, rewardRules);
 
-    // ✅ النقد الفعلي = deposit مسقوف بـ (total - wallet_used)
-    // يمنع احتساب مبالغ النقاط ضمن الإيرادات النقدية في حال سُجّل الدفع قبل تطبيق النقاط
-    const totalDepositReceived = orders.reduce((sum, o) => {
-      const dep    = Number(o.deposit     || 0);
-      const wallet = Number(o.wallet_used || 0);
-      const total  = Number(o.total_amount|| 0);
-      const realCash = Math.min(dep, Math.max(0, total - wallet));
-      return sum + realCash;
-    }, 0);
+    const financialSummary = calculateFinancialSummary({
+      payments,
+      orders,
+      storeOrders,
+      expenses,
+      packageTransactions,
+    });
 
-    // ✅ الديون المستحقة للطلبات المُسلَّمة فعلاً (نفس منطق Dashboard)
-    const outstandingDeliveredDebts = orders
-      .filter(o => o.status === 'delivered' &&
-        (Number(o.total_amount||0) - Number(o.deposit||0) - Number(o.wallet_used||0)) > 0.5)
-      .reduce((sum, o) => sum + (Number(o.total_amount||0) - Number(o.deposit||0) - Number(o.wallet_used||0)), 0);
-
-    // صافي الربح الفعلي = ما قُبض فعلاً + ما شُحن للباقات - المصروفات
-    const netProfit = (totalDepositReceived + packagesCharged) - totalExpenses;
-
-    // الربح الكامل مع الديون = صافي الربح + الديون المستحقة (لو تم تحصيلها)
-    const netProfitWithDebts = netProfit + outstandingDeliveredDebts;
-
-    const profitMargin = (totalDepositReceived + packagesCharged) > 0
-      ? ((netProfit / (totalDepositReceived + packagesCharged)) * 100).toFixed(1)
+    const profitMargin = financialSummary.collectedIncome > 0
+      ? ((financialSummary.netCollected / financialSummary.collectedIncome) * 100).toFixed(1)
       : 0;
     const avgOrderValue = orders.length > 0
       ? (orders.reduce((sum, o) => sum + Number(o.total_amount||0), 0) / orders.length).toFixed(0)
@@ -237,9 +214,28 @@ export default function Reports() {
     return {
       monthlyData, expenseData, profitabilityData, geoData, churnedList,
       currentMonthRevenue, lastMonthRevenue,
-      totals: { totalRevenue, totalExpenses, totalWalletBalance, totalPointsBalance, packagesTotal, packagesCharged, packagesCreditsAdded, packagesRedeemed, netProfit, netProfitWithDebts, outstandingDeliveredDebts, profitMargin, avgOrderValue, totalOrders: orders.length }
+      totals: {
+        totalRevenue: financialSummary.collectedIncome,
+        totalExpenses: financialSummary.totalExpenses,
+        totalWalletBalance,
+        totalPointsBalance,
+        packagesTotal,
+        packagesCharged,
+        packagesCreditsAdded,
+        packagesRedeemed,
+        netProfit: financialSummary.netCollected,
+        netProfitWithDebts: financialSummary.expectedNet,
+        totalDebt: financialSummary.totalDebt,
+        outstandingDeliveredDebts: financialSummary.deliveredPrintDebt,
+        printCollected: financialSummary.printCollected,
+        storeCollected: financialSummary.storeCollected,
+        packageCollected: financialSummary.packageCollected,
+        profitMargin,
+        avgOrderValue,
+        totalOrders: orders.length,
+      }
     };
-  }, [payments, expenses, orders, wallets, packageTransactions, settings]);
+  }, [payments, expenses, orders, storeOrders, wallets, packageTransactions, settings]);
 
   const storeStats = useMemo(() => {
     return storeOrders.reduce((acc, order) => {
@@ -443,85 +439,79 @@ export default function Reports() {
         </button>
       </div>
 
-      {/* KPI Cards — 3 across on md, 6 on lg */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      {/* ملخص مالي موحّد */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
 
         {/* إجمالي الدخل */}
-        <div className="bg-white p-5 rounded-2xl border border-[#E8B4BC]/15 shadow-sm col-span-1">
+        <div className="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm col-span-1">
           <div className="flex justify-between items-start mb-2">
-            <p className="text-xs text-[#171717]/50 font-bold uppercase tracking-wide">إجمالي الدخل</p>
-            <div className="w-8 h-8 bg-[#E8B4BC]/15 text-[#E8B4BC] rounded-xl flex items-center justify-center shrink-0">
+            <p className="text-xs text-emerald-700 font-bold">الدخل المحصّل</p>
+            <div className="w-8 h-8 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center shrink-0">
               <TrendingUp size={15}/>
             </div>
           </div>
-          <h3 className="text-2xl font-black text-[#171717]">{analytics.totals.totalRevenue.toLocaleString()}</h3>
-          <span className="text-xs text-[#171717]/40">ريال</span>
+          <h3 className="text-xl font-black text-[#171717]">{analytics.totals.totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
+          <span className="mt-1 block text-[9px] leading-tight text-[#171717]/40">طباعة {analytics.totals.printCollected.toFixed(0)} + متجر {analytics.totals.storeCollected.toFixed(0)} + باقات {analytics.totals.packageCollected.toFixed(0)}</span>
         </div>
 
         {/* إجمالي المصروفات */}
-        <div className="bg-white p-5 rounded-2xl border border-red-100 shadow-sm col-span-1">
+        <div className="bg-white p-4 rounded-xl border border-red-100 shadow-sm col-span-1">
           <div className="flex justify-between items-start mb-2">
-            <p className="text-xs text-[#171717]/50 font-bold uppercase tracking-wide">المصروفات</p>
-            <div className="w-8 h-8 bg-red-50 text-red-500 rounded-xl flex items-center justify-center shrink-0">
+            <p className="text-xs text-red-500 font-bold">المصروفات</p>
+            <div className="w-8 h-8 bg-red-50 text-red-500 rounded-lg flex items-center justify-center shrink-0">
               <TrendingDown size={15}/>
             </div>
           </div>
-          <h3 className="text-2xl font-black text-red-500">{analytics.totals.totalExpenses.toLocaleString()}</h3>
-          <span className="text-xs text-[#171717]/40">ريال</span>
+          <h3 className="text-xl font-black text-red-500">{analytics.totals.totalExpenses.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
+          <span className="text-[10px] text-[#171717]/40">إجمالي الصرف المسجل</span>
         </div>
 
-        {/* رصيد الباقات */}
-        <div className="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm col-span-1">
+        {/* الصافي المحصل */}
+        <div className={`${analytics.totals.netProfit >= 0 ? 'bg-emerald-600' : 'bg-red-600'} p-4 rounded-xl shadow-sm col-span-1 text-white`}>
           <div className="flex justify-between items-start mb-2">
-            <p className="text-xs text-amber-600/70 font-bold uppercase tracking-wide">رصيد الباقات</p>
-            <div className="w-8 h-8 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center shrink-0">
-              <Wallet size={15}/>
-            </div>
-          </div>
-          <h3 className="text-2xl font-black text-amber-600">{(analytics.totals.packagesTotal || 0).toLocaleString()}</h3>
-          <div className="flex gap-2 mt-1">
-            <span className="text-[10px] text-emerald-600 font-medium">↑ {(analytics.totals.packagesCreditsAdded || 0).toFixed(0)}</span>
-            <span className="text-[10px] text-red-400 font-medium">↓ {(analytics.totals.packagesRedeemed || 0).toFixed(0)}</span>
-          </div>
-        </div>
-
-        {/* رصيد النقاط */}
-        <div className="bg-white p-5 rounded-2xl border border-orange-100 shadow-sm col-span-1">
-          <div className="flex justify-between items-start mb-2">
-            <p className="text-xs text-[#171717]/50 font-bold uppercase tracking-wide">رصيد النقاط</p>
-            <div className="w-8 h-8 bg-orange-50 text-orange-500 rounded-xl flex items-center justify-center shrink-0">
-              <Wallet size={15}/>
-            </div>
-          </div>
-          <h3 className="text-2xl font-black text-orange-500">{Number(analytics.totals.totalPointsBalance || 0).toLocaleString()} نقطة</h3>
-          <span className="text-xs text-[#171717]/40">تعادل {Number(analytics.totals.totalWalletBalance || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })} ريال</span>
-        </div>
-
-        {/* الربح الكامل مع الديون */}
-        <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 p-5 rounded-2xl shadow-lg shadow-emerald-500/20 col-span-1">
-          <div className="flex justify-between items-start mb-2">
-            <p className="text-xs text-white/70 font-bold uppercase tracking-wide">الربح الكامل</p>
-            <div className="w-8 h-8 bg-white/20 text-white rounded-xl flex items-center justify-center shrink-0">
+            <p className="text-xs text-white/80 font-bold">الصافي المحصّل</p>
+            <div className="w-8 h-8 bg-white/15 text-white rounded-lg flex items-center justify-center shrink-0">
               <Activity size={15}/>
             </div>
           </div>
-          <h3 className={`text-2xl font-black text-white`}>{analytics.totals.netProfitWithDebts.toLocaleString()}</h3>
-          <div className="flex gap-2 mt-1">
-            <span className="text-[10px] text-white/70">✓ {analytics.totals.netProfit.toFixed(0)}</span>
-            <span className="text-[10px] text-white/50">+ ديون {analytics.totals.outstandingDeliveredDebts.toFixed(0)}</span>
-          </div>
+          <h3 className="text-xl font-black text-white">{analytics.totals.netProfit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
+          <span className="text-[10px] text-white/65">الدخل − المصروفات</span>
         </div>
 
-        {/* هامش الربح */}
-        <div className="bg-white p-5 rounded-2xl border border-[#C6A56B]/20 shadow-sm col-span-1">
+        {/* المبالغ المتبقية */}
+        <div className="bg-white p-4 rounded-xl border border-amber-200 shadow-sm col-span-1">
           <div className="flex justify-between items-start mb-2">
-            <p className="text-xs text-[#171717]/50 font-bold uppercase tracking-wide">هامش الربح</p>
-            <div className="w-8 h-8 bg-[#C6A56B]/10 text-[#C6A56B] rounded-xl flex items-center justify-center shrink-0">
-              <PieIcon size={15}/>
+            <p className="text-xs text-amber-700 font-bold">المبالغ المتبقية</p>
+            <div className="w-8 h-8 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center shrink-0">
+              <Wallet size={15}/>
             </div>
           </div>
-          <h3 className="text-2xl font-black text-[#C6A56B]">{analytics.totals.profitMargin}%</h3>
-          <span className="text-xs text-[#171717]/40">من إجمالي الإيرادات</span>
+          <h3 className="text-xl font-black text-amber-700">{analytics.totals.totalDebt.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
+          <span className="text-[10px] text-[#171717]/40">منها مسلّم {analytics.totals.outstandingDeliveredDebts.toFixed(2)}</span>
+        </div>
+
+        {/* الصافي المتوقع */}
+        <div className="bg-[#171717] p-4 rounded-xl shadow-sm col-span-1">
+          <div className="flex justify-between items-start mb-2">
+            <p className="text-xs text-white/80 font-bold">الصافي المتوقع</p>
+            <div className="w-8 h-8 bg-white/15 text-white rounded-lg flex items-center justify-center shrink-0">
+              <Activity size={15}/>
+            </div>
+          </div>
+          <h3 className="text-xl font-black text-white">{analytics.totals.netProfitWithDebts.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
+          <span className="text-[10px] text-white/55">الصافي + كل المتبقي</span>
+        </div>
+
+        {/* رصيد الباقات */}
+        <div className="bg-white p-4 rounded-xl border border-[#C6A56B]/20 shadow-sm col-span-1">
+          <div className="flex justify-between items-start mb-2">
+            <p className="text-xs text-[#C6A56B] font-bold">رصيد الباقات</p>
+            <div className="w-8 h-8 bg-[#C6A56B]/10 text-[#C6A56B] rounded-lg flex items-center justify-center shrink-0">
+              <Wallet size={15}/>
+            </div>
+          </div>
+          <h3 className="text-xl font-black text-[#C6A56B]">{(analytics.totals.packagesTotal || 0).toLocaleString()}</h3>
+          <span className="text-[10px] text-[#171717]/40">مشحون {(analytics.totals.packagesCreditsAdded || 0).toFixed(0)} − مستخدم {(analytics.totals.packagesRedeemed || 0).toFixed(0)}</span>
         </div>
 
       </div>
@@ -558,7 +548,7 @@ export default function Reports() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-[#E8B4BC]/15 shadow-sm">
-          <h3 className="font-bold text-[#171717] mb-6">📈 اتجاهات الدخل والمصروفات</h3>
+          <h3 className="font-bold text-[#171717] mb-6">📈 دفعات الطباعة والمصروفات</h3>
           <div className="h-72 w-full dir-ltr">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={analytics.monthlyData}>
@@ -780,7 +770,7 @@ export default function Reports() {
 
       {/* ✅ جدول التفاصيل الشهرية الديناميكي ✅ */}
       <div className="bg-white rounded-2xl border border-[#E8B4BC]/15 overflow-hidden">
-        <div className="p-4 border-b border-[#E8B4BC]/10 bg-[#FAF9F7]/50"><h3 className="font-bold text-[#171717]/80 text-sm">التفاصيل الشهرية</h3></div>
+        <div className="p-4 border-b border-[#E8B4BC]/10 bg-[#FAF9F7]/50"><h3 className="font-bold text-[#171717]/80 text-sm">التفاصيل الشهرية للطباعة</h3></div>
         <div className="divide-y divide-[#E8B4BC]/15">
           {yearlyMonthlyDetails.map((yearGroup) => {
             const isYearExpanded = expandedYear === yearGroup.year;
@@ -804,7 +794,7 @@ export default function Reports() {
                   </span>
                   <dl className="hidden sm:grid grid-cols-3 gap-8 text-xs">
                     <div>
-                      <dt className="text-[#171717]/40 mb-1">الدخل</dt>
+                      <dt className="text-[#171717]/40 mb-1">دفعات الطباعة</dt>
                       <dd className="font-black text-emerald-600">{yearGroup.revenue.toLocaleString()} <RiyalSign /></dd>
                     </div>
                     <div>
@@ -840,7 +830,7 @@ export default function Reports() {
                                 </span>
                               </div>
                               <dl className="grid grid-cols-2 gap-x-5 gap-y-4 text-xs">
-                                <div><dt className="text-[#171717]/45 mb-1">الدخل</dt><dd className="font-black text-emerald-600">{row.revenue.toLocaleString()} <RiyalSign /></dd></div>
+                                <div><dt className="text-[#171717]/45 mb-1">دفعات الطباعة</dt><dd className="font-black text-emerald-600">{row.revenue.toLocaleString()} <RiyalSign /></dd></div>
                                 <div><dt className="text-[#171717]/45 mb-1">المصروفات</dt><dd className="font-black text-red-500">{row.expenses.toLocaleString()} <RiyalSign /></dd></div>
                                 <div><dt className="text-[#171717]/45 mb-1">الصافي</dt><dd className={`font-black ${(row.profit || 0) >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>{(row.profit || 0).toLocaleString()} <RiyalSign /></dd></div>
                                 <div><dt className="text-[#171717]/45 mb-1">الطلبات</dt><dd className="font-black text-[#171717]">{row.orders}</dd></div>
@@ -861,7 +851,7 @@ export default function Reports() {
                         <thead className="bg-[#FAF9F7] text-[#171717]/60">
                           <tr>
                             <th className="px-6 py-4">الشهر</th>
-                            <th className="px-6 py-4">الدخل</th>
+                            <th className="px-6 py-4">دفعات الطباعة</th>
                             <th className="px-6 py-4">المصروفات</th>
                             <th className="px-6 py-4">الصافي</th>
                             <th className="px-6 py-4">الطلبات</th>
