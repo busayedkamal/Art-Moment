@@ -3,8 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { Link } from 'react-router-dom';
 import { 
-  ShoppingBag, Banknote, Clock, Loader2, TrendingDown, 
-  AlertCircle, TrendingUp, ChevronRight, Calendar, FileText, MessageCircle, Wallet
+  ShoppingBag, Banknote, Loader2, TrendingDown, 
+  TrendingUp, ChevronRight, Calendar, FileText, MessageCircle, Wallet
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Legend
@@ -277,11 +277,9 @@ export default function Dashboard() {
       </div>
 
       {/* ── Operational Stats ── */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 2xl:gap-6">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 2xl:gap-6">
         {[
           { label: 'طلبات جديدة', value: stats.newOrders, color: 'text-[#E8B4BC]', bg: 'bg-[#E8B4BC]/8', icon: <ShoppingBag size={18}/>, iconColor: 'text-[#E8B4BC]' },
-          { label: 'قيد التنفيذ', value: stats.pendingOrders, color: 'text-orange-500', bg: 'bg-orange-50', icon: <Clock size={18}/>, iconColor: 'text-orange-500' },
-          { label: 'متأخرة', value: stats.lateOrders, color: 'text-red-500', bg: 'bg-red-50', icon: <AlertCircle size={18}/>, iconColor: 'text-red-500' },
           { label: 'مجموع الطلبات', value: stats.totalOrders, color: 'text-[#171717]', bg: 'bg-slate-50', icon: <FileText size={18}/>, iconColor: 'text-slate-400' },
         ].map((item, i) => (
           <div key={i} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 flex items-center justify-between">
