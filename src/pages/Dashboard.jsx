@@ -12,6 +12,7 @@ import {
 import RiyalSign from '../components/RiyalSign';
 import { getTotalRewardPoints, getTotalRewardValue } from '../utils/walletBalances';
 import { normalizeRewardRules } from '../utils/rewardPoints';
+import { buildPaymentReminderWhatsAppUrl, normalizePhoneKey } from '../utils/paymentReminderWhatsApp';
 
 export default function Dashboard() {
   const [stats, setStats] = useState({
@@ -60,7 +61,7 @@ export default function Dashboard() {
         // 3. جلب رصيد المحافظ
         const { data: wallets, error: walletsError } = await supabase
           .from('wallets')
-          .select('id, phone, points_balance, reward_points_balance')
+          .select('id, phone, points_balance, reward_points_balance, subscription_code')
           .order('id', { ascending: true }); // الأحدث (id أعلى) يفوز عند التكرار
 
         const { data: rewardSettings } = await supabase
@@ -137,10 +138,20 @@ export default function Dashboard() {
         const recentNew = orders.filter(o => o.status === 'new').slice(0, 5);
 
         // --- فلترة المديونيات المستحقة (تم التسليم + باقي مبلغ) ---
-        const debts = orders.filter(o =>
-          o.status === 'delivered' &&
-          (o.total_amount - (o.deposit || 0) - Number(o.wallet_used || 0)) > 0.5
-        );
+        const subscriptionsByPhone = new Map();
+        (wallets || []).forEach((wallet) => {
+          const phoneKey = normalizePhoneKey(wallet.phone);
+          if (phoneKey && wallet.subscription_code) subscriptionsByPhone.set(phoneKey, wallet.subscription_code);
+        });
+        const debts = orders
+          .filter(o =>
+            o.status === 'delivered' &&
+            (o.total_amount - (o.deposit || 0) - Number(o.wallet_used || 0)) > 0.5
+          )
+          .map((order) => ({
+            ...order,
+            subscription_code: subscriptionsByPhone.get(normalizePhoneKey(order.phone)) || '',
+          }));
 
         setStats({
           totalOrders, totalExpenses,
@@ -346,8 +357,7 @@ export default function Dashboard() {
             {unpaidDelivered.length > 0 ? (
               unpaidDelivered.map((order) => {
                 const remaining = order.total_amount - (order.deposit || 0) - Number(order.wallet_used || 0);
-                const phone = order.phone?.replace(/^0/, '966') || '';
-                const msg = `مرحباً ${order.customer_name}\n\nنود تذكيرك بأن طلبك رقم *#${order.id.slice(0, 6)}* قد تم تسليمه.\n\nالمبلغ المتبقي: *${remaining} ريال*.\n\nنرجو التحويل وشكراً لتعاملك معنا\n\nhttps://www.art-moment.com/track`;
+                const whatsappUrl = buildPaymentReminderWhatsAppUrl(order, remaining);
                 return (
                   <div key={order.id} className="flex items-center justify-between p-3 bg-red-50/60 hover:bg-red-50 rounded-xl border border-red-100/80 transition-colors group">
                     <div>
@@ -356,8 +366,8 @@ export default function Dashboard() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-red-600 font-black text-sm">{remaining.toFixed(0)} <RiyalSign /></span>
-                      {order.phone && (
-                        <a href={`https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer"
+                      {whatsappUrl && (
+                        <a href={whatsappUrl} target="_blank" rel="noreferrer"
                           className="w-7 h-7 bg-white rounded-lg border border-red-100 flex items-center justify-center text-[#E8B4BC] hover:text-emerald-600 hover:border-emerald-200 transition-colors opacity-0 group-hover:opacity-100"
                           title="مطالبة واتساب">
                           <MessageCircle size={13}/>

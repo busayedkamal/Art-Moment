@@ -4,12 +4,13 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import {
   Plus, Search, Filter, ChevronRight, ChevronDown, Loader2, FileText,
-  ArrowUpDown, ArrowUp, ArrowDown, Calendar, Banknote, X
+  ArrowUpDown, ArrowUp, ArrowDown, Calendar, Banknote, X, MessageCircle
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { arSA } from 'date-fns/locale';
 import toast from 'react-hot-toast';
 import RiyalSign from '../components/RiyalSign';
+import { buildPaymentReminderWhatsAppUrl, normalizePhoneKey } from '../utils/paymentReminderWhatsApp';
 
 export default function Orders() {
   const [orders, setOrders] = useState([]);
@@ -27,13 +28,26 @@ export default function Orders() {
   async function fetchOrders() {
     try {
       setLoading(true);
-      const { data, error } = await supabase
-        .from('orders')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const [ordersResult, walletsResult] = await Promise.all([
+        supabase.from('orders').select('*').order('created_at', { ascending: false }),
+        supabase.from('wallets').select('phone, subscription_code').order('id', { ascending: true }),
+      ]);
+
+      const { data, error } = ordersResult;
 
       if (error) throw error;
-      setOrders(data || []);
+      if (walletsResult.error) throw walletsResult.error;
+
+      const subscriptionsByPhone = new Map();
+      (walletsResult.data || []).forEach((wallet) => {
+        const phoneKey = normalizePhoneKey(wallet.phone);
+        if (phoneKey && wallet.subscription_code) subscriptionsByPhone.set(phoneKey, wallet.subscription_code);
+      });
+
+      setOrders((data || []).map((order) => ({
+        ...order,
+        subscription_code: subscriptionsByPhone.get(normalizePhoneKey(order.phone)) || '',
+      })));
     } catch (error) {
       console.error('Error fetching orders:', error);
     } finally {
@@ -286,8 +300,9 @@ export default function Orders() {
                       {group.orders.map((order) => {
                         const remaining = Math.max(0, Number(order.total_amount || 0) - Number(order.deposit || 0) - Number(order.wallet_used || 0));
                         const isPaid = remaining <= 0.5;
+                        const whatsappUrl = !isPaid ? buildPaymentReminderWhatsAppUrl(order, remaining) : '';
                         return (
-                          <Link key={order.id} to={`/app/orders/${order.id}`} className="block rounded-xl border border-slate-100 bg-white p-3 transition-colors active:bg-[#FAF9F7]">
+                          <article key={order.id} className="rounded-xl border border-slate-100 bg-white p-3">
                             <div className="flex items-center justify-between gap-3">
                               <span className="font-mono text-[11px] font-bold text-[#171717]/55">#{order.id.slice(0, 6)}</span>
                               <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${getStatusColor(order.status)}`}>{getStatusText(order.status)}</span>
@@ -297,7 +312,17 @@ export default function Orders() {
                               <div><span className="block text-[10px] text-[#171717]/40">المبلغ</span><strong>{Number(order.total_amount || 0).toFixed(2)} <RiyalSign /></strong></div>
                             </div>
                             <div className={`mt-2 text-[10px] font-bold ${isPaid ? 'text-emerald-600' : 'text-red-500'}`}>{isPaid ? '✓ مدفوع بالكامل' : `متبقي: ${remaining.toFixed(2)} ر.س`}</div>
-                          </Link>
+                            <div className="mt-3 flex gap-2 border-t border-slate-100 pt-3">
+                              <Link to={`/app/orders/${order.id}`} className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-200 text-xs font-bold text-[#171717]/65 active:bg-[#FAF9F7]">
+                                عرض الطلب <ChevronRight size={15} className="rotate-180" />
+                              </Link>
+                              {whatsappUrl && (
+                                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 text-xs font-bold text-emerald-700" aria-label={`إرسال تذكير واتساب للطلب ${order.id.slice(0, 6)}`}>
+                                  <MessageCircle size={15} /> واتساب
+                                </a>
+                              )}
+                            </div>
+                          </article>
                         );
                       })}
                     </div>
@@ -350,6 +375,7 @@ export default function Orders() {
                         {isExpanded && group.orders.map((order, orderIndex) => {
                           const remaining = Math.max(0, Number(order.total_amount || 0) - Number(order.deposit || 0) - Number(order.wallet_used || 0));
                           const isPaid = remaining <= 0.5;
+                          const whatsappUrl = !isPaid ? buildPaymentReminderWhatsAppUrl(order, remaining) : '';
                           return (
                             <tr key={order.id} className="group bg-white transition-colors hover:bg-[#FAF9F7]/60">
                               <td className="px-6 py-4"><span className="rounded-lg border border-slate-200 bg-[#FAF9F7] px-2 py-1 font-mono text-xs font-bold text-[#171717]/60">#{order.id.slice(0, 6)}</span></td>
@@ -357,7 +383,14 @@ export default function Orders() {
                               <td className="px-6 py-4 text-sm font-medium text-[#171717]/60">{order.created_at && format(new Date(order.created_at), 'dd MMM yyyy', { locale: arSA })}</td>
                               <td className="px-6 py-4"><span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold ${getStatusColor(order.status)}`}>{getStatusText(order.status)}</span></td>
                               <td className="px-6 py-4"><strong className="text-sm">{Number(order.total_amount || 0).toFixed(2)} <RiyalSign /></strong><span className={`mt-0.5 block text-[11px] font-bold ${isPaid ? 'text-emerald-500' : 'text-red-500'}`}>{isPaid ? '✓ مدفوع بالكامل' : `متبقي: ${remaining.toFixed(2)} ر.س`}</span></td>
-                              <td className="px-6 py-4"><Link to={`/app/orders/${order.id}`} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#171717]/40 shadow-sm transition-all hover:border-[#E8B4BC]/40 hover:bg-[#E8B4BC]/5 hover:text-[#E8B4BC]" aria-label={`عرض الطلب ${order.id.slice(0, 6)}`}><ChevronRight size={17} className="rotate-180" /></Link></td>
+                              <td className="px-6 py-4">
+                                <div className="flex items-center gap-2">
+                                  <Link to={`/app/orders/${order.id}`} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#171717]/40 shadow-sm transition-all hover:border-[#E8B4BC]/40 hover:bg-[#E8B4BC]/5 hover:text-[#E8B4BC]" aria-label={`عرض الطلب ${order.id.slice(0, 6)}`} title="عرض الطلب"><ChevronRight size={17} className="rotate-180" /></Link>
+                                  {whatsappUrl && (
+                                    <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600 shadow-sm transition-colors hover:bg-emerald-100" aria-label={`إرسال تذكير واتساب للطلب ${order.id.slice(0, 6)}`} title="إرسال تذكير السداد عبر واتساب"><MessageCircle size={17} /></a>
+                                  )}
+                                </div>
+                              </td>
                             </tr>
                           );
                         })}
