@@ -3,7 +3,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import {
-  Plus, Search, Filter, ChevronRight, Loader2, FileText,
+  Plus, Search, Filter, ChevronRight, ChevronDown, Loader2, FileText,
   ArrowUpDown, ArrowUp, ArrowDown, Calendar, Banknote, X
 } from 'lucide-react';
 import { format } from 'date-fns';
@@ -15,6 +15,7 @@ export default function Orders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [expandedCustomers, setExpandedCustomers] = useState(() => new Set());
   
   const [sortConfig, setSortConfig] = useState({ key: 'created_at', direction: 'desc' });
 
@@ -73,6 +74,39 @@ export default function Orders() {
     }
     return sortableItems;
   }, [filteredOrders, sortConfig]);
+
+  const customerGroups = useMemo(() => {
+    const groups = new Map();
+
+    sortedOrders.forEach((order) => {
+      const normalizedPhone = String(order.phone || '').replace(/\D/g, '');
+      const customerName = String(order.customer_name || 'عميل بدون اسم').trim();
+      const key = normalizedPhone ? `phone:${normalizedPhone}` : `name:${customerName.toLowerCase()}`;
+      const remaining = Math.max(0, Number(order.total_amount || 0) - Number(order.deposit || 0) - Number(order.wallet_used || 0));
+      const group = groups.get(key) || {
+        key,
+        name: customerName,
+        phone: order.phone || '',
+        orders: [],
+        totalRemaining: 0,
+      };
+
+      group.orders.push(order);
+      group.totalRemaining += remaining;
+      groups.set(key, group);
+    });
+
+    return Array.from(groups.values());
+  }, [sortedOrders]);
+
+  const toggleCustomer = (key) => {
+    setExpandedCustomers((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
 
   const requestSort = (key) => {
     let direction = 'asc';
@@ -226,57 +260,49 @@ export default function Orders() {
         <>
           {/* ══ بطاقات الجوال (أقل من md) ══ */}
           <div className="md:hidden space-y-3">
-            {sortedOrders.map((order) => {
-              const remaining = (order.total_amount || 0) - (order.deposit || 0) - Number(order.wallet_used || 0);
-              const isPaid = remaining <= 0.5;
+            {customerGroups.map((group) => {
+              const isExpanded = expandedCustomers.has(group.key);
               return (
-                <Link
-                  key={order.id}
-                  to={`/app/orders/${order.id}`}
-                  className="block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden active:scale-[0.99] transition-transform"
-                >
-                  <div className="p-4 flex items-center gap-3">
-                    {/* أفاتار العميل */}
+                <section key={group.key} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  <button type="button" onClick={() => toggleCustomer(group.key)} className="flex w-full items-center gap-3 p-4 text-right active:bg-[#FAF9F7]" aria-expanded={isExpanded}>
                     <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#E8B4BC]/20 to-[#C6A56B]/20 flex items-center justify-center text-[#C6A56B] font-black text-base shrink-0 border border-white shadow-sm">
-                      {order.customer_name.charAt(0)}
+                      {group.name.charAt(0)}
                     </div>
-
-                    {/* بيانات الطلب */}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="font-bold text-[#171717] text-sm truncate">{order.customer_name}</span>
-                        <div className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${getStatusColor(order.status)}`}>
-                          <span className="w-1.5 h-1.5 rounded-full bg-current opacity-60 ml-1"></span>
-                          {getStatusText(order.status)}
-                        </div>
-                      </div>
-
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-3">
-                          <span className="font-mono text-[11px] font-bold text-[#171717]/50 bg-[#FAF9F7] px-1.5 py-0.5 rounded border border-slate-200">
-                            #{order.id.slice(0, 6)}
-                          </span>
-                          <span className="flex items-center gap-1 text-[11px] text-[#171717]/40">
-                            <Calendar size={10} />
-                            {order.created_at && format(new Date(order.created_at), 'dd MMM yyyy', { locale: arSA })}
-                          </span>
-                        </div>
-                        <div className="flex flex-col items-end shrink-0">
-                          <span className="text-sm font-black text-[#171717]">
-                            {order.total_amount} <span className="text-[10px] font-normal text-[#171717]/40"><RiyalSign /></span>
-                          </span>
-                          {!isPaid ? (
-                            <span className="text-[10px] text-red-500 font-bold">متبقي {remaining.toFixed(1)}</span>
-                          ) : (
-                            <span className="text-[10px] text-emerald-500 font-bold">✓ مدفوع</span>
-                          )}
-                        </div>
+                        <span className="truncate text-sm font-black text-[#171717]">{group.name}</span>
+                        <span className="shrink-0 text-xs font-black text-red-500">متبقي {group.totalRemaining.toFixed(2)} <RiyalSign /></span>
+                      </div>
+                      <div className="mt-1 flex items-center gap-3 text-[11px] text-[#171717]/45">
+                        <span dir="ltr">{group.phone || 'بدون جوال'}</span>
+                        <span>{group.orders.length} {group.orders.length === 1 ? 'طلب' : 'طلبات'}</span>
                       </div>
                     </div>
+                    <ChevronDown size={17} className={`shrink-0 text-[#C6A56B] transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                  </button>
 
-                    <ChevronRight size={16} className="text-[#171717]/25 shrink-0 rotate-180" />
-                  </div>
-                </Link>
+                  {isExpanded && (
+                    <div className="space-y-2 border-t border-slate-100 bg-[#FAF9F7]/60 p-3">
+                      {group.orders.map((order) => {
+                        const remaining = Math.max(0, Number(order.total_amount || 0) - Number(order.deposit || 0) - Number(order.wallet_used || 0));
+                        const isPaid = remaining <= 0.5;
+                        return (
+                          <Link key={order.id} to={`/app/orders/${order.id}`} className="block rounded-xl border border-slate-100 bg-white p-3 transition-colors active:bg-[#FAF9F7]">
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="font-mono text-[11px] font-bold text-[#171717]/55">#{order.id.slice(0, 6)}</span>
+                              <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${getStatusColor(order.status)}`}>{getStatusText(order.status)}</span>
+                            </div>
+                            <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
+                              <div><span className="block text-[10px] text-[#171717]/40">التاريخ</span><strong>{order.created_at && format(new Date(order.created_at), 'dd MMM yyyy', { locale: arSA })}</strong></div>
+                              <div><span className="block text-[10px] text-[#171717]/40">المبلغ</span><strong>{Number(order.total_amount || 0).toFixed(2)} <RiyalSign /></strong></div>
+                            </div>
+                            <div className={`mt-2 text-[10px] font-bold ${isPaid ? 'text-emerald-600' : 'text-red-500'}`}>{isPaid ? '✓ مدفوع بالكامل' : `متبقي: ${remaining.toFixed(2)} ر.س`}</div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
               );
             })}
           </div>
@@ -296,57 +322,46 @@ export default function Orders() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-50">
-                  {sortedOrders.map((order) => {
-                    const remaining = (order.total_amount || 0) - (order.deposit || 0) - Number(order.wallet_used || 0);
-                    const isPaid = remaining <= 0.5;
+                  {customerGroups.map((group) => {
+                    const isExpanded = expandedCustomers.has(group.key);
                     return (
-                      <tr key={order.id} className="hover:bg-[#FAF9F7]/60 transition-colors duration-150 group">
-                        <td className="px-6 py-5">
-                          <span className="font-mono text-xs font-bold text-[#171717]/60 bg-[#FAF9F7] px-2 py-1 rounded-lg border border-slate-200">
-                            #{order.id.slice(0, 6)}
-                          </span>
-                        </td>
-                        <td className="px-6 py-5">
-                          <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#E8B4BC]/20 to-[#C6A56B]/20 flex items-center justify-center text-[#C6A56B] font-black text-sm shrink-0 border border-white shadow-sm">
-                              {order.customer_name.charAt(0)}
-                            </div>
-                            <div className="flex flex-col">
-                              <span className="text-sm font-bold text-[#171717]">{order.customer_name}</span>
-                              <span className="text-[11px] text-[#171717]/40 dir-ltr text-right font-mono">{order.phone}</span>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-6 py-5 text-sm text-[#171717]/60 font-medium">
-                          {order.created_at && format(new Date(order.created_at), 'dd MMM yyyy', { locale: arSA })}
-                        </td>
-                        <td className="px-6 py-5">
-                          <div className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border ${getStatusColor(order.status)} shadow-sm`}>
-                            <span className="w-1.5 h-1.5 rounded-full bg-current opacity-60 ml-1.5"></span>
-                            {getStatusText(order.status)}
-                          </div>
-                        </td>
-                        <td className="px-6 py-5">
-                          <div className="flex flex-col">
-                            <span className="text-sm font-black text-[#171717]">
-                              {order.total_amount} <span className="text-[10px] font-normal text-[#171717]/40"><RiyalSign /></span>
-                            </span>
-                            {!isPaid ? (
-                              <span className="text-[11px] text-red-500 font-bold mt-0.5">متبقي: {remaining.toFixed(2)} <RiyalSign /></span>
-                            ) : (
-                              <span className="text-[11px] text-emerald-500 font-bold mt-0.5">✓ مدفوع بالكامل</span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="px-6 py-5">
-                          <Link
-                            to={`/app/orders/${order.id}`}
-                            className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white border border-slate-200 text-[#171717]/40 hover:text-[#E8B4BC] hover:border-[#E8B4BC]/40 hover:bg-[#E8B4BC]/5 transition-all shadow-sm"
-                          >
-                            <ChevronRight size={17} className="rotate-180" />
-                          </Link>
-                        </td>
-                      </tr>
+                      <React.Fragment key={group.key}>
+                        <tr className="bg-[#FAF9F7]/75">
+                          <td colSpan="6" className="p-0">
+                            <button type="button" onClick={() => toggleCustomer(group.key)} className="flex w-full items-center justify-between gap-5 px-6 py-4 text-right hover:bg-[#FAF9F7]" aria-expanded={isExpanded}>
+                              <span className="flex min-w-0 items-center gap-3">
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E8B4BC]/20 to-[#C6A56B]/20 font-black text-[#C6A56B]">{group.name.charAt(0)}</span>
+                                <span className="min-w-0">
+                                  <strong className="block truncate text-sm text-[#171717]">{group.name}</strong>
+                                  <span className="mt-0.5 block text-[11px] text-[#171717]/45" dir="ltr">{group.phone || 'بدون رقم جوال'}</span>
+                                </span>
+                              </span>
+                              <span className="flex items-center gap-8">
+                                <span className="text-xs font-bold text-[#171717]/55">{group.orders.length} {group.orders.length === 1 ? 'طلب' : 'طلبات'}</span>
+                                <span className="min-w-32 text-left">
+                                  <span className="block text-[10px] text-[#171717]/40">إجمالي المتبقي</span>
+                                  <strong className={group.totalRemaining > 0.5 ? 'text-red-600' : 'text-emerald-600'}>{group.totalRemaining.toFixed(2)} <RiyalSign /></strong>
+                                </span>
+                                <ChevronDown size={18} className={`text-[#C6A56B] transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                              </span>
+                            </button>
+                          </td>
+                        </tr>
+                        {isExpanded && group.orders.map((order, orderIndex) => {
+                          const remaining = Math.max(0, Number(order.total_amount || 0) - Number(order.deposit || 0) - Number(order.wallet_used || 0));
+                          const isPaid = remaining <= 0.5;
+                          return (
+                            <tr key={order.id} className="group bg-white transition-colors hover:bg-[#FAF9F7]/60">
+                              <td className="px-6 py-4"><span className="rounded-lg border border-slate-200 bg-[#FAF9F7] px-2 py-1 font-mono text-xs font-bold text-[#171717]/60">#{order.id.slice(0, 6)}</span></td>
+                              <td className="px-6 py-4 text-xs font-bold text-[#171717]/45">الطلب {orderIndex + 1} من {group.orders.length}</td>
+                              <td className="px-6 py-4 text-sm font-medium text-[#171717]/60">{order.created_at && format(new Date(order.created_at), 'dd MMM yyyy', { locale: arSA })}</td>
+                              <td className="px-6 py-4"><span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold ${getStatusColor(order.status)}`}>{getStatusText(order.status)}</span></td>
+                              <td className="px-6 py-4"><strong className="text-sm">{Number(order.total_amount || 0).toFixed(2)} <RiyalSign /></strong><span className={`mt-0.5 block text-[11px] font-bold ${isPaid ? 'text-emerald-500' : 'text-red-500'}`}>{isPaid ? '✓ مدفوع بالكامل' : `متبقي: ${remaining.toFixed(2)} ر.س`}</span></td>
+                              <td className="px-6 py-4"><Link to={`/app/orders/${order.id}`} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#171717]/40 shadow-sm transition-all hover:border-[#E8B4BC]/40 hover:bg-[#E8B4BC]/5 hover:text-[#E8B4BC]" aria-label={`عرض الطلب ${order.id.slice(0, 6)}`}><ChevronRight size={17} className="rotate-180" /></Link></td>
+                            </tr>
+                          );
+                        })}
+                      </React.Fragment>
                     );
                   })}
                 </tbody>
