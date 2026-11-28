@@ -225,58 +225,62 @@ export default function Dashboard() {
       </div>
 
       {/* ── KPI Cards ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 2xl:gap-6">
+      <div className="grid grid-cols-2 min-[430px]:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 2xl:gap-4">
         {/* رصيد الباقات */}
-        <div className="bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl shadow-lg shadow-amber-500/20 p-5 flex flex-col gap-2">
+        <div className="min-h-[104px] bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl shadow-md shadow-amber-500/15 p-3 sm:p-4 flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-white/70 uppercase tracking-wide">رصيد الباقات</span>
-            <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
-              <Wallet size={15} className="text-white"/>
+            <span className="text-[11px] font-bold text-white/75">رصيد الباقات</span>
+            <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
+              <Wallet size={14} className="text-white"/>
             </div>
           </div>
-          <p className="text-2xl font-black text-white">{(stats.totalPackageBalance || 0).toLocaleString()}</p>
-          <span className="text-xs text-white/60">ريال مشحون مسبقاً</span>
+          <div>
+            <p className="text-xl sm:text-2xl font-black leading-none text-white break-words">{(stats.totalPackageBalance || 0).toLocaleString()}</p>
+            <span className="mt-1.5 block text-[10px] leading-tight text-white/65">ريال مشحون مسبقاً</span>
+          </div>
         </div>
 
         {/* المديونية */}
-        <div className="bg-white rounded-2xl border border-red-100 shadow-sm p-5 flex flex-col gap-2">
+        <div className="min-h-[104px] bg-white rounded-xl border border-red-100 shadow-sm p-3 sm:p-4 flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-red-400/80 uppercase tracking-wide">المديونية</span>
-            <div className="w-8 h-8 rounded-xl bg-red-50 flex items-center justify-center">
-              <TrendingDown size={15} className="text-red-400"/>
+            <span className="text-[11px] font-bold text-red-400/90">المديونية</span>
+            <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center shrink-0">
+              <TrendingDown size={14} className="text-red-400"/>
             </div>
           </div>
-          <p className="text-2xl font-black text-red-500">{stats.totalDebt.toLocaleString()}</p>
-          <span className="text-xs text-red-400/60">ريال غير محصّل</span>
+          <div>
+            <p className="text-xl sm:text-2xl font-black leading-none text-red-500 break-words">{stats.totalDebt.toLocaleString()}</p>
+            <span className="mt-1.5 block text-[10px] leading-tight text-red-400/70">ريال غير محصّل</span>
+          </div>
         </div>
 
         {/* صافي الربح */}
-        <div className={`rounded-2xl shadow-lg p-5 flex flex-col gap-2 ${realNetProfit >= 0 ? 'bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-emerald-500/20' : 'bg-gradient-to-br from-red-500 to-red-600 shadow-red-500/20'}`}>
+        <div className={`min-h-[104px] rounded-xl shadow-md p-3 sm:p-4 flex flex-col justify-between gap-2 ${realNetProfit >= 0 ? 'bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-emerald-500/15' : 'bg-gradient-to-br from-red-500 to-red-600 shadow-red-500/15'}`}>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-white/70 uppercase tracking-wide">صافي الربح</span>
-            <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
-              <TrendingUp size={15} className="text-white"/>
+            <span className="text-[11px] font-bold text-white/75">صافي الربح</span>
+            <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
+              <TrendingUp size={14} className="text-white"/>
             </div>
           </div>
-          <p className="text-2xl font-black text-white">{realNetProfit.toLocaleString()}</p>
-          <span className="text-xs text-white/60">ريال (محصّل - مصروفات)</span>
+          <div>
+            <p className="text-xl sm:text-2xl font-black leading-none text-white break-words">{realNetProfit.toLocaleString()}</p>
+            <span className="mt-1.5 block text-[10px] leading-tight text-white/65">ريال (محصّل - مصروفات)</span>
+          </div>
         </div>
-      </div>
 
-      {/* ── Operational Stats ── */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 2xl:gap-6">
         {[
-          { label: 'طلبات جديدة', value: stats.newOrders, color: 'text-[#E8B4BC]', bg: 'bg-[#E8B4BC]/8', icon: <ShoppingBag size={18}/>, iconColor: 'text-[#E8B4BC]' },
-          { label: 'مجموع الطلبات', value: stats.totalOrders, color: 'text-[#171717]', bg: 'bg-slate-50', icon: <FileText size={18}/>, iconColor: 'text-slate-400' },
+          { label: 'طلبات جديدة', value: stats.newOrders, color: 'text-[#E8B4BC]', bg: 'bg-[#E8B4BC]/8', icon: <ShoppingBag size={15}/>, iconColor: 'text-[#E8B4BC]' },
+          { label: 'مجموع الطلبات', value: stats.totalOrders, color: 'text-[#171717]', bg: 'bg-slate-50', icon: <FileText size={15}/>, iconColor: 'text-slate-400' },
         ].map((item, i) => (
-          <div key={i} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 flex items-center justify-between">
-            <div>
-              <p className="text-xs text-[#171717]/50 font-bold mb-2">{item.label}</p>
-              <p className={`text-3xl font-black ${item.color}`}>{item.value}</p>
+          <div key={i} className="min-h-[104px] bg-white rounded-xl border border-slate-100 shadow-sm p-3 sm:p-4 flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] text-[#171717]/50 font-bold leading-tight">{item.label}</p>
+              <div className={`w-7 h-7 ${item.bg} rounded-lg flex items-center justify-center shrink-0 ${item.iconColor}`}>
+                {item.icon}
+              </div>
             </div>
-            <div className={`w-11 h-11 ${item.bg} rounded-xl flex items-center justify-center ${item.iconColor}`}>
-              {item.icon}
-            </div>
+            <p className={`text-xl sm:text-2xl font-black leading-none ${item.color}`}>{item.value}</p>
+            <span className="text-[10px] leading-tight text-[#171717]/35">طلب</span>
           </div>
         ))}
       </div>
