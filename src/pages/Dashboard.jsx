@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { Link } from 'react-router-dom';
 import { 
-  ShoppingBag, Banknote, Loader2, TrendingDown, 
+  ShoppingBag, Loader2, TrendingDown, 
   TrendingUp, ChevronRight, Calendar, FileText, MessageCircle, Wallet
 } from 'lucide-react';
 import {
@@ -225,19 +225,7 @@ export default function Dashboard() {
       </div>
 
       {/* ── KPI Cards ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 2xl:gap-6">
-        {/* إجمالي المبيعات */}
-        <div className="col-span-2 lg:col-span-1 bg-white rounded-2xl border border-slate-100 shadow-sm p-5 flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#171717]/50 uppercase tracking-wide">إجمالي المبيعات</span>
-            <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center">
-              <TrendingUp size={15} className="text-slate-400"/>
-            </div>
-          </div>
-          <p className="text-2xl font-black text-[#171717]">{stats.totalRevenue.toLocaleString()}</p>
-          <span className="text-xs text-[#171717]/40">ريال </span>
-        </div>
-
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 2xl:gap-6">
         {/* رصيد الباقات */}
         <div className="bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl shadow-lg shadow-amber-500/20 p-5 flex flex-col gap-2">
           <div className="flex items-center justify-between">
@@ -248,18 +236,6 @@ export default function Dashboard() {
           </div>
           <p className="text-2xl font-black text-white">{(stats.totalPackageBalance || 0).toLocaleString()}</p>
           <span className="text-xs text-white/60">ريال مشحون مسبقاً</span>
-        </div>
-
-        {/* رصيد النقاط */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#171717]/50 uppercase tracking-wide">رصيد النقاط</span>
-            <div className="w-8 h-8 rounded-xl bg-orange-50 flex items-center justify-center">
-              <Banknote size={15} className="text-orange-400"/>
-            </div>
-          </div>
-          <p className="text-2xl font-black text-orange-500">{Number(stats.totalPointsBalance || 0).toLocaleString()} نقطة</p>
-          <span className="text-xs text-[#171717]/40">تعادل {Number(stats.totalWalletBalance || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })} ريال</span>
         </div>
 
         {/* المديونية */}
