@@ -47,10 +47,10 @@ export default function Receipts() {
       <div><h1 className="flex items-center gap-2 text-2xl font-black"><FileCheck2 className="text-[#C6A56B]" /> إيصالات القبض</h1><p className="mt-1 text-sm text-[#5F5A57]">سجل المبالغ المستلمة نقدًا أو عبر التحويل المصرفي</p></div>
       <button onClick={load} className="grid size-11 place-items-center rounded-lg border bg-white" title="تحديث"><RefreshCw size={18} /></button>
     </div>
-    <div className="grid gap-3 sm:grid-cols-3">
-      <div className="rounded-lg border bg-white p-4"><span className="text-xs text-[#5F5A57]">إجمالي المقبوضات الصادرة</span><strong className="mt-2 block text-2xl">{total.toFixed(2)} <RiyalSign size="0.7em" /></strong></div>
-      <div className="rounded-lg border bg-white p-4"><span className="text-xs text-[#5F5A57]">الإيصالات الصادرة</span><strong className="mt-2 block text-2xl">{issued.length}</strong></div>
-      <div className="rounded-lg border bg-white p-4"><span className="text-xs text-[#5F5A57]">الإيصالات الملغاة</span><strong className="mt-2 block text-2xl text-red-600">{receipts.filter((receipt) => receipt.status === 'cancelled').length}</strong></div>
+    <div className="grid grid-cols-3 gap-2 sm:gap-3">
+      <div className="min-w-0 rounded-lg border bg-white p-2.5 sm:p-4"><span className="block text-[10px] leading-tight text-[#5F5A57] sm:text-xs">إجمالي المقبوضات<span className="hidden sm:inline"> الصادرة</span></span><strong className="mt-2 block break-words text-lg leading-none sm:text-2xl">{total.toFixed(2)} <RiyalSign size="0.65em" /></strong></div>
+      <div className="min-w-0 rounded-lg border bg-white p-2.5 sm:p-4"><span className="block text-[10px] leading-tight text-[#5F5A57] sm:text-xs"><span className="hidden sm:inline">الإيصالات </span>الصادرة</span><strong className="mt-2 block text-lg leading-none sm:text-2xl">{issued.length}</strong></div>
+      <div className="min-w-0 rounded-lg border bg-white p-2.5 sm:p-4"><span className="block text-[10px] leading-tight text-[#5F5A57] sm:text-xs"><span className="hidden sm:inline">الإيصالات </span>الملغاة</span><strong className="mt-2 block text-lg leading-none text-red-600 sm:text-2xl">{receipts.filter((receipt) => receipt.status === 'cancelled').length}</strong></div>
     </div>
     <div className="grid gap-3 rounded-lg border bg-white p-3 sm:grid-cols-[1fr_180px]">
       <label className="relative"><Search size={17} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5F5A57]" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ابحث برقم الإيصال أو العميل أو الجوال" className="h-11 w-full rounded-lg border pr-10 pl-3 outline-none focus:border-[#C6A56B]" /></label>
