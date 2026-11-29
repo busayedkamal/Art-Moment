@@ -285,7 +285,11 @@ export default function Orders() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
                         <span className="truncate text-sm font-black text-[#171717]">{group.name}</span>
-                        <span className="shrink-0 text-xs font-black text-red-500">متبقي {group.totalRemaining.toFixed(2)} <RiyalSign /></span>
+                        {group.totalRemaining < 0.005 ? (
+                          <span className="shrink-0 text-xs font-black text-emerald-600">مدفوع</span>
+                        ) : (
+                          <span className="shrink-0 text-xs font-black text-red-500">متبقي {group.totalRemaining.toFixed(2)} <RiyalSign /></span>
+                        )}
                       </div>
                       <div className="mt-1 flex items-center gap-3 text-[11px] text-[#171717]/45">
                         <span dir="ltr">{group.phone || 'بدون جوال'}</span>
@@ -299,7 +303,7 @@ export default function Orders() {
                     <div className="space-y-2 border-t border-slate-100 bg-[#FAF9F7]/60 p-3">
                       {group.orders.map((order) => {
                         const remaining = Math.max(0, Number(order.total_amount || 0) - Number(order.deposit || 0) - Number(order.wallet_used || 0));
-                        const isPaid = remaining <= 0.5;
+                        const isPaid = remaining < 0.005;
                         const whatsappUrl = !isPaid ? buildPaymentReminderWhatsAppUrl(order, remaining) : '';
                         return (
                           <article key={order.id} className="rounded-xl border border-slate-100 bg-white p-3">
@@ -311,7 +315,7 @@ export default function Orders() {
                               <div><span className="block text-[10px] text-[#171717]/40">التاريخ</span><strong>{order.created_at && format(new Date(order.created_at), 'dd MMM yyyy', { locale: arSA })}</strong></div>
                               <div><span className="block text-[10px] text-[#171717]/40">المبلغ</span><strong>{Number(order.total_amount || 0).toFixed(2)} <RiyalSign /></strong></div>
                             </div>
-                            <div className={`mt-2 text-[10px] font-bold ${isPaid ? 'text-emerald-600' : 'text-red-500'}`}>{isPaid ? '✓ مدفوع بالكامل' : `متبقي: ${remaining.toFixed(2)} ر.س`}</div>
+                            <div className={`mt-2 text-[10px] font-bold ${isPaid ? 'text-emerald-600' : 'text-red-500'}`}>{isPaid ? 'مدفوع' : `متبقي: ${remaining.toFixed(2)} ر.س`}</div>
                             <div className="mt-3 flex gap-2 border-t border-slate-100 pt-3">
                               <Link to={`/app/orders/${order.id}`} className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-200 text-xs font-bold text-[#171717]/65 active:bg-[#FAF9F7]">
                                 عرض الطلب <ChevronRight size={15} className="rotate-180" />
@@ -364,8 +368,12 @@ export default function Orders() {
                               <span className="flex items-center gap-8">
                                 <span className="text-xs font-bold text-[#171717]/55">{group.orders.length} {group.orders.length === 1 ? 'طلب' : 'طلبات'}</span>
                                 <span className="min-w-32 text-left">
-                                  <span className="block text-[10px] text-[#171717]/40">إجمالي المتبقي</span>
-                                  <strong className={group.totalRemaining > 0.5 ? 'text-red-600' : 'text-emerald-600'}>{group.totalRemaining.toFixed(2)} <RiyalSign /></strong>
+                                  <span className="block text-[10px] text-[#171717]/40">حالة السداد</span>
+                                  {group.totalRemaining < 0.005 ? (
+                                    <strong className="text-emerald-600">مدفوع</strong>
+                                  ) : (
+                                    <strong className="text-red-600">متبقي {group.totalRemaining.toFixed(2)} <RiyalSign /></strong>
+                                  )}
                                 </span>
                                 <ChevronDown size={18} className={`text-[#C6A56B] transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                               </span>
@@ -374,7 +382,7 @@ export default function Orders() {
                         </tr>
                         {isExpanded && group.orders.map((order, orderIndex) => {
                           const remaining = Math.max(0, Number(order.total_amount || 0) - Number(order.deposit || 0) - Number(order.wallet_used || 0));
-                          const isPaid = remaining <= 0.5;
+                          const isPaid = remaining < 0.005;
                           const whatsappUrl = !isPaid ? buildPaymentReminderWhatsAppUrl(order, remaining) : '';
                           return (
                             <tr key={order.id} className="group bg-white transition-colors hover:bg-[#FAF9F7]/60">
@@ -382,7 +390,7 @@ export default function Orders() {
                               <td className="px-6 py-4 text-xs font-bold text-[#171717]/45">الطلب {orderIndex + 1} من {group.orders.length}</td>
                               <td className="px-6 py-4 text-sm font-medium text-[#171717]/60">{order.created_at && format(new Date(order.created_at), 'dd MMM yyyy', { locale: arSA })}</td>
                               <td className="px-6 py-4"><span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold ${getStatusColor(order.status)}`}>{getStatusText(order.status)}</span></td>
-                              <td className="px-6 py-4"><strong className="text-sm">{Number(order.total_amount || 0).toFixed(2)} <RiyalSign /></strong><span className={`mt-0.5 block text-[11px] font-bold ${isPaid ? 'text-emerald-500' : 'text-red-500'}`}>{isPaid ? '✓ مدفوع بالكامل' : `متبقي: ${remaining.toFixed(2)} ر.س`}</span></td>
+                              <td className="px-6 py-4"><strong className="text-sm">{Number(order.total_amount || 0).toFixed(2)} <RiyalSign /></strong><span className={`mt-0.5 block text-[11px] font-bold ${isPaid ? 'text-emerald-600' : 'text-red-500'}`}>{isPaid ? 'مدفوع' : `متبقي: ${remaining.toFixed(2)} ر.س`}</span></td>
                               <td className="px-6 py-4">
                                 <div className="flex items-center gap-2">
                                   <Link to={`/app/orders/${order.id}`} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#171717]/40 shadow-sm transition-all hover:border-[#E8B4BC]/40 hover:bg-[#E8B4BC]/5 hover:text-[#E8B4BC]" aria-label={`عرض الطلب ${order.id.slice(0, 6)}`} title="عرض الطلب"><ChevronRight size={17} className="rotate-180" /></Link>
