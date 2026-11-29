@@ -648,18 +648,15 @@ export default function OrderDetails() {
 
   const handleSaveCustomerData = async () => {
     try {
+      if (!customerData.created_at) return toast.error('حدد تاريخ الطلب');
       const updatedData = {
-        customer_name: customerData.customer_name,
-        phone: customerData.phone,
-        delivery_date: customerData.delivery_date,
         created_at: new Date(customerData.created_at).toISOString(),
-        source: customerData.source,
-        source_other: customerData.source_other
       };
-      await supabase.from('orders').update(updatedData).eq('id', id);
+      const { error } = await supabase.from('orders').update(updatedData).eq('id', id);
+      if (error) throw error;
       setOrder(prev => ({ ...prev, ...updatedData }));
       setIsEditingCustomer(false);
-      toast.success('تم التحديث');
+      toast.success('تم تحديث تاريخ الطلب');
     } catch {
       toast.error('فشل الحفظ');
     }
@@ -1437,36 +1434,28 @@ export default function OrderDetails() {
                   onClick={() => isEditingCustomer ? handleSaveCustomerData() : setIsEditingCustomer(true)}
                   className="text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded-lg"
                 >
-                  {isEditingCustomer ? 'حفظ' : 'تعديل'}
+                  {isEditingCustomer ? 'حفظ التاريخ' : 'تعديل التاريخ'}
                 </button>
               </div>
 
               <div className="space-y-4 text-sm">
                 <div>
                   <span className="text-[#171717]/70 text-xs block mb-1">الاسم</span>
-                  {isEditingCustomer ? (
-                    <input
-                      value={customerData.customer_name}
-                      onChange={e => setCustomerData({ ...customerData, customer_name: e.target.value })}
-                      className="w-full border rounded px-2 py-1 font-bold text-[#171717]"
-                    />
-                  ) : (
-                    <div className="font-bold text-[#171717] text-lg">{order.customer_name}</div>
-                  )}
+                  <div className="font-bold text-[#171717] text-lg">{order.customer_name}</div>
                 </div>
 
                 <div>
                   <span className="text-[#171717]/70 text-xs">الجوال</span>
-                  {isEditingCustomer ? (
-                    <input
-                      value={customerData.phone}
-                      onChange={e => setCustomerData({ ...customerData, phone: e.target.value })}
-                      className="w-full border rounded px-2 py-1"
-                    />
-                  ) : (
-                    <div className="font-mono dir-ltr text-right">{order.phone}</div>
-                  )}
+                  <div className="font-mono dir-ltr text-right">{order.phone}</div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => navigate(`/app/customers/${encodeURIComponent(order.customer_id || normalizePhone(order.phone).replace(/^0/, ''))}`)}
+                  className="inline-flex items-center gap-2 text-xs font-bold text-[#C6A56B] hover:text-[#171717]"
+                >
+                  <Pencil size={13} /> تعديل الاسم والجوال من ملف العميل
+                </button>
 
                 <div>
                   <span className="text-[#171717]/70 text-xs">تاريخ الطلب</span>

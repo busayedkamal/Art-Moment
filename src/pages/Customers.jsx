@@ -236,7 +236,7 @@ export default function Customers() {
   const [sortDesc, setSortDesc] = useState(true);
 
   const [expandedCustomerId, setExpandedCustomerId] = useState(null);
-  const [customerDetails, setCustomerDetails] = useState({ nickname: '', address: '', notes: '', adminStatus: 'active' });
+  const [customerDetails, setCustomerDetails] = useState({ name: '', phone: '', nickname: '', address: '', notes: '', adminStatus: 'active' });
   const [isSavingDetails, setIsSavingDetails] = useState(false);
   const [isDeletingCustomer, setIsDeletingCustomer] = useState(false);
   const [reviewingDeletionFor, setReviewingDeletionFor] = useState(null);
@@ -288,7 +288,7 @@ export default function Customers() {
       // 1) الطلبات
       const { data: ordersData, error: ordersError } = await supabase
         .from('orders')
-        .select('id, customer_name, phone, total_amount, deposit, wallet_used, created_at')
+        .select('id, customer_id, customer_name, phone, total_amount, deposit, wallet_used, created_at')
         .order('created_at', { ascending: false });
       if (ordersError) throw ordersError;
 
@@ -415,6 +415,7 @@ export default function Customers() {
             name: order.customer_name || 'غير معروف',
             phone: order.phone || '',
             cleanPhone: clean,
+            customerId: order.customer_id || null,
             totalRequired: 0,
             totalPaid: 0,
             debt: 0,
@@ -424,6 +425,7 @@ export default function Customers() {
         }
 
         map[key].orderIds.add(order.id);
+        if (!map[key].customerId && order.customer_id) map[key].customerId = order.customer_id;
         const totalAmount = Number(order.total_amount || 0);
         const paid = Number(order.deposit || 0);
         const walletUsed = Number(order.wallet_used || 0);
@@ -695,28 +697,30 @@ export default function Customers() {
     }
     setIsSavingDetails(true);
     try {
-      if (customer.cleanPhone) {
-        const { data: existingWallet } = await supabase
-          .from('wallets').select('id').eq('phone', customer.cleanPhone).maybeSingle();
+      const nextName = String(customerDetails.name || '').trim();
+      const nextCleanPhone = normalizePhoneValue(customerDetails.phone);
+      const nextPhone = phoneWithZero(nextCleanPhone);
+      if (!nextName) throw new Error('customer_name_required');
+      if (nextCleanPhone.length !== 9) throw new Error('customer_phone_invalid');
 
-        if (existingWallet) {
-          await supabase.from('wallets')
-            .update({ address: customerDetails.address, notes: customerDetails.notes })
-            .eq('id', existingWallet.id);
-        } else {
-          await supabase.from('wallets').insert([{
-            phone: customer.cleanPhone,
-            points_balance: 0,
-            address: customerDetails.address,
-            notes: customerDetails.notes
-          }]);
-        }
-      }
+      const printOrderIds = Array.from(customer.orderIds || []);
+      const storeOrderIds = Array.from(customer.storeOrderIds || []);
+      const oldCleanPhone = normalizePhoneValue(customer.phone);
+      const oldPhoneVariants = Array.from(new Set([
+        customer.phone,
+        oldCleanPhone,
+        phoneWithZero(oldCleanPhone),
+        oldCleanPhone ? `966${oldCleanPhone}` : '',
+        oldCleanPhone ? `+966${oldCleanPhone}` : '',
+        oldCleanPhone ? `00966${oldCleanPhone}` : '',
+      ].filter(Boolean)));
 
       if (customer.customerId) {
         const { error: customerError } = await supabase
           .from('customers')
           .update({
+            name: nextName,
+            phone: nextPhone,
             nickname: String(customerDetails.nickname || '').trim() || null,
             admin_notes: customerDetails.notes,
             admin_status: customerDetails.adminStatus || 'active',
@@ -725,26 +729,73 @@ export default function Customers() {
         if (customerError) throw customerError;
       }
 
+      if (customer.customerId || printOrderIds.length > 0) {
+        let orderUpdate = supabase.from('orders').update({ customer_name: nextName, phone: nextPhone });
+        orderUpdate = customer.customerId
+          ? orderUpdate.eq('customer_id', customer.customerId)
+          : orderUpdate.in('id', printOrderIds);
+        const { error } = await orderUpdate;
+        if (error) throw error;
+      }
+
+      if (customer.customerId || storeOrderIds.length > 0) {
+        let storeOrderUpdate = supabase.from('store_orders').update({ customer_name: nextName, phone: nextPhone });
+        storeOrderUpdate = customer.customerId
+          ? storeOrderUpdate.eq('customer_id', customer.customerId)
+          : storeOrderUpdate.in('id', storeOrderIds);
+        const { error } = await storeOrderUpdate;
+        if (error) throw error;
+      }
+
+      let walletLookup = supabase.from('wallets').select('id');
+      walletLookup = customer.customerId
+        ? walletLookup.eq('customer_id', customer.customerId)
+        : walletLookup.in('phone', oldPhoneVariants);
+      const { data: existingWallets, error: walletLookupError } = await walletLookup;
+      if (walletLookupError) throw walletLookupError;
+
+      if (existingWallets?.length) {
+        const { error } = await supabase.from('wallets')
+          .update({ phone: nextPhone, address: customerDetails.address, notes: customerDetails.notes })
+          .in('id', existingWallets.map(wallet => wallet.id));
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.from('wallets').insert([{
+          customer_id: customer.customerId || null,
+          phone: nextPhone,
+          points_balance: 0,
+          address: customerDetails.address,
+          notes: customerDetails.notes
+        }]);
+        if (error) throw error;
+      }
+
       await logAdminActivity({
         action: 'customer_details_updated',
         entityType: 'customer',
         entityId: customer.customerId || customer.cleanPhone,
         entityLabel: customer.name || customer.phone || 'عميل',
         oldValues: {
+          name: customer.name || '',
+          phone: customer.phone || '',
           nickname: customer.nickname || '',
           address: customer.address || '',
           notes: customer.adminNotes || customer.notes || '',
           admin_status: customer.adminStatus || 'active',
         },
         newValues: {
+          name: nextName,
+          phone: nextPhone,
           nickname: String(customerDetails.nickname || '').trim(),
           address: customerDetails.address || '',
           notes: customerDetails.notes || '',
           admin_status: customerDetails.adminStatus || 'active',
         },
         metadata: {
-          phone: customer.phone || '',
-          clean_phone: customer.cleanPhone || '',
+          previous_phone: customer.phone || '',
+          clean_phone: nextCleanPhone,
+          updated_print_orders: printOrderIds.length,
+          updated_store_orders: storeOrderIds.length,
           has_store_account: Boolean(customer.customerId),
         },
       });
@@ -753,7 +804,9 @@ export default function Customers() {
       toast.success("تم حفظ بيانات العميل بنجاح ✨");
       fetchData();
     } catch (error) {
-      toast.error("حدث خطأ أثناء الحفظ");
+      if (error?.message === 'customer_name_required') toast.error('الاسم الرسمي مطلوب');
+      else if (error?.message === 'customer_phone_invalid') toast.error('رقم الجوال يجب أن يكون رقمًا سعوديًا صحيحًا');
+      else toast.error("حدث خطأ أثناء الحفظ");
     } finally {
       setIsSavingDetails(false);
     }
@@ -1094,6 +1147,8 @@ export default function Customers() {
     } else {
       setExpandedCustomerId(customer.id);
       setCustomerDetails({
+        name: customer.name || '',
+        phone: phoneWithZero(customer.phone),
         nickname: customer.nickname || '',
         address: customer.address || '',
         notes: customer.adminNotes || customer.notes || '',
@@ -1120,6 +1175,8 @@ export default function Customers() {
     if (!customer) return;
     setExpandedCustomerId(customer.id);
     setCustomerDetails({
+      name: customer.name || '',
+      phone: phoneWithZero(customer.phone),
       nickname: customer.nickname || '',
       address: customer.address || '',
       notes: customer.adminNotes || customer.notes || '',
@@ -1771,6 +1828,19 @@ export default function Customers() {
                   {/* العنوان والملاحظات */}
                   <div className="space-y-3">
                     <div>
+                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#171717]/60 mb-1"><Users size={10}/> الاسم الرسمي</label>
+                      <input type="text" maxLength={120} value={customerDetails.name}
+                        onChange={(e) => setCustomerDetails({ ...customerDetails, name: e.target.value })}
+                        className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm font-bold outline-none focus:border-[#C6A56B]"/>
+                      <p className="mt-1 text-[9px] text-[#171717]/40">يُستخدم في الطلبات والإيصالات والتواصل.</p>
+                    </div>
+                    <div>
+                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#171717]/60 mb-1"><Phone size={10}/> رقم الجوال</label>
+                      <input type="tel" inputMode="numeric" dir="ltr" value={customerDetails.phone}
+                        onChange={(e) => setCustomerDetails({ ...customerDetails, phone: e.target.value })}
+                        className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm text-right outline-none focus:border-[#C6A56B]"/>
+                    </div>
+                    <div>
                       <label className="flex items-center gap-1 text-[10px] font-bold text-[#171717]/60 mb-1"><Tag size={10}/> الاسم التعريفي الداخلي</label>
                       <input type="text" maxLength={80} placeholder="مثال: أم محمد (اختياري)" value={customerDetails.nickname}
                         disabled={!customer.customerId}
@@ -2172,9 +2242,35 @@ export default function Customers() {
                             {/* القسم الأيسر: التفاصيل القابلة للتعديل */}
                             <div className="bg-white p-5 rounded-2xl border border-[#E8B4BC]/20 shadow-sm flex flex-col">
                               <h4 className="font-bold text-[#171717] mb-4 flex items-center gap-2 border-b border-[#FAF9F7] pb-3">
-                                <StickyNote size={18} className="text-[#E8B4BC]" /> تفاصيل وشحن العميل
+                                <StickyNote size={18} className="text-[#E8B4BC]" /> بيانات وتفاصيل العميل
                               </h4>
                               <div className="space-y-4 flex-1">
+                                <div>
+                                  <label className="flex items-center gap-1 text-xs font-bold text-[#171717]/70 mb-1.5">
+                                    <Users size={12} /> الاسم الرسمي
+                                  </label>
+                                  <input
+                                    type="text"
+                                    maxLength={120}
+                                    value={customerDetails.name}
+                                    onChange={(e) => setCustomerDetails({ ...customerDetails, name: e.target.value })}
+                                    className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm font-bold outline-none focus:border-[#C6A56B] transition-colors"
+                                  />
+                                  <p className="mt-1 text-[10px] text-[#171717]/40">يُستخدم في الطلبات والإيصالات والتواصل.</p>
+                                </div>
+                                <div>
+                                  <label className="flex items-center gap-1 text-xs font-bold text-[#171717]/70 mb-1.5">
+                                    <Phone size={12} /> رقم الجوال
+                                  </label>
+                                  <input
+                                    type="tel"
+                                    inputMode="numeric"
+                                    dir="ltr"
+                                    value={customerDetails.phone}
+                                    onChange={(e) => setCustomerDetails({ ...customerDetails, phone: e.target.value })}
+                                    className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm text-right outline-none focus:border-[#C6A56B] transition-colors"
+                                  />
+                                </div>
                                 <div>
                                   <label className="flex items-center gap-1 text-xs font-bold text-[#171717]/70 mb-1.5">
                                     <Tag size={12} /> الاسم التعريفي الداخلي
