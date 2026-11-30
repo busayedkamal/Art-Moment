@@ -20,10 +20,12 @@ import {
   ClipboardList,
   ChartNoAxesCombined,
   ChevronDown,
-  ReceiptText
+  ReceiptText,
+  Star
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { supabase } from '../../lib/supabase';
 
 export default function Layout() {
   const { signOut } = useAuth();
@@ -31,6 +33,20 @@ export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [pendingReviews, setPendingReviews] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    const loadPendingReviews = async () => {
+      const { count, error } = await supabase
+        .from('reviews')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'pending');
+      if (active && !error) setPendingReviews(count || 0);
+    };
+    loadPendingReviews();
+    return () => { active = false; };
+  }, [location.pathname]);
 
   const storeNavItems = [
     { path: '/app/products', label: 'المتجر', icon: <Package size={18} /> },
@@ -51,6 +67,7 @@ export default function Layout() {
     { path: '/app/dashboard', label: 'الرئيسية',   icon: <LayoutDashboard size={20} /> },
     { path: '/app/orders',    label: 'الطلبات',    icon: <ShoppingCart size={20} /> },
     { path: '/app/customers', label: 'العملاء',    icon: <Users size={20} /> },
+    { path: '/app/reviews',   label: 'تقييمات العملاء', icon: <Star size={20} />, badge: pendingReviews },
     { path: '/app/receipts',  label: 'إيصالات القبض', icon: <ReceiptText size={20} /> },
     { path: '/app/reports',   label: 'التقارير',   icon: <FileBarChart size={20} /> },
     { path: '/app/expenses',  label: 'المصروفات',  icon: <Wallet size={20} /> },
@@ -114,7 +131,12 @@ export default function Layout() {
                 `}
               >
                 {item.icon}
-                {item.label}
+                <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                {item.badge > 0 && (
+                  <span className="min-w-5 rounded-full bg-red-500 px-1.5 py-0.5 text-center text-[10px] font-black text-white">
+                    {item.badge > 99 ? '99+' : item.badge}
+                  </span>
+                )}
               </Link>
             );
           })}
