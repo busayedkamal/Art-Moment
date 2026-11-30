@@ -360,10 +360,14 @@ export default function Dashboard() {
                 const whatsappUrl = buildPaymentReminderWhatsAppUrl(order, remaining);
                 return (
                   <div key={order.id} className="flex items-center justify-between p-3 bg-red-50/60 hover:bg-red-50 rounded-xl border border-red-100/80 transition-colors group">
-                    <div>
-                      <p className="font-bold text-[#262626] text-sm leading-tight">{order.customer_name}</p>
+                    <Link
+                      to={`/app/orders/${order.id}`}
+                      className="min-w-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]"
+                      aria-label={`فتح طلب ${order.customer_name}`}
+                    >
+                      <p className="truncate font-bold text-[#262626] text-sm leading-tight transition-colors hover:text-[#404040] hover:underline">{order.customer_name}</p>
                       <p className="text-[10px] text-[#666666] mt-0.5 font-mono">#{order.id.slice(0, 6)}</p>
-                    </div>
+                    </Link>
                     <div className="flex items-center gap-2">
                       <span className="text-red-600 font-black text-sm">{remaining.toFixed(0)} <RiyalSign /></span>
                       {whatsappUrl && (
