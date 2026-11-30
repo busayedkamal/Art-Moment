@@ -15,11 +15,20 @@ const STATUS_META = {
 
 async function signReviewMedia(rows) {
   const media = rows.flatMap((row) => row.review_media || []);
-  if (!media.length) return rows;
-  const { data, error } = await supabase.storage.from('review-media').createSignedUrls(media.map((item) => item.storage_path), 3600);
+  const { data, error } = media.length
+    ? await supabase.storage.from('review-media').createSignedUrls(media.map((item) => item.storage_path), 3600)
+    : { data: [], error: null };
   if (error) throw error;
   const map = new Map((data || []).map((item) => [item.path, item.signedUrl]));
-  return rows.map((row) => ({ ...row, review_media: (row.review_media || []).map((item) => ({ ...item, url: map.get(item.storage_path) || '' })) }));
+  return rows.map((row) => ({
+    ...row,
+    review_media: (row.review_media || []).map((item) => ({ ...item, url: map.get(item.storage_path) || '' })),
+    review_replies: Array.isArray(row.review_replies)
+      ? row.review_replies
+      : row.review_replies
+        ? [row.review_replies]
+        : [],
+  }));
 }
 
 function ManualReviewModal({ onClose, onCreated }) {

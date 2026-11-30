@@ -167,15 +167,22 @@ async function appendSignedMedia(rows: any[]) {
     ? await service.storage.from('review-media').createSignedUrls(media.map((item: any) => item.storage_path), 3600)
     : { data: [] };
   const urlByPath = new Map((data || []).map((item: any) => [item.path, item.signedUrl]));
-  return rows.map((row) => ({
-    ...row,
-    review_media: (row.review_media || []).filter((item: any) => item.is_visible).map((item: any) => ({
-      id: item.id, media_type: item.media_type, mime_type: item.mime_type, url: urlByPath.get(item.storage_path) || '',
-    })),
-    review_replies: (row.review_replies || [])
-      .filter((item: any) => item.published)
-      .map((item: any) => ({ reply_text: item.reply_text, published: true })),
-  }));
+  return rows.map((row) => {
+    const replies = Array.isArray(row.review_replies)
+      ? row.review_replies
+      : row.review_replies
+        ? [row.review_replies]
+        : [];
+    return {
+      ...row,
+      review_media: (row.review_media || []).filter((item: any) => item.is_visible).map((item: any) => ({
+        id: item.id, media_type: item.media_type, mime_type: item.mime_type, url: urlByPath.get(item.storage_path) || '',
+      })),
+      review_replies: replies
+        .filter((item: any) => item.published)
+        .map((item: any) => ({ reply_text: item.reply_text, published: true })),
+    };
+  });
 }
 
 async function listPublished(body: any) {
