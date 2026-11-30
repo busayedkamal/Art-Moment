@@ -26,6 +26,7 @@ import SeoHead from './components/SeoHead';
 
 import { localizeProductOptions } from './utils/productOptions';
 import { useLanguage } from './contexts/LanguageContext';
+import { invokeReview, plainReviewText } from './utils/reviewApi';
 
 import promoVideo from './assets/printing-quality.mp4';
 import printedPhotos from './assets/printed-photos-optimized.jpg';
@@ -210,9 +211,16 @@ export default function LandingPage() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isAccountSidebarOpen, setIsAccountSidebarOpen] = useState(false);
   const [customer, setCustomer]               = useState(null);
+  const [latestReviews, setLatestReviews]     = useState([]);
 
   useEffect(() => {
     setCustomer(getCustomerSession());
+  }, []);
+
+  useEffect(() => {
+    invokeReview({ action: 'list', page: 1, limit: 3, sort: 'newest' })
+      .then((result) => setLatestReviews(result?.reviews || []))
+      .catch(() => setLatestReviews([]));
   }, []);
 
   const handleLogout = () => {
@@ -643,27 +651,33 @@ export default function LandingPage() {
           <h2 className="text-2xl sm:text-4xl font-black text-[#262626]">{copy.reviewsTitle}</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
-          {REVIEWS.map((review) => {
-            const reviewName = language === 'en' ? review.nameEn : review.name;
+          {(latestReviews.length ? latestReviews : REVIEWS).map((review) => {
+            const isLive = Boolean(review.public_id);
+            const reviewName = isLive ? review.reviewer_name : (language === 'en' ? review.nameEn : review.name);
+            const reviewText = isLive ? plainReviewText(review.published_content) : (language === 'en' ? review.commentEn : review.comment);
             return (
-              <article key={review.id} className="bg-white border border-[#262626]/10 rounded-lg p-6 sm:p-8 shadow-sm">
+              <article key={review.public_id || review.id} className="bg-white border border-[#262626]/10 rounded-lg p-6 sm:p-8 shadow-sm">
                 <Quote size={28} strokeWidth={1.5} className="text-[#E8B4BC] mb-6" />
                 <div className="flex gap-1 text-[#C6A56B] mb-4" aria-label={`${review.rating} / 5`}>
                   {[...Array(5)].map((_, index) => (
                     <Star key={index} size={15} fill={index < review.rating ? 'currentColor' : 'none'} className={index < review.rating ? '' : 'text-[#666666]/35'} />
                   ))}
                 </div>
-                <p className="text-sm text-[#666666] leading-7 min-h-20">“{language === 'en' ? review.commentEn : review.comment}”</p>
+                <p className="text-sm text-[#666666] leading-7 min-h-20 line-clamp-3">“{reviewText}”</p>
                 <div className="mt-6 pt-5 border-t border-[#262626]/10 flex items-center gap-3">
                   <span className="w-9 h-9 rounded-full bg-[#FAF9F7] grid place-items-center font-black text-[#262626]">{reviewName.charAt(0)}</span>
                   <div>
                     <p className="font-black text-sm text-[#262626]">{reviewName}</p>
-                    <p className="text-[10px] text-[#666666]">{copy.verifiedReview}</p>
+                    <p className="text-[10px] text-[#666666]">{isLive ? (review.is_verified ? copy.verifiedReview : 'مراجعة عميل') : copy.verifiedReview}</p>
                   </div>
                 </div>
               </article>
             );
           })}
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          <Link to="/reviews" className="inline-flex h-11 items-center rounded-lg bg-[#262626] px-5 text-sm font-black text-white transition-colors hover:bg-[#404040]">عرض جميع التقييمات</Link>
+          <Link to="/reviews#share-review" className="inline-flex h-11 items-center rounded-lg border border-[#262626]/15 bg-white px-5 text-sm font-bold text-[#262626]">شارك تجربتك</Link>
         </div>
       </section>
 

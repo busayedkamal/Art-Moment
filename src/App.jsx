@@ -24,6 +24,7 @@ const CustomerAccountPage = lazy(() => import('./pages/CustomerAccountPage.jsx')
 const StorePaymentResult = lazy(() => import('./pages/StorePaymentResult.jsx'))
 const MarketingUnsubscribePage = lazy(() => import('./pages/MarketingUnsubscribePage.jsx'))
 const ReceiptVerificationPage = lazy(() => import('./pages/ReceiptVerificationPage.jsx'))
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage.jsx'))
 const ProductManagement = lazy(() => import('./pages/ProductManagement.jsx'))
 const StoreOrdersManagement = lazy(() => import('./pages/StoreOrdersManagement.jsx'))
 const ManualStoreOrder = lazy(() => import('./pages/ManualStoreOrder.jsx'))
@@ -43,6 +44,7 @@ const Reports = lazy(() => import('./pages/Reports.jsx'))
 const Settings = lazy(() => import('./pages/Settings.jsx'))
 const Expenses = lazy(() => import('./pages/Expenses.jsx'))
 const Receipts = lazy(() => import('./pages/Receipts.jsx'))
+const AdminReviews = lazy(() => import('./pages/AdminReviews.jsx'))
 
 // الإطار العام
 const Layout = lazy(() => import('./components/layout/Layout.jsx'))
@@ -93,6 +95,7 @@ function AppRoutes() {
       <Route path="/store/orders/:orderId" element={<CustomerOrdersPage />} />
       <Route path="/marketing/unsubscribe" element={<MarketingUnsubscribePage />} />
       <Route path="/receipt/:receiptNumber/:token" element={<ReceiptVerificationPage />} />
+      <Route path="/reviews" element={<ReviewsPage />} />
       
       {/* 2. صفحة دخول الأدمن */}
       <Route path="/admin/login" element={<AdminLoginPage />} />
@@ -117,6 +120,7 @@ function AppRoutes() {
         <Route path="reports" element={<Reports />} />
         <Route path="expenses" element={<Expenses />} />
         <Route path="receipts" element={<Receipts />} />
+        <Route path="reviews" element={<AdminReviews />} />
         <Route path="settings" element={<Settings />} />
         <Route path="products" element={<ProductManagement />} />
         <Route path="store-orders" element={<StoreOrdersManagement />} />
@@ -155,6 +159,10 @@ const PUBLIC_ROUTE_META = {
   '/privacy': {
     title: 'سياسة الخصوصية | لحظة فن',
     description: 'تعرف على طريقة تعامل لحظة فن مع بيانات العملاء والصور المرفوعة ومدة الاحتفاظ بها وحمايتها.',
+  },
+  '/reviews': {
+    title: 'تقييمات عملاء لحظة فن | تجارب وآراء حقيقية',
+    description: 'اطلع على تقييمات وتجارب عملاء لحظة فن مع طباعة الصور والمنتجات، وشارك تجربتك وصورك معنا.',
   },
 }
 

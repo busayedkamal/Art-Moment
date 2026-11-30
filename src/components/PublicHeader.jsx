@@ -21,6 +21,7 @@ const copy = {
     store: 'المتجر',
     track: 'تتبع طلبك',
     about: 'عن لحظة فن',
+    reviews: 'آراء العملاء',
     search: 'البحث في المتجر',
     cart: 'السلة',
     login: 'تسجيل الدخول',
@@ -36,6 +37,7 @@ const copy = {
     store: 'Store',
     track: 'Track Order',
     about: 'About Art Moment',
+    reviews: 'Reviews',
     search: 'Search the store',
     cart: 'Cart',
     login: 'Sign In',
@@ -106,6 +108,9 @@ export default function PublicHeader({
           <Link to="/#why" className="px-3 py-3 text-sm font-bold text-[#666666] transition-colors hover:text-[#B96F7D]">
             {text.about}
           </Link>
+          <Link to="/reviews" className="px-3 py-3 text-sm font-bold text-[#666666] transition-colors hover:text-[#B96F7D]">
+            {text.reviews}
+          </Link>
         </nav>
 
         <div className="flex items-center justify-end gap-2">
@@ -163,6 +168,7 @@ export default function PublicHeader({
             <Link to="/store" className="flex min-h-11 items-center border-b border-[#262626]/10 px-2 text-sm font-bold">{text.store}</Link>
             <Link to="/track" className="flex min-h-11 items-center border-b border-[#262626]/10 px-2 text-sm font-bold">{text.track}</Link>
             <Link to="/#why" className="flex min-h-11 items-center border-b border-[#262626]/10 px-2 text-sm font-bold">{text.about}</Link>
+            <Link to="/reviews" className="flex min-h-11 items-center border-b border-[#262626]/10 px-2 text-sm font-bold">{text.reviews}</Link>
             {customer && <Link to="/store/orders" className="flex min-h-11 items-center border-b border-[#262626]/10 px-2 text-sm font-bold">{text.orders}</Link>}
             <Link to={adminPath} className="flex min-h-11 items-center gap-2 border-b border-[#262626]/10 px-2 text-sm font-bold text-[#666666]">
               <ShieldCheck size={18} className="text-[#9B773D]" /> {text.admin}

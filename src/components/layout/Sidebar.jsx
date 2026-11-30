@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { clearAdminSession } from '../utils/auth';
@@ -14,12 +14,13 @@ import {
   History,
   ClipboardList,
   ChartNoAxesCombined,
+  Star,
   LogOut,
 } from 'lucide-react';
 
 import logo from '../assets/logo-art-moment.svg';
 
-function NavItem({ to, label, icon: Icon }) {
+function NavItem({ to, label, icon: Icon, badge = 0 }) {
   return (
     <NavLink
       to={to}
@@ -39,12 +40,22 @@ function NavItem({ to, label, icon: Icon }) {
         </span>
       ) : null}
       <span className="truncate">{label}</span>
+      {badge > 0 && <span className="mr-auto min-w-5 rounded-full bg-red-500 px-1.5 py-0.5 text-center text-[10px] text-white">{badge > 99 ? '99+' : badge}</span>}
     </NavLink>
   );
 }
 
 export default function Sidebar() {
   const navigate = useNavigate();
+  const [pendingReviews, setPendingReviews] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    supabase.from('reviews').select('id', { count: 'exact', head: true }).eq('status', 'pending')
+      .then(({ count }) => { if (active) setPendingReviews(count || 0); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   const handleLogout = async () => {
     try {
@@ -72,6 +83,7 @@ export default function Sidebar() {
         <NavItem to="/app/tasks" label="مهام تحتاج إجراء" icon={ClipboardList} />
         <NavItem to="/app/orders" label="الطلبات" icon={ShoppingCart} />
         <NavItem to="/app/customers" label="العملاء" icon={Users} />
+        <NavItem to="/app/reviews" label="تقييمات العملاء" icon={Star} badge={pendingReviews} />
         <NavItem to="/app/reports" label="التقارير" icon={FileText} />
         <NavItem to="/app/expenses" label="المصروفات" icon={Receipt} />
         <NavItem to="/app/notifications" label="الإشعارات" icon={Bell} />
