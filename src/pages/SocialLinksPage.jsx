@@ -102,12 +102,12 @@ export default function SocialLinksPage() {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#FAF9F7] text-[#393737] font-['Tajawal']">
+    <div dir="rtl" className="min-h-screen bg-[#FAF9F7] text-[#262626] font-['Tajawal']">
       <header className="h-20 border-b border-[#E8B4BC]/20 bg-white/90">
         <div className="h-full w-full px-4 sm:px-7 lg:px-10 flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8B4BC]/25 bg-white text-[#171717] transition-colors hover:border-[#C6A56B] hover:text-[#C6A56B]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8B4BC]/25 bg-white text-[#262626] transition-colors hover:border-[#C6A56B] hover:text-[#C6A56B]"
             aria-label="العودة إلى الصفحة الرئيسية"
           >
             <House size={19} />
@@ -126,7 +126,7 @@ export default function SocialLinksPage() {
           <button
             type="button"
             onClick={sharePage}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8B4BC]/25 bg-white text-[#171717] transition-colors hover:border-[#E8B4BC] hover:text-[#E8B4BC]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8B4BC]/25 bg-white text-[#262626] transition-colors hover:border-[#E8B4BC] hover:text-[#E8B4BC]"
             aria-label={copied ? 'تم نسخ رابط الصفحة' : 'مشاركة الصفحة'}
           >
             {copied ? <Check size={19} /> : <Share2 size={19} />}
@@ -143,7 +143,7 @@ export default function SocialLinksPage() {
           />
           <p className="mt-4 text-xs font-black text-[#C6A56B]">الحسابات الرسمية</p>
           <h1 className="mt-2 text-3xl font-black sm:text-4xl">لحظة فن في مكان واحد</h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#171717]/65 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#666666] sm:text-base">
             تابع جديد الطباعة والمنتجات، وتواصل معنا مباشرة عبر حساباتنا الرسمية.
           </p>
         </section>
@@ -175,17 +175,17 @@ export default function SocialLinksPage() {
                     style={{ backgroundColor: social.color }}
                   />
                 </span>
-                <span dir="ltr" className="mt-1 block truncate text-left text-xs font-bold text-[#171717]/75">
+                <span dir="ltr" className="mt-1 block truncate text-left text-xs font-bold text-[#666666]">
                   {social.account}
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-[#171717]/55">
+                <span className="mt-1 block text-xs leading-5 text-[#666666]">
                   {social.description}
                 </span>
               </span>
 
               <ExternalLink
                 size={18}
-                className="shrink-0 text-[#171717]/30 transition-colors group-hover:text-[#C6A56B]"
+                className="shrink-0 text-[#666666]/70 transition-colors group-hover:text-[#C6A56B]"
               />
             </a>
           ))}
@@ -194,14 +194,14 @@ export default function SocialLinksPage() {
         <section className="mt-7 grid grid-cols-2 gap-3">
           <Link
             to="/store"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#171717] px-4 text-sm font-black text-white transition-colors hover:bg-[#393737]"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#262626] px-4 text-sm font-black text-white transition-colors hover:bg-[#404040]"
           >
             <ShoppingBag size={18} />
             المتجر
           </Link>
           <Link
             to="/"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#E8B4BC]/30 bg-white px-4 text-sm font-black text-[#171717] transition-colors hover:border-[#C6A56B]"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#E8B4BC]/30 bg-white px-4 text-sm font-black text-[#262626] transition-colors hover:border-[#C6A56B]"
           >
             الصفحة الرئيسية
             <ArrowLeft size={18} />
@@ -218,7 +218,7 @@ export default function SocialLinksPage() {
         </button>
       </main>
 
-      <footer className="border-t border-[#E8B4BC]/15 px-4 py-6 text-center text-xs font-bold text-[#171717]/45">
+      <footer className="border-t border-[#E8B4BC]/15 px-4 py-6 text-center text-xs font-bold text-[#666666]">
         جميع الحقوق محفوظة للحظة فن © {new Date().getFullYear()}
       </footer>
     </div>

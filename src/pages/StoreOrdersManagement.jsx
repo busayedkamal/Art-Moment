@@ -1182,7 +1182,7 @@ export default function StoreOrdersManagement() {
   // ── Render ─────────────────────────────────────────────────────────────────
 
   return (
-    <div className="text-[#171717]" dir="rtl">
+    <div className="text-[#262626]" dir="rtl">
 
       {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -1190,13 +1190,13 @@ export default function StoreOrdersManagement() {
           <h1 className="text-xl font-black flex items-center gap-2">
             <ShoppingBag size={22} className="text-[#E8B4BC]" /> طلبات المتجر
           </h1>
-          <p className="text-sm text-[#171717]/50 mt-0.5">إدارة الطلبات الواردة من متجر لحظة فن</p>
+          <p className="text-sm text-[#666666] mt-0.5">إدارة الطلبات الواردة من متجر لحظة فن</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => navigate('/app/store-orders/new')}
-            className="flex items-center gap-2 rounded-xl bg-[#171717] px-4 py-2.5 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#C6A56B]"
+            className="flex items-center gap-2 rounded-xl bg-[#262626] px-4 py-2.5 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#C6A56B]"
           >
             <Plus size={15} /> طلب يدوي جديد
           </button>
@@ -1213,8 +1213,8 @@ export default function StoreOrdersManagement() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="bg-white p-5 rounded-2xl border border-[#E8B4BC]/20 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs text-[#171717]/60 font-bold mb-1">إجمالي المبيعات</p>
-            <h3 className="text-2xl font-black text-[#171717]">{totalOrdersValue.toFixed(2)} <span className="text-sm">ر.س</span></h3>
+            <p className="text-xs text-[#666666] font-bold mb-1">إجمالي المبيعات</p>
+            <h3 className="text-2xl font-black text-[#262626]">{totalOrdersValue.toFixed(2)} <span className="text-sm">ر.س</span></h3>
           </div>
           <div className="w-12 h-12 rounded-full bg-[#E8B4BC]/10 flex items-center justify-center text-[#E8B4BC]"><ShoppingBag size={24} /></div>
         </div>
@@ -1240,8 +1240,8 @@ export default function StoreOrdersManagement() {
           onClick={() => setFilterStatus('all')}
           className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-all ${
             filterStatus === 'all'
-              ? 'bg-[#171717] text-white border-[#171717]'
-              : 'bg-white text-[#171717]/60 border-[#E8B4BC]/20 hover:border-[#E8B4BC]'
+              ? 'bg-[#262626] text-white border-[#262626]'
+              : 'bg-white text-[#666666] border-[#E8B4BC]/20 hover:border-[#E8B4BC]'
           }`}
         >
           الكل ({orders.length})
@@ -1256,7 +1256,7 @@ export default function StoreOrdersManagement() {
               className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-all ${
                 filterStatus === key
                   ? `${cfg.bgClass} ${cfg.textClass} border-current`
-                  : 'bg-white text-[#171717]/60 border-[#E8B4BC]/20 hover:border-[#E8B4BC]'
+                  : 'bg-white text-[#666666] border-[#E8B4BC]/20 hover:border-[#E8B4BC]'
               }`}
             >
               {cfg.label} ({count})
@@ -1267,11 +1267,11 @@ export default function StoreOrdersManagement() {
 
       {/* ── Orders Table ── */}
       {loading ? (
-        <div className="flex items-center justify-center py-24 text-[#171717]/40">
+        <div className="flex items-center justify-center py-24 text-[#666666]">
           <div className="w-8 h-8 border-4 border-[#E8B4BC]/30 border-t-[#E8B4BC] rounded-full animate-spin" />
         </div>
       ) : filteredOrders.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 text-[#171717]/40">
+        <div className="flex flex-col items-center justify-center py-24 text-[#666666]">
           <ShoppingBag size={40} className="mb-3 opacity-30" />
           <p className="font-bold">لا توجد طلبات</p>
         </div>
@@ -1282,23 +1282,23 @@ export default function StoreOrdersManagement() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-[#FAF9F7] border-b border-[#E8B4BC]/15">
-                  <th className="text-right py-3 px-5 font-bold text-[#171717]/60 text-xs">رقم الطلب</th>
-                  <th className="text-right py-3 px-4 font-bold text-[#171717]/60 text-xs">العميل</th>
-                  <th className="text-right py-3 px-4 font-bold text-[#171717]/60 text-xs">الجوال</th>
-                  <th className="text-right py-3 px-4 font-bold text-[#171717]/60 text-xs">الإجمالي</th>
-                  <th className="text-right py-3 px-4 font-bold text-[#171717]/60 text-xs">التاريخ</th>
-                  <th className="text-right py-3 px-4 font-bold text-[#171717]/60 text-xs">الحالة</th>
+                  <th className="text-right py-3 px-5 font-bold text-[#666666] text-xs">رقم الطلب</th>
+                  <th className="text-right py-3 px-4 font-bold text-[#666666] text-xs">العميل</th>
+                  <th className="text-right py-3 px-4 font-bold text-[#666666] text-xs">الجوال</th>
+                  <th className="text-right py-3 px-4 font-bold text-[#666666] text-xs">الإجمالي</th>
+                  <th className="text-right py-3 px-4 font-bold text-[#666666] text-xs">التاريخ</th>
+                  <th className="text-right py-3 px-4 font-bold text-[#666666] text-xs">الحالة</th>
                   <th className="py-3 px-4" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#FAF9F7]">
                 {filteredOrders.map(order => (
                   <tr key={order.id} className="hover:bg-[#FAF9F7]/60 transition-colors">
-                    <td className="py-3.5 px-5 font-mono text-xs text-[#171717]/50">
+                    <td className="py-3.5 px-5 font-mono text-xs text-[#666666]">
                       #{order.id.toString().slice(0, 6)}
                     </td>
                     <td className="py-3.5 px-4 font-bold">{order.customer_name}</td>
-                    <td className="py-3.5 px-4 font-mono text-sm text-[#171717]/70">{order.phone}</td>
+                    <td className="py-3.5 px-4 font-mono text-sm text-[#666666]">{order.phone}</td>
                     <td className="py-3.5 px-4">
                       <div className="font-black text-[#C6A56B] text-sm leading-tight">
                         {(Number(order.total_amount || 0) + Number(order.delivery_fee || 0)).toFixed(2)} <span className="text-[10px] font-normal">ر.س</span>
@@ -1312,7 +1312,7 @@ export default function StoreOrdersManagement() {
                         );
                       })()}
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-[#171717]/50 font-mono">
+                    <td className="py-3.5 px-4 text-xs text-[#666666] font-mono">
                       {new Date(order.created_at).toLocaleDateString('en-GB')}
                     </td>
                     <td className="py-3.5 px-4">
@@ -1321,7 +1321,7 @@ export default function StoreOrdersManagement() {
                     <td className="py-3.5 px-4">
                       <button
                         onClick={() => openModal(order)}
-                        className="flex items-center gap-1.5 bg-[#171717]/5 hover:bg-[#E8B4BC]/15 text-[#171717] px-3 py-1.5 rounded-lg text-xs font-bold transition-colors"
+                        className="flex items-center gap-1.5 bg-[#262626]/5 hover:bg-[#E8B4BC]/15 text-[#262626] px-3 py-1.5 rounded-lg text-xs font-bold transition-colors"
                       >
                         <Eye size={13} /> تفاصيل
                       </button>
@@ -1341,7 +1341,7 @@ export default function StoreOrdersManagement() {
                     <span className="font-black text-sm truncate">{order.customer_name}</span>
                     <StatusBadge status={order.status} />
                   </div>
-                  <p className="font-mono text-xs text-[#171717]/50">{order.phone}</p>
+                  <p className="font-mono text-xs text-[#666666]">{order.phone}</p>
                   <div className="flex items-center gap-3 mt-1.5 flex-wrap">
                     <span className="font-black text-[#C6A56B] text-sm">
                       {(Number(order.total_amount || 0) + Number(order.delivery_fee || 0)).toFixed(2)} ر.س
@@ -1354,7 +1354,7 @@ export default function StoreOrdersManagement() {
                         </span>
                       );
                     })()}
-                    <span className="text-[10px] text-[#171717]/40 font-mono">
+                    <span className="text-[10px] text-[#666666] font-mono">
                       {new Date(order.created_at).toLocaleDateString('en-GB')}
                     </span>
                   </div>
@@ -1363,7 +1363,7 @@ export default function StoreOrdersManagement() {
                   onClick={() => openModal(order)}
                   className="p-2.5 bg-[#FAF9F7] rounded-xl hover:bg-[#E8B4BC]/15 transition-colors shrink-0"
                 >
-                  <Eye size={16} className="text-[#171717]" />
+                  <Eye size={16} className="text-[#262626]" />
                 </button>
               </div>
             ))}
@@ -1374,7 +1374,7 @@ export default function StoreOrdersManagement() {
       {/* ── Order Details Modal ── */}
       {selectedOrder && (
         <div
-          className="fixed top-0 left-0 w-full h-[100dvh] z-[60] flex items-end md:items-center justify-center p-0 md:p-4 bg-black/40 backdrop-blur-sm"
+          className="fixed top-0 left-0 w-full h-[100dvh] z-[60] flex items-end md:items-center justify-center p-0 md:p-4 bg-[#262626]/40 backdrop-blur-sm"
           onClick={(e) => e.target === e.currentTarget && closeModal()}
         >
           <div className="bg-white w-full max-w-2xl rounded-t-[2rem] md:rounded-3xl shadow-2xl max-h-[85dvh] md:max-h-[90dvh] flex flex-col overflow-hidden animate-in slide-in-from-bottom-8 md:slide-in-from-bottom-0 md:zoom-in-95 duration-200" dir="rtl">
@@ -1387,7 +1387,7 @@ export default function StoreOrdersManagement() {
                 </button>
                 <div>
                   <h2 className="font-black text-base flex items-center gap-2">تفاصيل الطلب</h2>
-                  <p className="text-xs font-mono text-[#171717]/50">#{selectedOrder.id.toString().slice(0, 6)}</p>
+                  <p className="text-xs font-mono text-[#666666]">#{selectedOrder.id.toString().slice(0, 6)}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -1412,7 +1412,7 @@ export default function StoreOrdersManagement() {
                 {/* ── Customer Info (View / Edit Mode) ── */}
                 <div className="bg-[#FAF9F7] rounded-2xl p-4 space-y-4 shadow-sm border border-[#E8B4BC]/10">
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-bold text-sm text-[#171717]/60 flex items-center gap-1.5">
+                    <h3 className="font-bold text-sm text-[#666666] flex items-center gap-1.5">
                       <User size={14} className="text-[#E8B4BC]" /> بيانات العميل
                     </h3>
                     {isEditing && (
@@ -1430,31 +1430,31 @@ export default function StoreOrdersManagement() {
                   {isEditing ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-[10px] text-[#171717]/50 block mb-1">الاسم</label>
+                        <label className="text-[10px] text-[#666666] block mb-1">الاسم</label>
                         <input type="text" value={editForm.customer_name} onChange={e => setEditForm({...editForm, customer_name: e.target.value})} className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#E8B4BC]" />
                       </div>
                       <div>
-                        <label className="text-[10px] text-[#171717]/50 block mb-1">الجوال</label>
+                        <label className="text-[10px] text-[#666666] block mb-1">الجوال</label>
                         <input type="text" value={editForm.phone} onChange={e => setEditForm({...editForm, phone: e.target.value})} className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none font-mono focus:border-[#E8B4BC]" />
                       </div>
                       <div>
-                        <label className="text-[10px] text-[#171717]/50 block mb-1">الإجمالي (ر.س)</label>
+                        <label className="text-[10px] text-[#666666] block mb-1">الإجمالي (ر.س)</label>
                         <input type="number" value={editForm.total_amount} onChange={e => setEditForm({...editForm, total_amount: e.target.value})} className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#E8B4BC]" />
                       </div>
                       <div>
-                        <label className="text-[10px] text-[#171717]/50 block mb-1">المدينة</label>
+                        <label className="text-[10px] text-[#666666] block mb-1">المدينة</label>
                         <input type="text" value={editForm.city} onChange={e => setEditForm({...editForm, city: e.target.value})} className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#E8B4BC]" />
                       </div>
                       <div>
-                        <label className="text-[10px] text-[#171717]/50 block mb-1">الحي</label>
+                        <label className="text-[10px] text-[#666666] block mb-1">الحي</label>
                         <input type="text" value={editForm.district} onChange={e => setEditForm({...editForm, district: e.target.value})} className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#E8B4BC]" />
                       </div>
                       <div>
-                        <label className="text-[10px] text-[#171717]/50 block mb-1">الشارع</label>
+                        <label className="text-[10px] text-[#666666] block mb-1">الشارع</label>
                         <input type="text" value={editForm.street} onChange={e => setEditForm({...editForm, street: e.target.value})} className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#E8B4BC]" />
                       </div>
                       <div className="md:col-span-2">
-                        <label className="text-[10px] text-[#171717]/50 block mb-1">ملاحظات</label>
+                        <label className="text-[10px] text-[#666666] block mb-1">ملاحظات</label>
                         <textarea value={editForm.notes} onChange={e => setEditForm({...editForm, notes: e.target.value})} className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#E8B4BC] min-h-[60px] resize-none" />
                       </div>
                     </div>
@@ -1462,17 +1462,17 @@ export default function StoreOrdersManagement() {
                     <>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <span className="text-[10px] text-[#171717]/50 block mb-0.5">الاسم</span>
+                          <span className="text-[10px] text-[#666666] block mb-0.5">الاسم</span>
                           <span className="font-bold text-sm">{selectedOrder.customer_name}</span>
                         </div>
                         <div>
-                          <span className="text-[10px] text-[#171717]/50 block mb-0.5 flex items-center gap-1">
+                          <span className="text-[10px] text-[#666666] block mb-0.5 flex items-center gap-1">
                             <Phone size={10} /> الجوال
                           </span>
                           <span className="font-mono text-sm">{selectedOrder.phone}</span>
                         </div>
                         <div>
-                          <span className="text-[10px] text-[#171717]/50 block mb-0.5">الإجمالي</span>
+                          <span className="text-[10px] text-[#666666] block mb-0.5">الإجمالي</span>
                           <span className="font-black text-[#C6A56B]">
                             {(Number(selectedOrder.total_amount || 0) + Number(selectedOrder.delivery_fee || 0)).toFixed(2)} ر.س
                           </span>
@@ -1488,7 +1488,7 @@ export default function StoreOrdersManagement() {
 
                         {/* Payment edit inline */}
                         <div className="col-span-2 border-t border-[#E8B4BC]/15 pt-3">
-                          <span className="text-[10px] text-[#171717]/50 block mb-2 flex items-center gap-1">
+                          <span className="text-[10px] text-[#666666] block mb-2 flex items-center gap-1">
                             <Banknote size={10} /> المبلغ المدفوع
                           </span>
                           {isEditingPayment ? (
@@ -1560,7 +1560,7 @@ export default function StoreOrdersManagement() {
                                   مسترد: {Number(selectedOrder.refunded_amount || 0).toFixed(2)} ر.س
                                 </span>
                               )}
-                              <span className="text-xs font-bold text-[#171717]/45">
+                              <span className="text-xs font-bold text-[#666666]">
                                 {getStorePaymentMethod(selectedOrder.payment_method)}
                               </span>
                               <button
@@ -1578,7 +1578,7 @@ export default function StoreOrdersManagement() {
                                   setEditPaymentStatus(payment.code);
                                   setIsEditingPayment(true);
                                 }}
-                                className="text-xs font-bold text-[#171717]/50 hover:text-[#E8B4BC] flex items-center gap-1 transition-colors"
+                                className="text-xs font-bold text-[#666666] hover:text-[#E8B4BC] flex items-center gap-1 transition-colors"
                               >
                                 <Edit3 size={11} /> تعديل
                               </button>
@@ -1586,7 +1586,7 @@ export default function StoreOrdersManagement() {
                           )}
                         </div>
                         <div>
-                          <span className="text-[10px] text-[#171717]/50 block mb-0.5">تاريخ الطلب</span>
+                          <span className="text-[10px] text-[#666666] block mb-0.5">تاريخ الطلب</span>
                           <span className="font-mono text-xs">
                             {new Date(selectedOrder.created_at).toLocaleDateString('en-GB')}
                           </span>
@@ -1594,23 +1594,23 @@ export default function StoreOrdersManagement() {
                       </div>
                       {(selectedOrder.city || selectedOrder.district || selectedOrder.street) && (
                         <div className="pt-3 mt-1 border-t border-[#E8B4BC]/15">
-                          <span className="text-[10px] text-[#171717]/50 block mb-1 flex items-center gap-1">
+                          <span className="text-[10px] text-[#666666] block mb-1 flex items-center gap-1">
                             <Truck size={10} /> عنوان التوصيل
                           </span>
-                          <p className="text-sm font-bold text-[#171717]">
+                          <p className="text-sm font-bold text-[#262626]">
                             {selectedOrder.city} — حي {selectedOrder.district}
                             {selectedOrder.street && (
-                              <span className="text-[#171717]/70 font-normal">، {selectedOrder.street}</span>
+                              <span className="text-[#666666] font-normal">، {selectedOrder.street}</span>
                             )}
                           </p>
                         </div>
                       )}
                       {selectedOrder.notes && (
                         <div className="pt-3 border-t border-[#E8B4BC]/15">
-                          <span className="text-[10px] text-[#171717]/50 block mb-1 flex items-center gap-1">
+                          <span className="text-[10px] text-[#666666] block mb-1 flex items-center gap-1">
                             <StickyNote size={10} /> ملاحظات
                           </span>
-                          <p className="text-sm text-[#171717]/80 leading-relaxed">{selectedOrder.notes}</p>
+                          <p className="text-sm text-[#666666] leading-relaxed">{selectedOrder.notes}</p>
                         </div>
                       )}
                     </>
@@ -1621,24 +1621,24 @@ export default function StoreOrdersManagement() {
 
                 {/* ── Shipping & Tracking ── */}
                 <div className="bg-[#FAF9F7] rounded-2xl p-4">
-                  <h3 className="font-bold text-sm text-[#171717]/60 mb-3 flex items-center gap-1.5">
+                  <h3 className="font-bold text-sm text-[#666666] mb-3 flex items-center gap-1.5">
                     <Truck size={14} className="text-[#E8B4BC]" /> معلومات الشحن والتتبع
                   </h3>
                   {selectedOrder.tracking_number ? (
                     <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-[#E8B4BC]/20">
                       <div>
-                        <p className="text-[10px] text-[#171717]/50 mb-0.5">شركة الشحن</p>
+                        <p className="text-[10px] text-[#666666] mb-0.5">شركة الشحن</p>
                         <p className="font-bold text-sm">{selectedOrder.courier_name}</p>
                       </div>
                       <div className="text-left">
-                        <p className="text-[10px] text-[#171717]/50 mb-0.5">رقم التتبع</p>
+                        <p className="text-[10px] text-[#666666] mb-0.5">رقم التتبع</p>
                         <p className="font-mono font-bold text-[#E8B4BC]">{selectedOrder.tracking_number}</p>
                       </div>
                     </div>
                   ) : (
                     <div className="flex flex-col sm:flex-row gap-2 items-end">
                       <div className="w-full sm:w-36">
-                        <label className="text-[10px] text-[#171717]/50 block mb-1">شركة الشحن</label>
+                        <label className="text-[10px] text-[#666666] block mb-1">شركة الشحن</label>
                         <select
                           value={courierName}
                           onChange={e => setCourierName(e.target.value)}
@@ -1650,7 +1650,7 @@ export default function StoreOrdersManagement() {
                         </select>
                       </div>
                       <div className="flex-1">
-                        <label className="text-[10px] text-[#171717]/50 block mb-1">رقم التتبع</label>
+                        <label className="text-[10px] text-[#666666] block mb-1">رقم التتبع</label>
                         <input
                           type="text"
                           value={trackingNumber}
@@ -1665,7 +1665,7 @@ export default function StoreOrdersManagement() {
 
                 {/* ── Order Items ── */}
                 <div>
-                  <h3 className="font-bold text-sm text-[#171717]/60 mb-3 flex items-center gap-1.5">
+                  <h3 className="font-bold text-sm text-[#666666] mb-3 flex items-center gap-1.5">
                     <Package size={14} /> المنتجات
                   </h3>
                   {itemsLoading ? (
@@ -1673,7 +1673,7 @@ export default function StoreOrdersManagement() {
                       <div className="w-6 h-6 border-4 border-[#E8B4BC]/30 border-t-[#E8B4BC] rounded-full animate-spin" />
                     </div>
                   ) : orderItems.length === 0 ? (
-                    <p className="text-sm text-[#171717]/40 text-center py-6">لا توجد منتجات مسجلة</p>
+                    <p className="text-sm text-[#666666] text-center py-6">لا توجد منتجات مسجلة</p>
                   ) : (
                     <div className="space-y-3">
                       {orderItems.map((item, idx) => {
@@ -1704,7 +1704,7 @@ export default function StoreOrdersManagement() {
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="font-bold text-sm truncate">{itemName}</p>
-                              <p className="text-xs text-[#171717]/50 mt-0.5">
+                              <p className="text-xs text-[#666666] mt-0.5">
                                 {item.price_at_time} ر.س × {item.quantity}
                               </p>
                               {optionLabels.length > 0 && (
@@ -1723,14 +1723,14 @@ export default function StoreOrdersManagement() {
 
                           <div className="mt-3 flex flex-col gap-2 border-t border-[#E8B4BC]/15 pt-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                              <p className="text-[10px] font-bold text-[#171717]/45">حالة هذا العنصر</p>
-                              <p className="text-xs font-black text-[#171717]">{currentItemStatusInfo.label}</p>
+                              <p className="text-[10px] font-bold text-[#666666]">حالة هذا العنصر</p>
+                              <p className="text-xs font-black text-[#262626]">{currentItemStatusInfo.label}</p>
                             </div>
                             <select
                               value={currentItemStatus}
                               onChange={(event) => handleItemStatusChange(item, event.target.value)}
                               disabled={itemStatusUpdatingId === item.id || ['shipped', 'delivered', 'cancelled', 'returned'].includes(selectedOrder.status)}
-                              className="min-h-11 rounded-xl border border-[#E8B4BC]/25 bg-white px-3 text-xs font-black text-[#171717] outline-none focus:border-[#C6A56B] disabled:cursor-not-allowed disabled:opacity-50"
+                              className="min-h-11 rounded-xl border border-[#E8B4BC]/25 bg-white px-3 text-xs font-black text-[#262626] outline-none focus:border-[#C6A56B] disabled:cursor-not-allowed disabled:opacity-50"
                               aria-label={`تغيير حالة ${itemName}`}
                             >
                               {Object.entries(itemStatuses).filter(([statusCode]) => (
@@ -1748,14 +1748,14 @@ export default function StoreOrdersManagement() {
 
                           {item.item_type === 'print' && item.print_files?.length > 0 && (
                             <details className="mt-3 border-t border-[#E8B4BC]/15 pt-3">
-                              <summary className="cursor-pointer text-xs font-black text-[#171717]/70">
+                              <summary className="cursor-pointer text-xs font-black text-[#666666]">
                                 معاينة وتنزيل صور الطباعة ({item.print_files.length})
                               </summary>
                               <button
                                 type="button"
                                 onClick={() => downloadPrintFiles(item.print_files, { chooseDirectory: true })}
                                 disabled={downloadProgress.active}
-                                className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#171717] px-4 text-xs font-black text-white transition-colors hover:bg-[#C6A56B] disabled:cursor-wait disabled:opacity-60"
+                                className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#262626] px-4 text-xs font-black text-white transition-colors hover:bg-[#C6A56B] disabled:cursor-wait disabled:opacity-60"
                               >
                                 <Download size={15} />
                                 {downloadProgress.active
@@ -1773,7 +1773,7 @@ export default function StoreOrdersManagement() {
                                     <p className="mt-2 truncate text-[10px] font-bold" title={file.original_name}>
                                       {file.original_name}
                                     </p>
-                                    <div className="mt-1 flex items-center justify-between gap-2 text-[10px] text-[#171717]/55">
+                                    <div className="mt-1 flex items-center justify-between gap-2 text-[10px] text-[#666666]">
                                       <span>{file.copies} نسخة</span>
                                     </div>
                                     {file.original_url && (
@@ -1781,7 +1781,7 @@ export default function StoreOrdersManagement() {
                                         type="button"
                                         onClick={() => downloadPrintFiles([file])}
                                         disabled={downloadProgress.active}
-                                        className="mt-2 flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-[#171717] text-[10px] font-black text-white hover:bg-[#C6A56B] disabled:cursor-wait disabled:opacity-60"
+                                        className="mt-2 flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-[#262626] text-[10px] font-black text-white hover:bg-[#C6A56B] disabled:cursor-wait disabled:opacity-60"
                                       >
                                         <Download size={12} /> تنزيل الأصل
                                       </button>
@@ -1796,7 +1796,7 @@ export default function StoreOrdersManagement() {
                       })}
                       {/* Total row */}
                       <div className="flex justify-between items-center pt-2 border-t border-[#E8B4BC]/15 px-1">
-                        <span className="text-sm font-bold text-[#171717]/60">الإجمالي</span>
+                        <span className="text-sm font-bold text-[#666666]">الإجمالي</span>
                         <span className="font-black text-[#C6A56B]">
                           {Number(selectedOrder.total_amount || 0).toFixed(2)} ر.س
                         </span>
@@ -1807,7 +1807,7 @@ export default function StoreOrdersManagement() {
 
                 {/* ── Return Requests ── */}
                 <div className="bg-[#FAF9F7] rounded-2xl p-4 border border-[#E8B4BC]/10">
-                  <h3 className="font-bold text-sm text-[#171717]/60 mb-3 flex items-center gap-1.5">
+                  <h3 className="font-bold text-sm text-[#666666] mb-3 flex items-center gap-1.5">
                     <RotateCcw size={14} className="text-[#C6A56B]" /> طلبات الاسترجاع والاسترداد
                   </h3>
                   {returnsLoading ? (
@@ -1815,7 +1815,7 @@ export default function StoreOrdersManagement() {
                       <div className="w-6 h-6 border-4 border-[#E8B4BC]/30 border-t-[#E8B4BC] rounded-full animate-spin" />
                     </div>
                   ) : returnRequests.length === 0 ? (
-                    <p className="text-sm text-[#171717]/40 text-center py-5">لا توجد طلبات استرجاع لهذا الطلب</p>
+                    <p className="text-sm text-[#666666] text-center py-5">لا توجد طلبات استرجاع لهذا الطلب</p>
                   ) : (
                     <div className="space-y-3">
                       {returnRequests.map((request) => {
@@ -1824,23 +1824,23 @@ export default function StoreOrdersManagement() {
                           <div key={request.id} className="rounded-2xl bg-white border border-[#E8B4BC]/15 p-4 space-y-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <ReturnStatusBadge status={request.status} />
-                              <span className="text-xs font-mono text-[#171717]/45">
+                              <span className="text-xs font-mono text-[#666666]">
                                 #{String(request.id).slice(0, 8)}
                               </span>
                             </div>
-                            <p className="text-sm font-bold text-[#171717] leading-relaxed">{request.reason}</p>
+                            <p className="text-sm font-bold text-[#262626] leading-relaxed">{request.reason}</p>
                             {request.details && (
-                              <p className="text-xs text-[#171717]/60 leading-relaxed bg-[#FAF9F7] rounded-xl p-3">
+                              <p className="text-xs text-[#666666] leading-relaxed bg-[#FAF9F7] rounded-xl p-3">
                                 {request.details}
                               </p>
                             )}
                             <div className="grid grid-cols-2 gap-2 text-xs">
                               <div className="rounded-xl bg-[#FAF9F7] p-3">
-                                <span className="block text-[#171717]/45 mb-1">المطلوب</span>
+                                <span className="block text-[#666666] mb-1">المطلوب</span>
                                 <span className="font-black text-[#C6A56B]">{Number(request.requested_refund_amount || 0).toFixed(2)} ر.س</span>
                               </div>
                               <div className="rounded-xl bg-[#FAF9F7] p-3">
-                                <span className="block text-[#171717]/45 mb-1">المعتمد</span>
+                                <span className="block text-[#666666] mb-1">المعتمد</span>
                                 <span className="font-black text-emerald-600">{Number(request.approved_refund_amount || 0).toFixed(2)} ر.س</span>
                               </div>
                             </div>
@@ -1854,7 +1854,7 @@ export default function StoreOrdersManagement() {
                               </div>
                             )}
                             {request.admin_note && (
-                              <p className="text-xs text-[#171717]/60 border-t border-[#E8B4BC]/10 pt-3">
+                              <p className="text-xs text-[#666666] border-t border-[#E8B4BC]/10 pt-3">
                                 ملاحظة الإدارة: {request.admin_note}
                               </p>
                             )}
@@ -1886,7 +1886,7 @@ export default function StoreOrdersManagement() {
                 {/* ── Customer Notification Templates ── */}
                 <div className="bg-white rounded-2xl p-4 border border-[#E8B4BC]/15 shadow-sm">
                   <div className="flex items-center justify-between gap-3 mb-3">
-                    <h3 className="font-bold text-sm text-[#171717]/60 flex items-center gap-1.5">
+                    <h3 className="font-bold text-sm text-[#666666] flex items-center gap-1.5">
                       <Mail size={14} className="text-[#E8B4BC]" /> إشعار العميل
                     </h3>
                     {selectedMessageTemplate && (
@@ -1916,7 +1916,7 @@ export default function StoreOrdersManagement() {
                       type="button"
                       onClick={sendOrderTemplate}
                       disabled={templateSending || !selectedTemplateKey || orderMessageTemplates.length === 0}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#171717] px-4 py-2.5 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#C6A56B] disabled:opacity-50 disabled:hover:bg-[#171717]"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#262626] px-4 py-2.5 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#C6A56B] disabled:opacity-50 disabled:hover:bg-[#404040]"
                     >
                       <Send size={14} /> {templateSending ? 'جاري الإرسال' : 'إرسال'}
                     </button>
@@ -1924,22 +1924,22 @@ export default function StoreOrdersManagement() {
 
                   {selectedMessageTemplate ? (
                     <div className="mt-3 rounded-xl bg-[#FAF9F7] border border-[#E8B4BC]/10 p-3">
-                      <p className="text-[10px] text-[#171717]/45 mb-1">عنوان الرسالة</p>
-                      <p className="text-xs font-bold text-[#171717] leading-relaxed">
+                      <p className="text-[10px] text-[#666666] mb-1">عنوان الرسالة</p>
+                      <p className="text-xs font-bold text-[#262626] leading-relaxed">
                         {selectedMessageTemplate.subject || selectedMessageTemplate.name}
                       </p>
                     </div>
                   ) : (
-                    <p className="mt-3 text-xs text-[#171717]/45">
+                    <p className="mt-3 text-xs text-[#666666]">
                       لا توجد قوالب مرتبطة بالطلبات مفعلة حالياً.
                     </p>
                   )}
 
                   <div className="mt-4 border-t border-[#E8B4BC]/10 pt-4">
                     <div className="flex items-center justify-between gap-3 mb-2">
-                      <p className="text-xs font-black text-[#171717]/60">سجل إشعارات العميل</p>
+                      <p className="text-xs font-black text-[#666666]">سجل إشعارات العميل</p>
                       {orderMessageLogs.length > 0 && (
-                        <span className="text-[10px] font-bold text-[#171717]/40">
+                        <span className="text-[10px] font-bold text-[#666666]">
                           آخر {Math.min(orderMessageLogs.length, 8)}
                         </span>
                       )}
@@ -1950,7 +1950,7 @@ export default function StoreOrdersManagement() {
                         <div className="w-5 h-5 rounded-full border-4 border-[#E8B4BC]/25 border-t-[#E8B4BC] animate-spin" />
                       </div>
                     ) : orderMessageLogs.length === 0 ? (
-                      <p className="rounded-xl bg-[#FAF9F7] p-3 text-center text-xs text-[#171717]/40">
+                      <p className="rounded-xl bg-[#FAF9F7] p-3 text-center text-xs text-[#666666]">
                         لا توجد إشعارات مسجلة لهذا العميل حتى الآن.
                       </p>
                     ) : (
@@ -1960,14 +1960,14 @@ export default function StoreOrdersManagement() {
                           return (
                             <div key={log.id} className="rounded-xl bg-[#FAF9F7] border border-[#E8B4BC]/10 p-3">
                               <div className="flex items-center justify-between gap-3">
-                                <p className="min-w-0 truncate text-xs font-black text-[#171717]">
+                                <p className="min-w-0 truncate text-xs font-black text-[#262626]">
                                   {log.subject || MESSAGE_TYPE_LABELS[log.type] || log.type}
                                 </p>
                                 <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-black ${statusMeta.className}`}>
                                   {statusMeta.label}
                                 </span>
                               </div>
-                              <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] font-bold text-[#171717]/45">
+                              <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] font-bold text-[#666666]">
                                 <span>{MESSAGE_TYPE_LABELS[log.type] || log.type}</span>
                                 <span>•</span>
                                 <span>
@@ -1992,11 +1992,11 @@ export default function StoreOrdersManagement() {
                 {/* ── Admin Activity ── */}
                 <div className="bg-white rounded-2xl p-4 border border-[#E8B4BC]/15 shadow-sm">
                   <div className="flex items-center justify-between gap-3 mb-3">
-                    <h3 className="font-bold text-sm text-[#171717]/60 flex items-center gap-1.5">
+                    <h3 className="font-bold text-sm text-[#666666] flex items-center gap-1.5">
                       <History size={14} className="text-[#C6A56B]" /> آخر نشاط إداري
                     </h3>
                     {orderActivityLogs.length > 0 && (
-                      <span className="text-[10px] font-bold text-[#171717]/40">
+                      <span className="text-[10px] font-bold text-[#666666]">
                         {orderActivityLogs.length} أحداث
                       </span>
                     )}
@@ -2007,7 +2007,7 @@ export default function StoreOrdersManagement() {
                       <div className="w-5 h-5 rounded-full border-4 border-[#C6A56B]/25 border-t-[#C6A56B] animate-spin" />
                     </div>
                   ) : orderActivityLogs.length === 0 ? (
-                    <p className="rounded-xl bg-[#FAF9F7] p-3 text-center text-xs text-[#171717]/40">
+                    <p className="rounded-xl bg-[#FAF9F7] p-3 text-center text-xs text-[#666666]">
                       لا يوجد نشاط إداري مسجل لهذا الطلب بعد.
                     </p>
                   ) : (
@@ -2015,14 +2015,14 @@ export default function StoreOrdersManagement() {
                       {orderActivityLogs.slice(0, 4).map((log) => (
                         <div key={log.id} className="rounded-xl bg-[#FAF9F7] border border-[#E8B4BC]/10 p-3">
                           <div className="flex items-center justify-between gap-3">
-                            <p className="min-w-0 truncate text-xs font-black text-[#171717]">
+                            <p className="min-w-0 truncate text-xs font-black text-[#262626]">
                               {getActivityActionLabel(log.action)}
                             </p>
-                            <span className="shrink-0 text-[10px] font-bold text-[#171717]/45">
+                            <span className="shrink-0 text-[10px] font-bold text-[#666666]">
                               {log.created_at ? new Date(log.created_at).toLocaleString('ar-SA') : '—'}
                             </span>
                           </div>
-                          <p className="mt-1 truncate text-[10px] font-bold text-[#171717]/45">
+                          <p className="mt-1 truncate text-[10px] font-bold text-[#666666]">
                             {log.actor_email || 'الحساب الإداري'}
                           </p>
                         </div>
@@ -2033,11 +2033,11 @@ export default function StoreOrdersManagement() {
 
                 {/* ── FSM Action Buttons ── */}
                 <div className="bg-[#FAF9F7] rounded-2xl p-4">
-                  <h3 className="font-bold text-sm text-[#171717]/60 mb-3 flex items-center gap-1.5">
+                  <h3 className="font-bold text-sm text-[#666666] mb-3 flex items-center gap-1.5">
                     <AlertCircle size={14} className="text-[#E8B4BC]" /> تغيير الحالة
                   </h3>
                   {(VALID_TRANSITIONS[selectedOrder.status] || []).length === 0 ? (
-                    <p className="text-xs text-[#171717]/40 text-center py-2">
+                    <p className="text-xs text-[#666666] text-center py-2">
                       لا توجد انتقالات متاحة لهذه الحالة
                     </p>
                   ) : (
@@ -2067,7 +2067,7 @@ export default function StoreOrdersManagement() {
             <div className="px-6 pt-4 pb-8 md:pb-4 border-t border-[#E8B4BC]/15 shrink-0 bg-white">
               <button
                 onClick={closeModal}
-                className="w-full py-2.5 rounded-xl bg-[#FAF9F7] text-[#171717] font-bold text-sm hover:bg-[#E8B4BC]/10 transition-colors"
+                className="w-full py-2.5 rounded-xl bg-[#FAF9F7] text-[#262626] font-bold text-sm hover:bg-[#E8B4BC]/10 transition-colors"
               >
                 إغلاق
               </button>

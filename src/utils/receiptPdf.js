@@ -46,7 +46,7 @@ export async function createReceiptPdfBase64(receipt, customer, orderLabel = '')
   const qrDataUrl = await QRCode.toDataURL(verificationUrl, {
     width: 320,
     margin: 1,
-    color: { dark: '#171717', light: '#FFFFFF' },
+    color: { dark: '#262626', light: '#FFFFFF' },
     errorCorrectionLevel: 'H',
   });
   const issuedAt = receipt.issued_at ? new Date(receipt.issued_at) : new Date();
@@ -55,7 +55,7 @@ export async function createReceiptPdfBase64(receipt, customer, orderLabel = '')
   const paymentDate = new Date(`${receipt.payment_date}T12:00:00`).toLocaleDateString('en-GB');
   const root = document.createElement('div');
   root.setAttribute('dir', 'rtl');
-  root.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;height:1123px;background:#FAF9F7;color:#171717;font-family:Tahoma,Arial,sans-serif;padding:64px;box-sizing:border-box;z-index:-1;letter-spacing:0;font-stretch:normal;';
+  root.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;height:1123px;background:#FAF9F7;color:#262626;font-family:Tahoma,Arial,sans-serif;padding:64px;box-sizing:border-box;z-index:-1;letter-spacing:0;font-stretch:normal;';
   root.innerHTML = `
     <style>
       .receipt-pdf, .receipt-pdf * { box-sizing:border-box; letter-spacing:0 !important; font-stretch:normal !important; }
@@ -65,7 +65,7 @@ export async function createReceiptPdfBase64(receipt, customer, orderLabel = '')
     <div class="receipt-pdf" style="position:relative;width:666px;height:995px;border:1px solid #eadfe0;background:#fff;padding:44px;overflow:hidden;">
       <img src="${logoDataUrl}" alt="" style="position:absolute;width:380px;height:auto;aspect-ratio:1/1;object-fit:contain;opacity:.032;left:50%;top:49%;transform:translate(-50%,-50%);" />
       <div style="position:relative;z-index:1;">
-        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #171717;padding-bottom:24px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #262626;padding-bottom:24px;">
           <div class="rtl" style="text-align:right;">
             <div style="font-size:30px;font-weight:900;">إيصال قبض</div>
             <div class="ltr" style="font-size:14px;color:#6B6561;margin-top:5px;">PAYMENT RECEIPT</div>
@@ -80,7 +80,7 @@ export async function createReceiptPdfBase64(receipt, customer, orderLabel = '')
           <div style="font-size:13px;color:#6B6561;">استلمنا من</div>
           <div style="font-size:23px;font-weight:900;margin-top:7px;">${escapeHtml(customer.name)}</div>
         </div>
-        <div class="rtl" style="margin-top:25px;text-align:center;background:#171717;color:#fff;padding:28px;">
+        <div class="rtl" style="margin-top:25px;text-align:center;background:#262626;color:#fff;padding:28px;">
           <div style="font-size:13px;color:#fff9;">إجمالي المبلغ المستلم</div>
           <div style="display:flex;direction:ltr;align-items:baseline;justify-content:center;gap:8px;font-size:38px;font-weight:900;margin-top:8px;">${amountMarkup(receipt.amount)}</div>
         </div>

@@ -49,14 +49,14 @@ export default function MarketingUnsubscribePage() {
   const Icon = state.status === 'loading' ? Loader2 : isSuccess ? CheckCircle : XCircle;
 
   return (
-    <div className="art-page min-h-screen font-sans text-[#171717]" dir="rtl">
+    <div className="art-page min-h-screen font-sans text-[#262626]" dir="rtl">
       <header className="art-nav art-nav-scrolled sticky top-0 z-40">
         <div className="art-shell h-16 flex items-center justify-between">
-          <Link to="/store" className="inline-flex items-center gap-2 text-sm font-black text-[#171717]/60 hover:text-[#E8B4BC]">
+          <Link to="/store" className="inline-flex items-center gap-2 text-sm font-black text-[#666666] hover:text-[#E8B4BC]">
             <ArrowRight size={18} /> المتجر
           </Link>
           <img src={logo} alt="لحظة فن" className="h-9 w-auto" />
-          <Link to="/" className="h-10 w-10 rounded-full border border-[#E8B4BC]/20 bg-white flex items-center justify-center text-[#171717]/60">
+          <Link to="/" className="h-10 w-10 rounded-full border border-[#E8B4BC]/20 bg-white flex items-center justify-center text-[#666666]">
             <Home size={17} />
           </Link>
         </div>
@@ -79,12 +79,12 @@ export default function MarketingUnsubscribePage() {
           <h1 className="text-2xl font-black mb-3">
             {state.status === 'loading' ? 'جاري معالجة الطلب' : isSuccess ? 'تم إلغاء الاشتراك' : 'تعذر تنفيذ الطلب'}
           </h1>
-          <p className="text-sm leading-7 text-[#171717]/60 mb-6">
+          <p className="text-sm leading-7 text-[#666666] mb-6">
             {state.message || 'يرجى الانتظار قليلاً.'}
           </p>
           <Link
             to="/store/account"
-            className="inline-flex w-full items-center justify-center rounded-2xl bg-[#171717] px-6 py-4 text-sm font-black text-white shadow-md hover:bg-[#E8B4BC] transition-colors"
+            className="inline-flex w-full items-center justify-center rounded-2xl bg-[#262626] px-6 py-4 text-sm font-black text-white shadow-md hover:bg-[#E8B4BC] transition-colors"
           >
             فتح حسابي
           </Link>

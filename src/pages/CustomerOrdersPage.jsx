@@ -108,7 +108,7 @@ function buildReceiptHtml(order) {
       <title>إيصال طلب #${escapeHtml(order.shortId)}</title>
       <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
       <style>
-        body { font-family:'Tajawal', Arial, sans-serif; background:#FAF9F7; color:#171717; margin:0; padding:32px; }
+        body { font-family:'Tajawal', Arial, sans-serif; background:#FAF9F7; color:#262626; margin:0; padding:32px; }
         .receipt { max-width:760px; margin:auto; background:#fff; border:1px solid #ead8da; border-radius:8px; padding:28px; }
         h1 { margin:0 0 8px; font-size:28px; }
         .muted { color:#888; font-size:13px; }
@@ -376,10 +376,10 @@ function ReturnRequestPanel({ order, onSubmitted, returnWindowDays }) {
     <section className="bg-white rounded-[2rem] border border-[#E8B4BC]/15 p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
-          <h2 className="font-black text-[#171717] flex items-center gap-2">
+          <h2 className="font-black text-[#262626] flex items-center gap-2">
             <RotateCcw size={18} className="text-[#C6A56B]" /> الاسترجاع والاسترداد
           </h2>
-          <p className="text-xs text-[#171717]/55 mt-1">
+          <p className="text-xs text-[#666666] mt-1">
             اختر المنتجات المراد استرجاعها وسيتم مراجعة الطلب من الإدارة.
           </p>
         </div>
@@ -389,12 +389,12 @@ function ReturnRequestPanel({ order, onSubmitted, returnWindowDays }) {
       {latestRequest && (
         <div className="rounded-2xl bg-[#FAF9F7] border border-[#E8B4BC]/10 p-4 mb-4 space-y-3">
           <div className="flex justify-between gap-3 text-sm">
-            <span className="text-[#171717]/55">قيمة الطلب</span>
+            <span className="text-[#666666]">قيمة الطلب</span>
             <span className="font-black text-[#C6A56B]">{formatCurrency(latestRequest.requestedRefundAmount)}</span>
           </div>
-          <p className="text-sm font-bold text-[#171717]">{latestRequest.reason}</p>
+          <p className="text-sm font-bold text-[#262626]">{latestRequest.reason}</p>
           {latestRequest.adminNote && (
-            <p className="rounded-xl bg-white border border-[#E8B4BC]/10 p-3 text-xs text-[#171717]/70 leading-relaxed">
+            <p className="rounded-xl bg-white border border-[#E8B4BC]/10 p-3 text-xs text-[#666666] leading-relaxed">
               {latestRequest.adminNote}
             </p>
           )}
@@ -416,14 +416,14 @@ function ReturnRequestPanel({ order, onSubmitted, returnWindowDays }) {
             <button
               type="button"
               onClick={openReturnForm}
-              className="w-full py-3 rounded-2xl bg-[#FAF9F7] border border-[#E8B4BC]/15 text-[#171717] font-black hover:bg-[#E8B4BC]/10 transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-2xl bg-[#FAF9F7] border border-[#E8B4BC]/15 text-[#262626] font-black hover:bg-[#E8B4BC]/10 transition-colors flex items-center justify-center gap-2"
             >
               <RotateCcw size={17} /> طلب استرجاع
             </button>
           ) : (
             <div className="space-y-4">
               <div className="space-y-2">
-                <p className="text-xs font-black text-[#171717]/60">حددي الكمية المراد استرجاعها من كل منتج</p>
+                <p className="text-xs font-black text-[#666666]">حددي الكمية المراد استرجاعها من كل منتج</p>
                 {order.items.map((item) => {
                   const selectedQuantity = Number(quantities[item.id] || 0);
                   const maxQuantity = Number(item.quantity || 0);
@@ -442,7 +442,7 @@ function ReturnRequestPanel({ order, onSubmitted, returnWindowDays }) {
                       </div>
                       <div className="flex-1 min-w-[140px]">
                         <p className="text-sm font-black truncate">{item.name}</p>
-                        <p className="text-[11px] text-[#171717]/45">المتاح للاسترجاع: {maxQuantity}</p>
+                        <p className="text-[11px] text-[#666666]">المتاح للاسترجاع: {maxQuantity}</p>
                       </div>
                       <div className="grid h-10 w-[116px] shrink-0 grid-cols-[36px_1fr_36px] items-center overflow-hidden rounded-xl border border-[#E8B4BC]/20 bg-white" dir="ltr">
                         <button
@@ -450,11 +450,11 @@ function ReturnRequestPanel({ order, onSubmitted, returnWindowDays }) {
                           onClick={() => setItemQuantity(item, selectedQuantity - 1)}
                           disabled={selectedQuantity <= 0}
                           aria-label={`تقليل كمية ${item.name}`}
-                          className="flex h-full items-center justify-center text-[#171717] hover:bg-[#E8B4BC]/10 disabled:opacity-25"
+                          className="flex h-full items-center justify-center text-[#262626] hover:bg-[#E8B4BC]/10 disabled:opacity-25"
                         >
                           <Minus size={15} />
                         </button>
-                        <output className="text-center text-sm font-black text-[#171717]" aria-live="polite">
+                        <output className="text-center text-sm font-black text-[#262626]" aria-live="polite">
                           {selectedQuantity}
                         </output>
                         <button
@@ -462,7 +462,7 @@ function ReturnRequestPanel({ order, onSubmitted, returnWindowDays }) {
                           onClick={() => setItemQuantity(item, selectedQuantity + 1)}
                           disabled={selectedQuantity >= maxQuantity}
                           aria-label={`زيادة كمية ${item.name}`}
-                          className="flex h-full items-center justify-center text-[#171717] hover:bg-[#E8B4BC]/10 disabled:opacity-25"
+                          className="flex h-full items-center justify-center text-[#262626] hover:bg-[#E8B4BC]/10 disabled:opacity-25"
                         >
                           <Plus size={15} />
                         </button>
@@ -509,7 +509,7 @@ function ReturnRequestPanel({ order, onSubmitted, returnWindowDays }) {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="py-3 rounded-2xl bg-[#FAF9F7] text-[#171717] font-black border border-[#E8B4BC]/15"
+                  className="py-3 rounded-2xl bg-[#FAF9F7] text-[#262626] font-black border border-[#E8B4BC]/15"
                 >
                   إلغاء
                 </button>
@@ -517,7 +517,7 @@ function ReturnRequestPanel({ order, onSubmitted, returnWindowDays }) {
                   type="button"
                   onClick={submitReturnRequest}
                   disabled={submitting}
-                  className="py-3 rounded-2xl bg-[#171717] text-white font-black disabled:opacity-45 disabled:pointer-events-none flex items-center justify-center gap-2"
+                  className="py-3 rounded-2xl bg-[#262626] text-white font-black disabled:opacity-45 disabled:pointer-events-none flex items-center justify-center gap-2"
                 >
                   {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} {submitting ? 'جاري الإرسال' : 'إرسال'}
                 </button>
@@ -526,7 +526,7 @@ function ReturnRequestPanel({ order, onSubmitted, returnWindowDays }) {
           )}
         </>
       ) : !latestRequest ? (
-        <p className="rounded-2xl bg-[#FAF9F7] border border-[#E8B4BC]/10 p-4 text-xs font-bold text-[#171717]/55 leading-relaxed">
+        <p className="rounded-2xl bg-[#FAF9F7] border border-[#E8B4BC]/10 p-4 text-xs font-bold text-[#666666] leading-relaxed">
           {returnWindowExpired
             ? `انتهت مهلة الاسترجاع لهذا الطلب بعد ${returnWindowDays} أيام من آخر تحديث.`
             : 'لا يتوفر طلب الاسترجاع لهذا الطلب حالياً. يمكن التواصل مع الدعم عند الحاجة.'}
@@ -562,11 +562,11 @@ function OrderTimeline({ status }) {
               <div className={`w-10 h-10 rounded-2xl flex items-center justify-center border transition-colors ${
                 done
                   ? 'bg-[#C6A56B] text-white border-[#C6A56B] shadow-sm'
-                  : 'bg-[#FAF9F7] text-[#171717]/30 border-[#E8B4BC]/10'
+                  : 'bg-[#FAF9F7] text-[#666666]/70 border-[#E8B4BC]/10'
               }`}>
                 <Icon size={17} />
               </div>
-              <span className={`text-[10px] font-black leading-tight ${done ? 'text-[#171717]' : 'text-[#171717]/35'}`}>
+              <span className={`text-[10px] font-black leading-tight ${done ? 'text-[#262626]' : 'text-[#666666]'}`}>
                 {info.label}
               </span>
             </div>
@@ -595,9 +595,9 @@ function OrderCard({ order }) {
       <div className="p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <p className="text-[11px] text-[#171717]/45 font-bold mb-1">رقم الطلب</p>
-            <h2 className="font-black text-xl text-[#171717]" dir="ltr">#{order.shortId}</h2>
-            <p className="mt-1 text-xs font-bold text-[#171717]/50">{summarizeMixedOrderItems(order.items)}</p>
+            <p className="text-[11px] text-[#666666] font-bold mb-1">رقم الطلب</p>
+            <h2 className="font-black text-xl text-[#262626]" dir="ltr">#{order.shortId}</h2>
+            <p className="mt-1 text-xs font-bold text-[#666666]">{summarizeMixedOrderItems(order.items)}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={order.status} />
@@ -608,15 +608,15 @@ function OrderCard({ order }) {
 
         <div className="grid sm:grid-cols-3 gap-3 mb-5">
           <div className="bg-[#FAF9F7] rounded-2xl px-4 py-3">
-            <span className="text-[10px] font-bold text-[#171717]/45 block mb-1">التاريخ</span>
-            <span className="text-sm font-black text-[#171717]">{formatDate(order.createdAt)}</span>
+            <span className="text-[10px] font-bold text-[#666666] block mb-1">التاريخ</span>
+            <span className="text-sm font-black text-[#262626]">{formatDate(order.createdAt)}</span>
           </div>
           <div className="bg-[#FAF9F7] rounded-2xl px-4 py-3">
-            <span className="text-[10px] font-bold text-[#171717]/45 block mb-1">الإجمالي</span>
+            <span className="text-[10px] font-bold text-[#666666] block mb-1">الإجمالي</span>
             <span className="text-sm font-black text-[#C6A56B]">{formatCurrency(Number(order.totalAmount) + Number(order.deliveryFee || 0))}</span>
           </div>
           <div className="bg-[#FAF9F7] rounded-2xl px-4 py-3">
-            <span className="text-[10px] font-bold text-[#171717]/45 block mb-1">المتبقي</span>
+            <span className="text-[10px] font-bold text-[#666666] block mb-1">المتبقي</span>
             <span className={`text-sm font-black ${remaining > 0 ? 'text-red-500' : 'text-emerald-600'}`}>
               {remaining > 0 ? formatCurrency(remaining) : 'لا يوجد'}
             </span>
@@ -631,8 +631,8 @@ function OrderCard({ order }) {
                   {item.image ? <img src={item.image} alt={item.name} className="w-full h-full object-cover" /> : <Package className="m-2 text-[#E8B4BC]/35" size={22} />}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#171717] truncate max-w-[9rem]">{item.name}</p>
-                  <p className="text-[10px] text-[#171717]/45">الكمية: {item.quantity}</p>
+                  <p className="text-xs font-bold text-[#262626] truncate max-w-[9rem]">{item.name}</p>
+                  <p className="text-[10px] text-[#666666]">الكمية: {item.quantity}</p>
                 </div>
               </div>
             ))}
@@ -658,11 +658,11 @@ function OrderDetails({ order, rewards, onReturnSubmitted, onReorder, onRepeatPr
 
   return (
     <div className="space-y-6">
-      <Link to="/store/orders" className="inline-flex items-center gap-2 text-sm font-black text-[#171717]/60 hover:text-[#E8B4BC]">
+      <Link to="/store/orders" className="inline-flex items-center gap-2 text-sm font-black text-[#666666] hover:text-[#E8B4BC]">
         <ArrowRight size={18} /> العودة إلى طلباتي
       </Link>
 
-      <section className="bg-[#171717] text-white rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+      <section className="bg-[#262626] text-white rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
         <div className="absolute -top-10 -left-10 w-40 h-40 rounded-full bg-[#C6A56B]/20 blur-2xl" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <div>
@@ -681,14 +681,14 @@ function OrderDetails({ order, rewards, onReturnSubmitted, onReorder, onRepeatPr
         <button
           type="button"
           onClick={() => onReorder?.(order)}
-          className="rounded-2xl bg-white border border-[#E8B4BC]/15 px-5 py-4 text-sm font-black text-[#171717] shadow-sm hover:border-[#E8B4BC]/40 hover:bg-[#FAF9F7] transition-colors flex items-center justify-center gap-2"
+          className="rounded-2xl bg-white border border-[#E8B4BC]/15 px-5 py-4 text-sm font-black text-[#262626] shadow-sm hover:border-[#E8B4BC]/40 hover:bg-[#FAF9F7] transition-colors flex items-center justify-center gap-2"
         >
           <RefreshCw size={17} className="text-[#C6A56B]" /> إعادة الطلب
         </button>
         <button
           type="button"
           onClick={() => onDownloadReceipt?.(order)}
-          className="rounded-2xl bg-white border border-[#E8B4BC]/15 px-5 py-4 text-sm font-black text-[#171717] shadow-sm hover:border-[#E8B4BC]/40 hover:bg-[#FAF9F7] transition-colors flex items-center justify-center gap-2"
+          className="rounded-2xl bg-white border border-[#E8B4BC]/15 px-5 py-4 text-sm font-black text-[#262626] shadow-sm hover:border-[#E8B4BC]/40 hover:bg-[#FAF9F7] transition-colors flex items-center justify-center gap-2"
         >
           <Download size={17} className="text-[#E8B4BC]" /> تحميل الإيصال
         </button>
@@ -700,19 +700,19 @@ function OrderDetails({ order, rewards, onReturnSubmitted, onReorder, onRepeatPr
 
       <div className="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] gap-6">
         <section className="bg-white rounded-[2rem] border border-[#E8B4BC]/15 p-5 sm:p-6 shadow-sm">
-          <h2 className="font-black text-lg text-[#171717] mb-5 flex items-center gap-2">
+          <h2 className="font-black text-lg text-[#262626] mb-5 flex items-center gap-2">
             <ShoppingBag size={20} className="text-[#C6A56B]" /> المنتجات
           </h2>
           <div className="space-y-3">
             {order.items.length === 0 ? (
-              <p className="text-sm text-[#171717]/45">لا توجد منتجات مسجلة لهذا الطلب.</p>
+              <p className="text-sm text-[#666666]">لا توجد منتجات مسجلة لهذا الطلب.</p>
             ) : order.items.map((item) => (
               <div key={item.id || item.productId} className="flex items-center gap-4 bg-[#FAF9F7] rounded-2xl p-3 border border-[#E8B4BC]/10">
                 <div className="w-16 h-16 rounded-2xl bg-white overflow-hidden shrink-0 border border-[#E8B4BC]/15">
                   {item.image ? <img src={item.image} alt={item.name} className="w-full h-full object-cover" /> : <Package className="m-4 text-[#E8B4BC]/35" size={30} />}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-black text-[#171717] truncate">{item.name}</h3>
+                  <h3 className="font-black text-[#262626] truncate">{item.name}</h3>
                   {getSelectedOptionLabels(item.productOptions, item.selectedOptions).length > 0 && (
                     <p className="mt-1 text-[10px] font-bold text-[#B97882]">
                       {getSelectedOptionLabels(item.productOptions, item.selectedOptions)
@@ -732,12 +732,12 @@ function OrderDetails({ order, rewards, onReturnSubmitted, onReorder, onRepeatPr
                       </button>
                     </>
                   )}
-                  <p className="text-xs text-[#171717]/50 mt-1">الكمية: {item.quantity}</p>
+                  <p className="text-xs text-[#666666] mt-1">الكمية: {item.quantity}</p>
                   <div className="mt-2"><ItemStatusBadge item={item} /></div>
                 </div>
                 <div className="text-left shrink-0">
                   <p className="font-black text-[#C6A56B]">{formatCurrency(item.price * item.quantity)}</p>
-                  <p className="text-[10px] text-[#171717]/40">{formatCurrency(item.price)} للقطعة</p>
+                  <p className="text-[10px] text-[#666666]">{formatCurrency(item.price)} للقطعة</p>
                 </div>
               </div>
             ))}
@@ -746,7 +746,7 @@ function OrderDetails({ order, rewards, onReturnSubmitted, onReorder, onRepeatPr
 
         <aside className="space-y-6">
           <section className="bg-white rounded-[2rem] border border-[#E8B4BC]/15 p-5 shadow-sm">
-            <h2 className="font-black text-[#171717] mb-4 flex items-center gap-2">
+            <h2 className="font-black text-[#262626] mb-4 flex items-center gap-2">
               <ReceiptText size={18} className="text-[#E8B4BC]" /> ملخص الدفع
             </h2>
             <div className={`mb-4 rounded-2xl border p-3 ${payment.tone}`}>
@@ -758,11 +758,11 @@ function OrderDetails({ order, rewards, onReturnSubmitted, onReorder, onRepeatPr
             </div>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#171717]/55">طريقة الدفع</span>
+                <span className="text-[#666666]">طريقة الدفع</span>
                 <span className="font-bold">{getStorePaymentMethod(order.paymentMethod)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#171717]/55">المنتجات قبل الخصم</span>
+                <span className="text-[#666666]">المنتجات قبل الخصم</span>
                 <span className="font-bold">{formatCurrency(subtotalBeforeDiscount)}</span>
               </div>
               {discountAmount > 0 && (
@@ -772,11 +772,11 @@ function OrderDetails({ order, rewards, onReturnSubmitted, onReorder, onRepeatPr
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-[#171717]/55">المنتجات بعد الخصم</span>
+                <span className="text-[#666666]">المنتجات بعد الخصم</span>
                 <span className="font-bold">{formatCurrency(order.totalAmount)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#171717]/55">الشحن</span>
+                <span className="text-[#666666]">الشحن</span>
                 <span className="font-bold">{Number(order.deliveryFee || 0) > 0 ? formatCurrency(order.deliveryFee) : 'يحدد لاحقاً'}</span>
               </div>
               <div className="flex justify-between text-emerald-600">
@@ -823,21 +823,21 @@ function OrderDetails({ order, rewards, onReturnSubmitted, onReorder, onRepeatPr
           </section>
 
           <section className="bg-white rounded-[2rem] border border-[#E8B4BC]/15 p-5 shadow-sm">
-            <h2 className="font-black text-[#171717] mb-4 flex items-center gap-2">
+            <h2 className="font-black text-[#262626] mb-4 flex items-center gap-2">
               <MapPin size={18} className="text-[#C6A56B]" /> التوصيل
             </h2>
             <div className="space-y-3 text-sm">
-              <div className="flex items-start gap-2 text-[#171717]/70">
+              <div className="flex items-start gap-2 text-[#666666]">
                 <CalendarDays size={16} className="mt-0.5 text-[#E8B4BC]" />
                 <span>{formatDate(order.createdAt)}</span>
               </div>
-              <div className="flex items-start gap-2 text-[#171717]/70">
+              <div className="flex items-start gap-2 text-[#666666]">
                 <MapPin size={16} className="mt-0.5 text-[#E8B4BC]" />
                 <span>{[order.city, order.district, order.street].filter(Boolean).join(' - ') || 'لم يتم تسجيل عنوان مفصل'}</span>
               </div>
               {order.trackingNumber && (
                 <div className="rounded-2xl bg-[#FAF9F7] p-3 border border-[#E8B4BC]/10">
-                  <p className="text-[10px] font-bold text-[#171717]/45 mb-1">رقم التتبع</p>
+                  <p className="text-[10px] font-bold text-[#666666] mb-1">رقم التتبع</p>
                   {trackingUrl ? (
                     <a href={trackingUrl} target="_blank" rel="noreferrer" className="font-black text-[#C6A56B] underline" dir="ltr">
                       {order.trackingNumber}
@@ -845,7 +845,7 @@ function OrderDetails({ order, rewards, onReturnSubmitted, onReorder, onRepeatPr
                   ) : (
                     <span className="font-black text-[#C6A56B]" dir="ltr">{order.trackingNumber}</span>
                   )}
-                  {order.courierName && <p className="text-xs text-[#171717]/50 mt-1">{order.courierName}</p>}
+                  {order.courierName && <p className="text-xs text-[#666666] mt-1">{order.courierName}</p>}
                 </div>
               )}
             </div>
@@ -1094,7 +1094,7 @@ export default function CustomerOrdersPage() {
   }, [orderFilter, orders]);
 
   return (
-    <div className="art-page min-h-screen font-[Tajawal] text-[#171717] pb-20" dir="rtl">
+    <div className="art-page min-h-screen font-[Tajawal] text-[#262626] pb-20" dir="rtl">
       <SeoHead
         title={orderId ? "تفاصيل الطلب | لحظة فن" : "طلباتي | لحظة فن"}
         description="مساحة العميل الخاصة لعرض الطلبات وتفاصيل المنتجات والدفع والتوصيل بأمان."
@@ -1104,14 +1104,14 @@ export default function CustomerOrdersPage() {
       />
       <header className="art-nav art-nav-scrolled sticky top-0 z-40">
         <div className="art-shell h-16 flex items-center justify-between">
-          <Link to="/store" className="inline-flex items-center gap-2 text-sm font-black text-[#171717]/65 hover:text-[#E8B4BC]">
+          <Link to="/store" className="inline-flex items-center gap-2 text-sm font-black text-[#666666] hover:text-[#E8B4BC]">
             <ArrowRight size={18} /> المتجر
           </Link>
           <Link to="/" className="flex items-center gap-2">
             <img src={logo} alt="Art Moment" className="w-9 h-9 object-contain" />
             <span className="font-black">لحظة فن</span>
           </Link>
-          <Link to="/" className="w-10 h-10 rounded-full bg-white border border-[#E8B4BC]/15 flex items-center justify-center text-[#171717]/70 hover:text-[#E8B4BC]">
+          <Link to="/" className="w-10 h-10 rounded-full bg-white border border-[#E8B4BC]/15 flex items-center justify-center text-[#666666] hover:text-[#E8B4BC]">
             <Home size={18} />
           </Link>
         </div>
@@ -1121,8 +1121,8 @@ export default function CustomerOrdersPage() {
         <div className="mb-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
           <div>
             <p className="text-xs font-black text-[#C6A56B] mb-2">حساب العميل</p>
-            <h1 className="text-3xl sm:text-4xl font-black text-[#171717] mb-2">طلباتي</h1>
-            <p className="text-[#171717]/60 text-sm max-w-2xl">
+            <h1 className="text-3xl sm:text-4xl font-black text-[#262626] mb-2">طلباتي</h1>
+            <p className="text-[#666666] text-sm max-w-2xl">
               كل طلبات المتجر المرتبطة بحسابك، مع تفاصيل المنتجات والدفع والتوصيل في مكان واحد.
             </p>
           </div>
@@ -1132,7 +1132,7 @@ export default function CustomerOrdersPage() {
               type="button"
               onClick={loadOrders}
               disabled={loading}
-              className="w-fit px-4 py-2.5 rounded-full bg-white border border-[#E8B4BC]/20 text-sm font-black text-[#171717] hover:bg-[#FAF9F7] flex items-center gap-2 disabled:opacity-50"
+              className="w-fit px-4 py-2.5 rounded-full bg-white border border-[#E8B4BC]/20 text-sm font-black text-[#262626] hover:bg-[#FAF9F7] flex items-center gap-2 disabled:opacity-50"
             >
               <RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> تحديث
             </button>
@@ -1145,7 +1145,7 @@ export default function CustomerOrdersPage() {
               <LogIn size={30} />
             </div>
             <h2 className="font-black text-2xl mb-2">سجلي الدخول لعرض طلباتك</h2>
-            <p className="text-sm text-[#171717]/60 leading-relaxed mb-6">
+            <p className="text-sm text-[#666666] leading-relaxed mb-6">
               نحتاج جلسة حساب آمنة حتى نعرض طلباتك بدون كشف بيانات العملاء الآخرين.
             </p>
             <button
@@ -1157,7 +1157,7 @@ export default function CustomerOrdersPage() {
             </button>
           </section>
         ) : loading ? (
-          <div className="min-h-[45vh] flex flex-col items-center justify-center text-[#171717]/55">
+          <div className="min-h-[45vh] flex flex-col items-center justify-center text-[#666666]">
             <Loader2 size={34} className="animate-spin text-[#E8B4BC] mb-4" />
             <p className="font-bold">جاري تحميل طلباتك...</p>
           </div>
@@ -1165,10 +1165,10 @@ export default function CustomerOrdersPage() {
           <section className="bg-white rounded-[2rem] border border-red-100 shadow-sm p-8 text-center max-w-xl mx-auto">
             <AlertCircle size={38} className="mx-auto mb-4 text-red-500" />
             <h2 className="font-black text-xl mb-2">تعذر عرض الطلبات</h2>
-            <p className="text-sm text-[#171717]/60 mb-5">{error}</p>
+            <p className="text-sm text-[#666666] mb-5">{error}</p>
             <div className="flex flex-wrap justify-center gap-3">
-              <button onClick={loadOrders} className="px-5 py-2.5 rounded-xl bg-[#171717] text-white font-bold">إعادة المحاولة</button>
-              <button onClick={() => setIsAuthModalOpen(true)} className="px-5 py-2.5 rounded-xl bg-[#FAF9F7] text-[#171717] font-bold border border-[#E8B4BC]/20">تسجيل الدخول</button>
+              <button onClick={loadOrders} className="px-5 py-2.5 rounded-xl bg-[#262626] text-white font-bold">إعادة المحاولة</button>
+              <button onClick={() => setIsAuthModalOpen(true)} className="px-5 py-2.5 rounded-xl bg-[#FAF9F7] text-[#262626] font-bold border border-[#E8B4BC]/20">تسجيل الدخول</button>
             </div>
           </section>
         ) : orderId ? (
@@ -1195,10 +1195,10 @@ export default function CustomerOrdersPage() {
                   </div>
                   <div>
                     <p className="text-xs font-black text-[#C6A56B]">برنامج كود الصداقة</p>
-                    <h2 className="mt-1 text-lg font-black text-[#171717]">
+                    <h2 className="mt-1 text-lg font-black text-[#262626]">
                       كودك: <span className="tracking-widest" dir="ltr">{friendshipCode}</span>
                     </h2>
-                    <p className="mt-1 text-xs leading-6 text-[#171717]/55">
+                    <p className="mt-1 text-xs leading-6 text-[#666666]">
                       شاركي الكود مع صديقاتك. تحصل صديقتك على خصم 5% بكوبون WELCOME، وتحصلين على 200 نقطة عند أول طلب لها.
                     </p>
                   </div>
@@ -1214,7 +1214,7 @@ export default function CustomerOrdersPage() {
                         toast.error('تعذر نسخ الكود تلقائياً');
                       }
                     }}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#C6A56B]/25 bg-[#FAF9F7] px-4 py-2.5 text-xs font-black text-[#171717] sm:flex-none"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#C6A56B]/25 bg-[#FAF9F7] px-4 py-2.5 text-xs font-black text-[#262626] sm:flex-none"
                   >
                     <Copy size={15} /> نسخ
                   </button>
@@ -1232,15 +1232,15 @@ export default function CustomerOrdersPage() {
 
             <div className="grid sm:grid-cols-3 gap-4">
               <div className="bg-white rounded-3xl border border-[#E8B4BC]/15 p-5 shadow-sm">
-                <span className="text-xs font-bold text-[#171717]/45">عدد الطلبات</span>
+                <span className="text-xs font-bold text-[#666666]">عدد الطلبات</span>
                 <p className="text-3xl font-black mt-2">{orders.length}</p>
               </div>
               <div className="bg-white rounded-3xl border border-[#E8B4BC]/15 p-5 shadow-sm">
-                <span className="text-xs font-bold text-[#171717]/45">طلبات نشطة</span>
+                <span className="text-xs font-bold text-[#666666]">طلبات نشطة</span>
                 <p className="text-3xl font-black mt-2 text-[#C6A56B]">{stats.active}</p>
               </div>
               <div className="bg-white rounded-3xl border border-[#E8B4BC]/15 p-5 shadow-sm">
-                <span className="text-xs font-bold text-[#171717]/45">إجمالي مشتريات المتجر</span>
+                <span className="text-xs font-bold text-[#666666]">إجمالي مشتريات المتجر</span>
                 <p className="text-2xl font-black mt-2 text-[#E8B4BC]">{formatCurrency(stats.total)}</p>
               </div>
             </div>
@@ -1260,8 +1260,8 @@ export default function CustomerOrdersPage() {
                     onClick={() => setOrderFilter(value)}
                     className={'min-h-11 px-4 py-2 text-sm font-black transition-colors ' + (
                       orderFilter === value
-                        ? 'bg-[#171717] text-white'
-                        : 'bg-[#FAF9F7] text-[#171717]/65 hover:text-[#171717]'
+                        ? 'bg-[#262626] text-white'
+                        : 'bg-[#FAF9F7] text-[#666666] hover:text-[#404040]'
                     )}
                   >
                     {label} <span className="ms-1 text-xs opacity-65">{count}</span>
@@ -1274,12 +1274,12 @@ export default function CustomerOrdersPage() {
               <section className="bg-white rounded-[2rem] border border-[#E8B4BC]/15 shadow-sm p-8 text-center">
                 <ShoppingBag size={42} className="mx-auto mb-4 text-[#E8B4BC]/45" />
                 <h2 className="font-black text-2xl mb-2">لا توجد طلبات متجر بعد</h2>
-                <p className="text-sm text-[#171717]/55 mb-6">ابدأ من المتجر، وستظهر طلباتك هنا تلقائياً بعد تأكيدها.</p>
+                <p className="text-sm text-[#666666] mb-6">ابدأ من المتجر، وستظهر طلباتك هنا تلقائياً بعد تأكيدها.</p>
                 <div className="flex flex-col justify-center gap-3 sm:flex-row">
                   <Link to="/print" className="art-cta px-8 py-3 rounded-2xl font-black inline-flex items-center justify-center gap-2">
                     <Printer size={18} /> اطبع صورك الآن
                   </Link>
-                  <Link to="/store" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#171717]/15 bg-white px-8 py-3 font-black text-[#171717] hover:border-[#C6A56B]">
+                  <Link to="/store" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#262626]/15 bg-white px-8 py-3 font-black text-[#262626] hover:border-[#C6A56B]">
                     <ShoppingBag size={18} /> تصفح المتجر
                   </Link>
                 </div>
@@ -1288,7 +1288,7 @@ export default function CustomerOrdersPage() {
               <section className="bg-white rounded-[2rem] border border-[#E8B4BC]/15 shadow-sm p-8 text-center">
                 <ShoppingBag size={42} className="mx-auto mb-4 text-[#E8B4BC]/45" />
                 <h2 className="font-black text-xl mb-2">لا توجد طلبات ضمن هذه الفئة</h2>
-                <p className="text-sm text-[#171717]/55">اختَر تصنيفًا آخر لعرض بقية طلباتك.</p>
+                <p className="text-sm text-[#666666]">اختَر تصنيفًا آخر لعرض بقية طلباتك.</p>
               </section>
             ) : (
               <div className="grid xl:grid-cols-2 gap-5">

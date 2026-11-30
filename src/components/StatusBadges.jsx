@@ -14,7 +14,7 @@ export function StatusBadge({ status }) {
   else if (status === 'جاهز')        cls += ' bg-purple-50 text-purple-700'
   else if (status === 'تم التسليم') cls += ' bg-emerald-100 text-emerald-700'
   else if (status === 'ملغي')        cls += ' bg-red-100 text-red-700'
-  else                               cls += ' bg-[#171717]/10 text-[#171717]/60'
+  else                               cls += ' bg-[#262626]/10 text-[#666666]'
 
   return <span className={cls}>{status || 'غير محدد'}</span>
 }
@@ -25,7 +25,7 @@ export function PaymentBadge({ paymentStatus }) {
   if      (paymentStatus === 'مدفوع بالكامل') cls += ' bg-[#E8B4BC]/20 text-[#C48A92]'  // وردي
   else if (paymentStatus === 'مدفوع جزئياً')  cls += ' bg-amber-100 text-amber-700'
   else if (paymentStatus === 'غير مدفوع')     cls += ' bg-red-100 text-red-700'
-  else                                         cls += ' bg-[#171717]/10 text-[#171717]/60'
+  else                                         cls += ' bg-[#262626]/10 text-[#666666]'
 
   return <span className={cls}>{paymentStatus || 'غير محدد'}</span>
 }
@@ -36,7 +36,7 @@ export function ReadinessBadge({ label, tone }) {
   if      (tone === 'success') cls += ' bg-[#E8B4BC]/10 text-[#C48A92] border-[#E8B4BC]/30'  // وردي
   else if (tone === 'danger')  cls += ' bg-red-50 text-red-700 border-red-100'
   else if (tone === 'warning') cls += ' bg-amber-50 text-amber-700 border-amber-100'
-  else                         cls += ' bg-[#FAF9F7] text-[#171717]/60 border-[#171717]/15'
+  else                         cls += ' bg-[#FAF9F7] text-[#666666] border-[#262626]/15'
 
   return <span className={cls}>{label || 'غير محدد'}</span>
 }

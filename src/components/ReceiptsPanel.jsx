@@ -154,25 +154,25 @@ export default function ReceiptsPanel({ customerId, customerName = '', customerP
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8B4BC]/15 pb-3">
         <div>
           <h4 className="flex items-center gap-2 text-sm font-black"><FileText size={17} className="text-[#C6A56B]" /> {orderId ? 'إيصالات الطلب' : 'إيصالات القبض'}</h4>
-          <p className="mt-1 text-[11px] text-[#5F5A57]">{issuedReceipts.length} إيصال صادر · {issuedTotal.toFixed(2)} <RiyalSign size="0.8em" /></p>
+          <p className="mt-1 text-[11px] text-[#666666]">{issuedReceipts.length} إيصال صادر · {issuedTotal.toFixed(2)} <RiyalSign size="0.8em" /></p>
         </div>
-        <button type="button" onClick={() => setIsModalOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#171717] px-4 py-2 text-xs font-black text-white">
+        <button type="button" onClick={() => setIsModalOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#262626] px-4 py-2 text-xs font-black text-white">
           <Plus size={15} /> إنشاء إيصال قبض
         </button>
       </div>
 
       {orderId && linkedOrder && (
         <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-[#E8B4BC]/15 bg-[#FAF9F7] p-3 text-center">
-          <div><span className="block text-[10px] text-[#5F5A57]">قيمة الطلب</span><strong className="mt-1 block text-sm">{linkedOrderTotal.toFixed(2)} <RiyalSign size="0.75em" /></strong></div>
-          <div><span className="block text-[10px] text-[#5F5A57]">إجمالي المقبوض</span><strong className="mt-1 block text-sm text-emerald-700">{issuedTotal.toFixed(2)} <RiyalSign size="0.75em" /></strong></div>
-          <div><span className="block text-[10px] text-[#5F5A57]">المتبقي</span><strong className="mt-1 block text-sm text-amber-700">{linkedOrderRemaining.toFixed(2)} <RiyalSign size="0.75em" /></strong></div>
+          <div><span className="block text-[10px] text-[#666666]">قيمة الطلب</span><strong className="mt-1 block text-sm">{linkedOrderTotal.toFixed(2)} <RiyalSign size="0.75em" /></strong></div>
+          <div><span className="block text-[10px] text-[#666666]">إجمالي المقبوض</span><strong className="mt-1 block text-sm text-emerald-700">{issuedTotal.toFixed(2)} <RiyalSign size="0.75em" /></strong></div>
+          <div><span className="block text-[10px] text-[#666666]">المتبقي</span><strong className="mt-1 block text-sm text-amber-700">{linkedOrderRemaining.toFixed(2)} <RiyalSign size="0.75em" /></strong></div>
         </div>
       )}
 
       {loading ? (
         <div className="flex justify-center py-8"><Loader2 className="animate-spin text-[#C6A56B]" /></div>
       ) : visibleReceipts.length === 0 ? (
-        <div className="py-7 text-center text-xs font-bold text-[#5F5A57]">لا توجد إيصالات لهذا العميل.</div>
+        <div className="py-7 text-center text-xs font-bold text-[#666666]">لا توجد إيصالات لهذا العميل.</div>
       ) : (
         <div className="mt-3 space-y-2">
           {visibleReceipts.map((receipt) => {
@@ -181,10 +181,10 @@ export default function ReceiptsPanel({ customerId, customerName = '', customerP
               <div key={receipt.id} className="grid gap-3 rounded-lg border border-[#E8B4BC]/15 bg-[#FAF9F7] p-3 sm:grid-cols-[1.2fr_.8fr_.8fr_auto] sm:items-center">
                 <div>
                   <div className="flex flex-wrap items-center gap-2"><strong className="text-sm" dir="ltr">{receipt.receipt_number}</strong><span className={`rounded px-2 py-1 text-[10px] font-black ${meta.className}`}>{meta.label}</span></div>
-                  <p className="mt-1 text-[11px] text-[#5F5A57]">{receiptOrderLabel(receipt)}</p>
+                  <p className="mt-1 text-[11px] text-[#666666]">{receiptOrderLabel(receipt)}</p>
                 </div>
-                <div><span className="block text-[10px] text-[#5F5A57]">المبلغ</span><strong>{Number(receipt.amount).toFixed(2)} <RiyalSign size="0.8em" /></strong></div>
-                <div><span className="block text-[10px] text-[#5F5A57]">الاستلام</span><strong className="text-xs">{receipt.payment_method === 'bank_transfer' ? 'تحويل مصرفي' : 'نقدًا'}</strong><span className="mt-1 block text-[10px] text-[#5F5A57]">واتساب: {receipt.whatsapp_status === 'sent' ? 'تم الإرسال' : receipt.whatsapp_status === 'failed' ? 'تعذر الإرسال' : 'لم يرسل'}</span></div>
+                <div><span className="block text-[10px] text-[#666666]">المبلغ</span><strong>{Number(receipt.amount).toFixed(2)} <RiyalSign size="0.8em" /></strong></div>
+                <div><span className="block text-[10px] text-[#666666]">الاستلام</span><strong className="text-xs">{receipt.payment_method === 'bank_transfer' ? 'تحويل مصرفي' : 'نقدًا'}</strong><span className="mt-1 block text-[10px] text-[#666666]">واتساب: {receipt.whatsapp_status === 'sent' ? 'تم الإرسال' : receipt.whatsapp_status === 'failed' ? 'تعذر الإرسال' : 'لم يرسل'}</span></div>
                 <div className="flex flex-wrap gap-1.5">
                   {receipt.status !== 'draft' && <button title="تنزيل PDF" onClick={() => handleDownload(receipt)} disabled={busyId === receipt.id} className="grid size-10 place-items-center rounded-lg border bg-white"><Download size={15} /></button>}
                   {receipt.status === 'issued' && <button title="إرسال واتساب" onClick={() => handleResend(receipt)} disabled={busyId === receipt.id} className="grid size-10 place-items-center rounded-lg border bg-white text-emerald-600">{busyId === receipt.id ? <Loader2 size={15} className="animate-spin" /> : receipt.whatsapp_status === 'failed' ? <RotateCcw size={15} /> : <Send size={15} />}</button>}
@@ -197,10 +197,10 @@ export default function ReceiptsPanel({ customerId, customerName = '', customerP
       )}
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 p-3" onMouseDown={(event) => event.target === event.currentTarget && !submitting && setIsModalOpen(false)}>
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#262626]/55 p-3" onMouseDown={(event) => event.target === event.currentTarget && !submitting && setIsModalOpen(false)}>
           <div className="max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white shadow-2xl" dir="rtl">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-white px-5 py-4">
-              <div><h3 className="text-lg font-black">إنشاء إيصال قبض</h3><p className="text-xs text-[#5F5A57]">{resolvedCustomer.name} · {resolvedCustomer.phone}</p></div>
+              <div><h3 className="text-lg font-black">إنشاء إيصال قبض</h3><p className="text-xs text-[#666666]">{resolvedCustomer.name} · {resolvedCustomer.phone}</p></div>
               <button onClick={() => !submitting && setIsModalOpen(false)} className="grid size-10 place-items-center rounded-lg border"><X size={18} /></button>
             </div>
             <div className="space-y-4 p-5">
@@ -215,22 +215,22 @@ export default function ReceiptsPanel({ customerId, customerName = '', customerP
               <div>
                 <span className="text-xs font-black">طريقة الاستلام</span>
                 <div className="mt-2 grid grid-cols-2 gap-2">
-                  <button onClick={() => setForm({ ...form, paymentMethod: 'cash', bankName: '', transferReference: '' })} className={`flex min-h-12 items-center justify-center gap-2 rounded-lg border text-sm font-black ${form.paymentMethod === 'cash' ? 'border-[#171717] bg-[#171717] text-white' : 'bg-white'}`}><Banknote size={18} /> نقدًا</button>
-                  <button onClick={() => setForm({ ...form, paymentMethod: 'bank_transfer' })} className={`flex min-h-12 items-center justify-center gap-2 rounded-lg border text-sm font-black ${form.paymentMethod === 'bank_transfer' ? 'border-[#171717] bg-[#171717] text-white' : 'bg-white'}`}><Landmark size={18} /> تحويل مصرفي</button>
+                  <button onClick={() => setForm({ ...form, paymentMethod: 'cash', bankName: '', transferReference: '' })} className={`flex min-h-12 items-center justify-center gap-2 rounded-lg border text-sm font-black ${form.paymentMethod === 'cash' ? 'border-[#262626] bg-[#262626] text-white' : 'bg-white'}`}><Banknote size={18} /> نقدًا</button>
+                  <button onClick={() => setForm({ ...form, paymentMethod: 'bank_transfer' })} className={`flex min-h-12 items-center justify-center gap-2 rounded-lg border text-sm font-black ${form.paymentMethod === 'bank_transfer' ? 'border-[#262626] bg-[#262626] text-white' : 'bg-white'}`}><Landmark size={18} /> تحويل مصرفي</button>
                 </div>
               </div>
-              {form.paymentMethod === 'bank_transfer' && <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-black">البنك المحول إليه<input value={form.bankName} onChange={(e) => setForm({ ...form, bankName: e.target.value })} className="mt-2 h-12 w-full rounded-lg border px-3 outline-none focus:border-[#C6A56B]" /></label><label className="text-xs font-black">مرجع التحويل <span className="font-normal text-[#5F5A57]">(اختياري)</span><input value={form.transferReference} onChange={(e) => setForm({ ...form, transferReference: e.target.value })} className="mt-2 h-12 w-full rounded-lg border px-3 outline-none focus:border-[#C6A56B]" dir="ltr" /></label></div>}
-              <label className="block text-xs font-black">ربط الإيصال بطلب <span className="font-normal text-[#5F5A57]">(اختياري)</span><select value={form.orderValue} onChange={(e) => setForm({ ...form, orderValue: e.target.value })} className="mt-2 h-12 w-full rounded-lg border bg-white px-3 outline-none focus:border-[#C6A56B]"><option value="">بدون ربط بطلب</option>{orderOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+              {form.paymentMethod === 'bank_transfer' && <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-black">البنك المحول إليه<input value={form.bankName} onChange={(e) => setForm({ ...form, bankName: e.target.value })} className="mt-2 h-12 w-full rounded-lg border px-3 outline-none focus:border-[#C6A56B]" /></label><label className="text-xs font-black">مرجع التحويل <span className="font-normal text-[#666666]">(اختياري)</span><input value={form.transferReference} onChange={(e) => setForm({ ...form, transferReference: e.target.value })} className="mt-2 h-12 w-full rounded-lg border px-3 outline-none focus:border-[#C6A56B]" dir="ltr" /></label></div>}
+              <label className="block text-xs font-black">ربط الإيصال بطلب <span className="font-normal text-[#666666]">(اختياري)</span><select value={form.orderValue} onChange={(e) => setForm({ ...form, orderValue: e.target.value })} className="mt-2 h-12 w-full rounded-lg border bg-white px-3 outline-none focus:border-[#C6A56B]"><option value="">بدون ربط بطلب</option>{orderOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
               <label className="block text-xs font-black">البيان<textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="mt-2 h-20 w-full resize-none rounded-lg border p-3 outline-none focus:border-[#C6A56B]" /></label>
-              <label className="block text-xs font-black">ملاحظات داخلية <span className="font-normal text-[#5F5A57]">(لا تظهر في الإيصال)</span><textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="mt-2 h-16 w-full resize-none rounded-lg border p-3 outline-none focus:border-[#C6A56B]" /></label>
+              <label className="block text-xs font-black">ملاحظات داخلية <span className="font-normal text-[#666666]">(لا تظهر في الإيصال)</span><textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="mt-2 h-16 w-full resize-none rounded-lg border p-3 outline-none focus:border-[#C6A56B]" /></label>
               <div className="rounded-lg border border-[#C6A56B]/35 bg-[#fffaf2] p-4">
                 <div className="mb-3 flex items-center gap-2 text-sm font-black"><FileText size={17} className="text-[#C6A56B]" /> معاينة الإيصال</div>
-                <div className="grid grid-cols-2 gap-3 text-xs"><div><span className="text-[#5F5A57]">العميل</span><strong className="mt-1 block">{resolvedCustomer.name}</strong></div><div><span className="text-[#5F5A57]">المبلغ</span><strong className="mt-1 block text-lg">{Number(form.amount || 0).toFixed(2)} ر.س</strong></div><div><span className="text-[#5F5A57]">الطريقة</span><strong className="mt-1 block">{form.paymentMethod === 'bank_transfer' ? 'تحويل مصرفي' : 'نقدًا'}</strong></div><div><span className="text-[#5F5A57]">الطلب</span><strong className="mt-1 block">{selectedOrder?.label || 'غير مرتبط'}</strong></div></div>
+                <div className="grid grid-cols-2 gap-3 text-xs"><div><span className="text-[#666666]">العميل</span><strong className="mt-1 block">{resolvedCustomer.name}</strong></div><div><span className="text-[#666666]">المبلغ</span><strong className="mt-1 block text-lg">{Number(form.amount || 0).toFixed(2)} ر.س</strong></div><div><span className="text-[#666666]">الطريقة</span><strong className="mt-1 block">{form.paymentMethod === 'bank_transfer' ? 'تحويل مصرفي' : 'نقدًا'}</strong></div><div><span className="text-[#666666]">الطلب</span><strong className="mt-1 block">{selectedOrder?.label || 'غير مرتبط'}</strong></div></div>
               </div>
             </div>
             <div className="sticky bottom-0 grid gap-2 border-t bg-white p-4 sm:grid-cols-2">
-              <button disabled={submitting} onClick={() => handleIssue(false)} className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#171717] font-black disabled:opacity-50">{submitting ? <Loader2 className="animate-spin" size={17} /> : <CheckCircle2 size={17} />} إصدار الإيصال</button>
-              <button disabled={submitting} onClick={() => handleIssue(true)} className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#171717] font-black text-white disabled:opacity-50">{submitting ? <Loader2 className="animate-spin" size={17} /> : <Send size={17} />} إصدار وإرسال عبر واتساب</button>
+              <button disabled={submitting} onClick={() => handleIssue(false)} className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#262626] font-black disabled:opacity-50">{submitting ? <Loader2 className="animate-spin" size={17} /> : <CheckCircle2 size={17} />} إصدار الإيصال</button>
+              <button disabled={submitting} onClick={() => handleIssue(true)} className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#262626] font-black text-white disabled:opacity-50">{submitting ? <Loader2 className="animate-spin" size={17} /> : <Send size={17} />} إصدار وإرسال عبر واتساب</button>
             </div>
           </div>
         </div>

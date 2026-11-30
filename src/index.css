@@ -30,7 +30,7 @@ body {
   margin: 0;
   font-family: 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: #FAF9F7;   /* Off-white — خلفية التطبيق الأساسية */
-  color: #171717;         /* Charcoal Grey — النص الأساسي */
+  color: #262626;         /* Charcoal Grey — النص الأساسي */
 }
 
 img,
@@ -66,25 +66,26 @@ video {
   --color-gold:        #C6A56B;
   --color-gold-light:  #E5CF9F;
   --color-gold-dark:   #8F713C;
-  --color-charcoal:    #171717;
+  --color-charcoal:    #262626;
   --color-bg:          #FAF9F7;
   --color-card:        #FFFFFF;
-  --shadow-card:       0 2px 12px rgba(23,23,23,0.05);
-  --shadow-card-md:    0 10px 28px rgba(23,23,23,0.08);
+  --shadow-card:       0 2px 12px rgba(38,38,38,0.05);
+  --shadow-card-md:    0 10px 28px rgba(38,38,38,0.08);
   --shadow-pink:       0 4px 14px rgba(232,180,188,0.24);
   --shadow-gold:       0 4px 14px rgba(198,165,107,0.24);
   --am-rose:           #E8B4BC;
   --am-rose-deep:      #B96F7D;
   --am-gold:           #C6A56B;
   --am-gold-deep:      #8F713C;
-  --am-ink:            #171717;
-  --am-muted:          rgba(23,23,23,0.62);
+  --am-ink:            #262626;
+  --am-muted:          #666666;
+  --am-ink-hover:      #404040;
   --am-bg:             #FAF9F7;
   --am-paper:          #FFFFFF;
   --am-warm:           #F3F0EC;
-  --am-line:           rgba(23,23,23,0.10);
-  --am-shadow-soft:    0 14px 36px rgba(23,23,23,0.07);
-  --am-shadow-lift:    0 24px 64px rgba(23,23,23,0.16);
+  --am-line:           rgba(38,38,38,0.10);
+  --am-shadow-soft:    0 14px 36px rgba(38,38,38,0.07);
+  --am-shadow-lift:    0 24px 64px rgba(38,38,38,0.16);
   --radius-ui:         8px;
 }
 
@@ -140,7 +141,7 @@ video {
   .art-nav-scrolled {
     background: rgba(250,249,247,0.97);
     border-bottom-color: var(--am-line);
-    box-shadow: 0 8px 24px rgba(23,23,23,0.05);
+    box-shadow: 0 8px 24px rgba(38,38,38,0.05);
   }
 
   .art-panel {
@@ -243,22 +244,22 @@ video {
 
   .art-product-card {
     border-radius: 8px;
-    border: 1px solid rgba(23,23,23,0.08);
+    border: 1px solid rgba(38,38,38,0.08);
     background: var(--am-paper);
-    box-shadow: 0 10px 28px rgba(23,23,23,0.07);
+    box-shadow: 0 10px 28px rgba(38,38,38,0.07);
     transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
   }
 
   .art-product-card:hover {
     transform: translateY(-4px);
     border-color: rgba(198,165,107,0.42);
-    box-shadow: 0 22px 48px rgba(23,23,23,0.12);
+    box-shadow: 0 22px 48px rgba(38,38,38,0.12);
   }
 
   .art-product-media {
     background: var(--am-bg);
     border: 8px solid var(--am-paper);
-    box-shadow: 0 1px 0 rgba(23,23,23,0.10), 0 8px 20px rgba(23,23,23,0.08);
+    box-shadow: 0 1px 0 rgba(38,38,38,0.10), 0 8px 20px rgba(38,38,38,0.08);
   }
 
   .art-chip {
@@ -272,17 +273,18 @@ video {
     background: var(--am-ink);
     color: #fff;
     border-color: transparent;
-    box-shadow: 0 10px 24px rgba(23,23,23,0.16);
+    box-shadow: 0 10px 24px rgba(38,38,38,0.16);
   }
 
   .art-cta {
     background: var(--am-ink);
     color: #fff;
-    box-shadow: 0 14px 28px rgba(23,23,23,0.18);
+    box-shadow: 0 14px 28px rgba(38,38,38,0.18);
   }
 
   .art-cta:hover {
-    box-shadow: 0 20px 40px rgba(23,23,23,0.24);
+    background: var(--am-ink-hover);
+    box-shadow: 0 20px 40px rgba(38,38,38,0.24);
     transform: translateY(-2px);
   }
 
@@ -319,7 +321,7 @@ video {
     @apply inline-flex items-center justify-center gap-1.5
       px-4 py-2.5
       rounded-xl text-sm font-bold
-      bg-[#E8B4BC] text-[#171717]
+      bg-[#E8B4BC] text-[#262626]
       hover:bg-[#B96F7D] hover:text-white
       active:scale-95
       shadow-[0_4px_14px_rgba(232,180,188,0.24)]
@@ -332,7 +334,7 @@ video {
     @apply inline-flex items-center justify-center gap-1.5
       px-4 py-2.5
       rounded-xl text-sm font-bold
-      bg-[#C6A56B] text-[#171717]
+      bg-[#C6A56B] text-[#262626]
       hover:bg-[#8F713C] hover:text-white
       active:scale-95
       shadow-[0_4px_14px_rgba(198,165,107,0.24)]
@@ -345,7 +347,7 @@ video {
     @apply inline-flex items-center justify-center gap-1.5
       px-4 py-2.5
       rounded-xl text-sm font-bold
-      border-2 border-[#E8B4BC]/50 text-[#171717]
+      border-2 border-[#E8B4BC]/50 text-[#262626]
       hover:bg-[#E8B4BC]/10 hover:border-[#E8B4BC]
       active:scale-95
       transition-all duration-200;
@@ -356,31 +358,31 @@ video {
     @apply inline-flex items-center justify-center gap-1
       px-2.5 py-1.5
       rounded-xl text-xs font-medium
-      text-[#171717]/70 hover:bg-[#171717]/08 hover:text-[#171717]
+      text-[#666666] hover:bg-[#404040]/08 hover:text-[#404040]
       transition-colors duration-150;
   }
 
   /* ── بطاقة (Card) ────────────────────────────── */
   .card {
     @apply bg-white rounded-2xl p-4 md:p-5
-      border border-[#171717]/[0.08]
-      shadow-[0_2px_12px_rgba(23,23,23,0.05)];
+      border border-[#262626]/[0.08]
+      shadow-[0_2px_12px_rgba(38,38,38,0.05)];
   }
 
   /* ── بطاقة مرتفعة (Elevated) ─────────────────── */
   .card-elevated {
     @apply bg-white rounded-2xl p-4 md:p-5
-      shadow-[0_10px_28px_rgba(23,23,23,0.08)];
+      shadow-[0_10px_28px_rgba(38,38,38,0.08)];
   }
 
   /* ── عنوان رئيسي ─────────────────────────────── */
   .heading-main {
-    @apply text-lg md:text-2xl font-bold text-[#171717];
+    @apply text-lg md:text-2xl font-bold text-[#262626];
   }
 
   /* ── خط فاصل ناعم ───────────────────────────── */
   .divider {
-    @apply border-t border-[#171717]/[0.12];
+    @apply border-t border-[#262626]/[0.12];
   }
 
   /* ── شارة (Badge) — وردية ──────────────────── */
@@ -401,7 +403,7 @@ video {
 
   /* ── ترويسة جدول ────────────────────────────── */
   .table-header {
-    @apply bg-[#E8B4BC]/10 text-[#171717] font-bold text-xs;
+    @apply bg-[#E8B4BC]/10 text-[#262626] font-bold text-xs;
   }
 
   /* ── صف جدول — hover ناعم ──────────────────── */

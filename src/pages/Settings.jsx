@@ -78,8 +78,8 @@ function OperationRuleField({ icon, label, description, unit, value, onChange, m
         {React.createElement(icon, { size: 19 })}
       </span>
       <span>
-        <span className="block text-sm font-black text-[#171717]">{label}</span>
-        <span className="mt-1 block text-xs leading-5 text-[#171717]/50">{description}</span>
+        <span className="block text-sm font-black text-[#262626]">{label}</span>
+        <span className="mt-1 block text-xs leading-5 text-[#666666]">{description}</span>
       </span>
       <span className="flex h-11 items-center overflow-hidden rounded-xl border border-[#E8B4BC]/20 bg-[#FAF9F7] focus-within:border-[#C6A56B]">
         <input
@@ -92,7 +92,7 @@ function OperationRuleField({ icon, label, description, unit, value, onChange, m
           className="h-full min-w-0 flex-1 bg-transparent px-3 text-center text-sm font-black outline-none"
           dir="ltr"
         />
-        <span className="border-r border-[#E8B4BC]/15 px-3 text-[11px] font-bold text-[#171717]/45">{unit}</span>
+        <span className="border-r border-[#E8B4BC]/15 px-3 text-[11px] font-bold text-[#666666]">{unit}</span>
       </span>
     </label>
   );
@@ -478,20 +478,20 @@ export default function Settings() {
   if (loading) return (
     <div className="flex flex-col items-center justify-center py-32">
       <Loader2 className="animate-spin text-[#E8B4BC] mb-4" size={36}/>
-      <p className="text-sm text-[#171717]/50 font-medium">جاري التحميل...</p>
+      <p className="text-sm text-[#666666] font-medium">جاري التحميل...</p>
     </div>
   );
 
   return (
-    <div className="w-full space-y-8 pb-10 text-[#171717]">
+    <div className="w-full space-y-8 pb-10 text-[#262626]">
 
       <div className="flex items-center gap-3 pt-1">
-        <div className="p-3 bg-[#171717] text-white rounded-xl shadow-lg shadow-[#171717]/20">
+        <div className="p-3 bg-[#262626] text-white rounded-xl shadow-lg shadow-[#262626]/20">
           <SettingsIcon size={22}/>
         </div>
         <div>
-          <h1 className="text-2xl font-black text-[#171717] tracking-tight">الإعدادات العامة</h1>
-          <p className="text-sm text-[#171717]/50">التحكم في قواعد التشغيل، الأسعار، المخزون، الرسائل، وأكواد الخصم</p>
+          <h1 className="text-2xl font-black text-[#262626] tracking-tight">الإعدادات العامة</h1>
+          <p className="text-sm text-[#666666]">التحكم في قواعد التشغيل، الأسعار، المخزون، الرسائل، وأكواد الخصم</p>
         </div>
       </div>
 
@@ -499,26 +499,26 @@ export default function Settings() {
         
         {/* 1. قسم الأسعار وواتساب */}
         <div className="bg-white p-6 rounded-2xl border border-[#E8B4BC]/20 shadow-sm space-y-6">
-          <h3 className="font-bold text-[#171717] mb-2 flex items-center gap-2">💰 تسعير وخدمات</h3>
+          <h3 className="font-bold text-[#262626] mb-2 flex items-center gap-2">💰 تسعير وخدمات</h3>
           
           <form onSubmit={handleSavePrices} className="space-y-6">
             
             {/* الأسعار الأساسية */}
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#171717]/60 block mb-1">سعر طباعة A4</label>
+                <label className="text-xs font-bold text-[#666666] block mb-1">سعر طباعة A4</label>
                 <input type="number" step="0.5" value={prices.a4_price} onChange={e => setPrices({...prices, a4_price: e.target.value})} className="w-full bg-[#FAF9F7] border rounded-xl px-4 py-2"/>
               </div>
               <div>
-                <label htmlFor="a5Price" className="text-xs font-bold text-[#171717]/60 block mb-1">سعر طباعة A5</label>
+                <label htmlFor="a5Price" className="text-xs font-bold text-[#666666] block mb-1">سعر طباعة A5</label>
                 <input id="a5Price" type="number" min="0" step="0.01" value={prices.a5_price ?? 0} onChange={e => setPrices({...prices, a5_price: e.target.value})} className="w-full bg-[#FAF9F7] border rounded-xl px-4 py-2"/>
               </div>
               <div>
-                <label className="text-xs font-bold text-[#171717]/60 block mb-1">سعر طباعة 4x6 (الأساسي)</label>
+                <label className="text-xs font-bold text-[#666666] block mb-1">سعر طباعة 4x6 (الأساسي)</label>
                 <input type="number" step="0.5" value={prices.photo_4x6_price} onChange={e => setPrices({...prices, photo_4x6_price: e.target.value})} className="w-full bg-[#FAF9F7] border rounded-xl px-4 py-2"/>
               </div>
               <div>
-                <label className="text-xs font-bold text-[#171717]/60 block mb-1">سعر التوصيل الافتراضي</label>
+                <label className="text-xs font-bold text-[#666666] block mb-1">سعر التوصيل الافتراضي</label>
                 <input type="number" value={prices.delivery_fee_default} onChange={e => setPrices({...prices, delivery_fee_default: e.target.value})} className="w-full bg-[#FAF9F7] border rounded-xl px-4 py-2"/>
               </div>
             </div>
@@ -532,10 +532,10 @@ export default function Settings() {
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <Calculator size={18} className="text-[#E8B4BC]"/>
-                  <span className="font-bold text-[#171717] text-sm">التسعير الذكي (الكميات)</span>
+                  <span className="font-bold text-[#262626] text-sm">التسعير الذكي (الكميات)</span>
                 </div>
                 <button type="button" onClick={toggleDynamicPricing} className="text-[#E8B4BC] hover:text-[#C6A56B]">
-                  {prices.is_dynamic_pricing_enabled ? <ToggleRight size={32}/> : <ToggleLeft size={32} className="text-[#171717]/50"/>}
+                  {prices.is_dynamic_pricing_enabled ? <ToggleRight size={32}/> : <ToggleLeft size={32} className="text-[#666666]"/>}
                 </button>
               </div>
 
@@ -543,32 +543,32 @@ export default function Settings() {
                 <div className="space-y-3 animate-in fade-in slide-in-from-top-2">
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="space-y-1">
-                      <label className="font-bold text-[#171717]/60">من 1 إلى</label>
+                      <label className="font-bold text-[#666666]">من 1 إلى</label>
                       <input type="number" value={prices.tier_1_limit} onChange={e => setPrices({...prices, tier_1_limit: e.target.value})} className="w-full bg-white border rounded-lg px-2 py-1.5 text-center"/>
                     </div>
                     <div className="space-y-1">
-                      <label className="font-bold text-[#171717]/60">السعر (ريال)</label>
+                      <label className="font-bold text-[#666666]">السعر (ريال)</label>
                       <input type="number" step="0.1" value={prices.tier_1_price} onChange={e => setPrices({...prices, tier_1_price: e.target.value})} className="w-full bg-white border rounded-lg px-2 py-1.5 text-center font-bold text-[#E8B4BC]"/>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="space-y-1">
-                      <label className="font-bold text-[#171717]/60">من {Number(prices.tier_1_limit) + 1} إلى</label>
+                      <label className="font-bold text-[#666666]">من {Number(prices.tier_1_limit) + 1} إلى</label>
                       <input type="number" value={prices.tier_2_limit} onChange={e => setPrices({...prices, tier_2_limit: e.target.value})} className="w-full bg-white border rounded-lg px-2 py-1.5 text-center"/>
                     </div>
                     <div className="space-y-1">
-                      <label className="font-bold text-[#171717]/60">السعر (ريال)</label>
+                      <label className="font-bold text-[#666666]">السعر (ريال)</label>
                       <input type="number" step="0.1" value={prices.tier_2_price} onChange={e => setPrices({...prices, tier_2_price: e.target.value})} className="w-full bg-white border rounded-lg px-2 py-1.5 text-center font-bold text-[#E8B4BC]"/>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="space-y-1 flex items-center h-full pt-4">
-                      <span className="font-bold text-[#171717]/80">أكثر من {prices.tier_2_limit} صورة</span>
+                      <span className="font-bold text-[#666666]">أكثر من {prices.tier_2_limit} صورة</span>
                     </div>
                     <div className="space-y-1">
-                      <label className="font-bold text-[#171717]/60">السعر (ريال)</label>
+                      <label className="font-bold text-[#666666]">السعر (ريال)</label>
                       <input type="number" step="0.1" value={prices.tier_3_price} onChange={e => setPrices({...prices, tier_3_price: e.target.value})} className="w-full bg-white border rounded-lg px-2 py-1.5 text-center font-bold text-[#E8B4BC]"/>
                     </div>
                   </div>
@@ -576,7 +576,7 @@ export default function Settings() {
               )}
             </div>
 
-            <button type="submit" className="w-full bg-[#171717] text-white py-3 rounded-xl font-bold hover:bg-[#171717]/90 flex justify-center gap-2">
+            <button type="submit" className="w-full bg-[#262626] text-white py-3 rounded-xl font-bold hover:bg-[#404040]/90 flex justify-center gap-2">
               <Save size={18}/> حفظ التغييرات
             </button>
           </form>
@@ -584,15 +584,15 @@ export default function Settings() {
 
         {/* 2. قسم المخزون */}
         <div className="bg-white p-6 rounded-2xl border border-[#E8B4BC]/20 shadow-sm">
-          <h3 className="font-bold text-[#171717] mb-4 flex items-center gap-2"><Package className="text-[#C6A56B]"/> إدارة المخزون</h3>
+          <h3 className="font-bold text-[#262626] mb-4 flex items-center gap-2"><Package className="text-[#C6A56B]"/> إدارة المخزون</h3>
           <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
             {inventory.length === 0 ? (
-              <p className="text-center text-[#171717]/50 py-4">لا توجد مواد في المخزون</p>
+              <p className="text-center text-[#666666] py-4">لا توجد مواد في المخزون</p>
             ) : (
               inventory.map((item) => (
                 <div key={item.id} className="p-3 border border-[#E8B4BC]/15 rounded-xl bg-[#FAF9F7]/50">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="font-bold text-[#171717]/80">{item.item_name}</span>
+                    <span className="font-bold text-[#666666]">{item.item_name}</span>
                     {item.quantity <= item.threshold && (
                       <span className="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full flex items-center gap-1 font-bold animate-pulse">
                         <AlertTriangle size={10}/> منخفض
@@ -601,7 +601,7 @@ export default function Settings() {
                   </div>
                   <div className="flex gap-2">
                     <div className="flex-1">
-                      <label className="text-[10px] text-[#171717]/50 block mb-1">الكمية الحالية</label>
+                      <label className="text-[10px] text-[#666666] block mb-1">الكمية الحالية</label>
                       <input 
                         type="number" 
                         value={item.quantity} 
@@ -610,7 +610,7 @@ export default function Settings() {
                       />
                     </div>
                     <div className="flex-1">
-                      <label className="text-[10px] text-[#171717]/50 block mb-1">حد التنبيه</label>
+                      <label className="text-[10px] text-[#666666] block mb-1">حد التنبيه</label>
                       <input 
                         type="number" 
                         value={item.threshold} 
@@ -628,19 +628,19 @@ export default function Settings() {
       <section className="overflow-hidden rounded-2xl border border-[#E8B4BC]/20 bg-white shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8B4BC]/15 px-5 py-5 sm:px-6">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-black text-[#171717]"><Grid3X3 size={20} className="text-[#C6A56B]" /> مصفوفة إعدادات الطباعة</h2>
-            <p className="mt-1 text-xs leading-6 text-[#171717]/50">لا سعر = لا طلب. عدّل سعر تركيبة أو أوقفها مؤقتًا من مكان واحد.</p>
+            <h2 className="flex items-center gap-2 text-lg font-black text-[#262626]"><Grid3X3 size={20} className="text-[#C6A56B]" /> مصفوفة إعدادات الطباعة</h2>
+            <p className="mt-1 text-xs leading-6 text-[#666666]">لا سعر = لا طلب. عدّل سعر تركيبة أو أوقفها مؤقتًا من مكان واحد.</p>
           </div>
-          <span className="rounded-full bg-[#FAF9F7] px-3 py-2 text-xs font-black text-[#171717]/60">{printVariants.filter((variant) => variant.is_available).length} مفعّلة</span>
+          <span className="rounded-full bg-[#FAF9F7] px-3 py-2 text-xs font-black text-[#666666]">{printVariants.filter((variant) => variant.is_available).length} مفعّلة</span>
         </div>
 
         {printVariants.length === 0 ? (
-          <div className="px-6 py-10 text-center text-sm font-bold text-[#171717]/45">شغّل ملف SQL النهائي لخيارات الطباعة لإظهار المصفوفة.</div>
+          <div className="px-6 py-10 text-center text-sm font-bold text-[#666666]">شغّل ملف SQL النهائي لخيارات الطباعة لإظهار المصفوفة.</div>
         ) : (
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-sm">
-                <thead className="bg-[#FAF9F7] text-xs text-[#171717]/55">
+                <thead className="bg-[#FAF9F7] text-xs text-[#666666]">
                   <tr>
                     <th className="px-4 py-3 text-start">المقاس</th><th className="px-4 py-3 text-start">الخامة</th><th className="px-4 py-3 text-start">السطح</th><th className="px-4 py-3 text-start">الحواف</th><th className="px-4 py-3 text-start">السعر</th><th className="px-4 py-3 text-start">الحالة</th><th className="px-4 py-3 text-start">إجراء</th>
                   </tr>
@@ -655,8 +655,8 @@ export default function Settings() {
                         <td className="px-4 py-3">{printOptionLabels[variant.surface] || variant.surface}</td>
                         <td className="px-4 py-3">{printOptionLabels[variant.border_style] || variant.border_style}</td>
                         <td className="px-4 py-3"><div className="flex min-w-32 items-center border border-[#E8B4BC]/20 bg-[#FAF9F7]"><input type="number" min="0" step="0.01" value={getVariantPrice(variant)} onChange={(event) => updateVariantDraftPrice(variant.id, event.target.value)} className="h-10 min-w-0 flex-1 bg-transparent px-3 font-black outline-none" dir="ltr" /><RiyalSign className="mx-2 opacity-45" /></div></td>
-                        <td className="px-4 py-3"><button type="button" disabled={saving} onClick={() => togglePrintVariantAvailability(variant)} className={`inline-flex min-h-10 items-center gap-2 px-3 text-xs font-black ${variant.is_available ? 'bg-emerald-50 text-emerald-700' : 'bg-[#FAF9F7] text-[#171717]/50'}`}>{variant.is_available ? <ToggleRight size={20} /> : <ToggleLeft size={20} />} {variant.is_available ? 'مفعّلة' : 'غير متاحة'}</button></td>
-                        <td className="px-4 py-3"><button type="button" disabled={saving} onClick={() => savePrintVariantPrice(variant)} className="inline-flex min-h-10 items-center gap-2 bg-[#171717] px-4 text-xs font-black text-white disabled:opacity-50">{saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} حفظ</button></td>
+                        <td className="px-4 py-3"><button type="button" disabled={saving} onClick={() => togglePrintVariantAvailability(variant)} className={`inline-flex min-h-10 items-center gap-2 px-3 text-xs font-black ${variant.is_available ? 'bg-emerald-50 text-emerald-700' : 'bg-[#FAF9F7] text-[#666666]'}`}>{variant.is_available ? <ToggleRight size={20} /> : <ToggleLeft size={20} />} {variant.is_available ? 'مفعّلة' : 'غير متاحة'}</button></td>
+                        <td className="px-4 py-3"><button type="button" disabled={saving} onClick={() => savePrintVariantPrice(variant)} className="inline-flex min-h-10 items-center gap-2 bg-[#262626] px-4 text-xs font-black text-white disabled:opacity-50">{saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} حفظ</button></td>
                       </tr>
                     );
                   })}
@@ -669,8 +669,8 @@ export default function Settings() {
                 const saving = savingPrintVariantId === variant.id;
                 return (
                   <article key={variant.id} className="p-4">
-                    <div className="flex items-start justify-between gap-3"><div><strong className="text-lg">{variant.print_size}</strong><p className="mt-1 text-xs font-bold text-[#171717]/55">{printOptionLabels[variant.material]} · {printOptionLabels[variant.surface]} · {printOptionLabels[variant.border_style]}</p></div><span className={`px-2 py-1 text-[10px] font-black ${variant.is_available ? 'bg-emerald-50 text-emerald-700' : 'bg-[#FAF9F7] text-[#171717]/50'}`}>{variant.is_available ? 'مفعّلة' : 'غير متاحة'}</span></div>
-                    <div className="mt-4 flex items-center gap-2"><div className="flex h-11 min-w-0 flex-1 items-center border border-[#E8B4BC]/20 bg-[#FAF9F7]"><input type="number" min="0" step="0.01" value={getVariantPrice(variant)} onChange={(event) => updateVariantDraftPrice(variant.id, event.target.value)} className="h-full min-w-0 flex-1 bg-transparent px-3 font-black outline-none" dir="ltr" /><RiyalSign className="mx-2 opacity-45" /></div><button type="button" disabled={saving} onClick={() => savePrintVariantPrice(variant)} className="flex h-11 w-11 items-center justify-center bg-[#171717] text-white disabled:opacity-50" aria-label="حفظ السعر">{saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}</button><button type="button" disabled={saving} onClick={() => togglePrintVariantAvailability(variant)} className="flex h-11 w-11 items-center justify-center border border-[#E8B4BC]/20" aria-label={variant.is_available ? 'إيقاف التركيبة' : 'تفعيل التركيبة'}>{variant.is_available ? <ToggleRight size={24} className="text-emerald-600" /> : <ToggleLeft size={24} />}</button></div>
+                    <div className="flex items-start justify-between gap-3"><div><strong className="text-lg">{variant.print_size}</strong><p className="mt-1 text-xs font-bold text-[#666666]">{printOptionLabels[variant.material]} · {printOptionLabels[variant.surface]} · {printOptionLabels[variant.border_style]}</p></div><span className={`px-2 py-1 text-[10px] font-black ${variant.is_available ? 'bg-emerald-50 text-emerald-700' : 'bg-[#FAF9F7] text-[#666666]'}`}>{variant.is_available ? 'مفعّلة' : 'غير متاحة'}</span></div>
+                    <div className="mt-4 flex items-center gap-2"><div className="flex h-11 min-w-0 flex-1 items-center border border-[#E8B4BC]/20 bg-[#FAF9F7]"><input type="number" min="0" step="0.01" value={getVariantPrice(variant)} onChange={(event) => updateVariantDraftPrice(variant.id, event.target.value)} className="h-full min-w-0 flex-1 bg-transparent px-3 font-black outline-none" dir="ltr" /><RiyalSign className="mx-2 opacity-45" /></div><button type="button" disabled={saving} onClick={() => savePrintVariantPrice(variant)} className="flex h-11 w-11 items-center justify-center bg-[#262626] text-white disabled:opacity-50" aria-label="حفظ السعر">{saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}</button><button type="button" disabled={saving} onClick={() => togglePrintVariantAvailability(variant)} className="flex h-11 w-11 items-center justify-center border border-[#E8B4BC]/20" aria-label={variant.is_available ? 'إيقاف التركيبة' : 'تفعيل التركيبة'}>{variant.is_available ? <ToggleRight size={24} className="text-emerald-600" /> : <ToggleLeft size={24} />}</button></div>
                   </article>
                 );
               })}
@@ -683,17 +683,17 @@ export default function Settings() {
         <form onSubmit={handleSaveOperationRules} className="md:col-span-2 bg-white p-5 sm:p-6 rounded-2xl border border-[#E8B4BC]/20 shadow-sm">
           <div className="flex flex-col gap-4 border-b border-[#E8B4BC]/15 pb-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="flex items-center gap-2 font-black text-[#171717]">
+              <h3 className="flex items-center gap-2 font-black text-[#262626]">
                 <Clock3 size={20} className="text-[#C6A56B]" /> قواعد التشغيل
               </h3>
-              <p className="mt-1 text-xs leading-5 text-[#171717]/50">
+              <p className="mt-1 text-xs leading-5 text-[#666666]">
                 تحدد متى يظهر التنبيه، ومتى تتحول المهمة المتأخرة إلى عاجلة، وما الحدود المسموحة للعميل والإدارة.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setOperationRules(DEFAULT_OPERATION_RULES)}
-              className="shrink-0 text-xs font-black text-[#171717]/55 hover:text-[#C6A56B]"
+              className="shrink-0 text-xs font-black text-[#666666] hover:text-[#C6A56B]"
             >
               استعادة القيم الافتراضية
             </button>
@@ -792,17 +792,17 @@ export default function Settings() {
               >
                 {operationRules.overdueTasksUrgent
                   ? <ToggleRight size={34} />
-                  : <ToggleLeft size={34} className="text-[#171717]/35" />}
+                  : <ToggleLeft size={34} className="text-[#666666]" />}
               </button>
               <span>
                 <span className="block text-sm font-black">إظهار المهام المتجاوزة للمهلة كعاجلة</span>
-                <span className="mt-1 block text-xs text-[#171717]/45">ينعكس مباشرة على عدّاد المهام العاجلة والتنبيه في الرئيسية.</span>
+                <span className="mt-1 block text-xs text-[#666666]">ينعكس مباشرة على عدّاد المهام العاجلة والتنبيه في الرئيسية.</span>
               </span>
             </label>
             <button
               type="submit"
               disabled={savingOperationRules}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#171717] px-6 text-sm font-black text-white hover:bg-[#C6A56B] disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#262626] px-6 text-sm font-black text-white hover:bg-[#C6A56B] disabled:opacity-60"
             >
               {savingOperationRules ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
               حفظ قواعد التشغيل
@@ -814,10 +814,10 @@ export default function Settings() {
         <form onSubmit={handleSaveRewardRules} className="md:col-span-2 bg-white p-5 sm:p-6 rounded-2xl border border-[#E8B4BC]/20 shadow-sm">
           <div className="flex flex-col gap-4 border-b border-[#E8B4BC]/15 pb-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="flex items-center gap-2 font-black text-[#171717]">
+              <h3 className="flex items-center gap-2 font-black text-[#262626]">
                 <Award size={20} className="text-[#C6A56B]" /> نظام المكافآت والنقاط
               </h3>
-              <p className="mt-1 text-xs leading-5 text-[#171717]/50">
+              <p className="mt-1 text-xs leading-5 text-[#666666]">
                 نقطتان لكل ريال مدفوع، وكل 100 نقطة تساوي ريالاً واحداً، وتنتهي كل دفعة نقاط بعد 4 أشهر.
               </p>
             </div>
@@ -828,7 +828,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={() => setRewardRules(DEFAULT_REWARD_RULES)}
-                className="text-xs font-black text-[#171717]/55 hover:text-[#C6A56B]"
+                className="text-xs font-black text-[#666666] hover:text-[#C6A56B]"
               >
                 استعادة القيم الافتراضية
               </button>
@@ -905,23 +905,23 @@ export default function Settings() {
             <label className="flex items-center justify-between gap-4 rounded-xl bg-[#FAF9F7] px-4 py-3">
               <span>
                 <span className="block text-sm font-black">تشغيل برنامج المكافآت</span>
-                <span className="mt-1 block text-xs text-[#171717]/50">يوقف الكسب والاستبدال الجديد مع إبقاء الأرصدة محفوظة.</span>
+                <span className="mt-1 block text-xs text-[#666666]">يوقف الكسب والاستبدال الجديد مع إبقاء الأرصدة محفوظة.</span>
               </span>
               <button type="button" onClick={() => updateRewardRule('enabled', !rewardRules.enabled)} aria-label="تبديل برنامج المكافآت">
                 {rewardRules.enabled
                   ? <ToggleRight size={34} className="text-[#E8B4BC]" />
-                  : <ToggleLeft size={34} className="text-[#171717]/35" />}
+                  : <ToggleLeft size={34} className="text-[#666666]" />}
               </button>
             </label>
             <label className="flex items-center justify-between gap-4 rounded-xl bg-[#FAF9F7] px-4 py-3">
               <span>
                 <span className="block text-sm font-black">مكافأة أول شراء</span>
-                <span className="mt-1 block text-xs text-[#171717]/50">تمنع المكافأة الحسابات غير النشطة لأنها لا تُضاف قبل اكتمال الطلب.</span>
+                <span className="mt-1 block text-xs text-[#666666]">تمنع المكافأة الحسابات غير النشطة لأنها لا تُضاف قبل اكتمال الطلب.</span>
               </span>
               <button type="button" onClick={() => updateRewardRule('signupBonusEnabled', !rewardRules.signupBonusEnabled)} aria-label="تبديل مكافأة أول شراء">
                 {rewardRules.signupBonusEnabled
                   ? <ToggleRight size={34} className="text-[#E8B4BC]" />
-                  : <ToggleLeft size={34} className="text-[#171717]/35" />}
+                  : <ToggleLeft size={34} className="text-[#666666]" />}
               </button>
             </label>
           </div>
@@ -930,7 +930,7 @@ export default function Settings() {
             <button
               type="submit"
               disabled={savingRewardRules}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#171717] px-6 text-sm font-black text-white hover:bg-[#C6A56B] disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#262626] px-6 text-sm font-black text-white hover:bg-[#C6A56B] disabled:opacity-60"
             >
               {savingRewardRules ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
               حفظ نظام المكافآت
@@ -940,11 +940,11 @@ export default function Settings() {
 
         {/* 5. قسم أكواد الخصم */}
         <div className="md:col-span-2 bg-white p-6 rounded-2xl border border-[#E8B4BC]/20 shadow-sm">
-          <h3 className="font-bold text-[#171717] mb-6 flex items-center gap-2"><Tag className="text-[#E8B4BC]"/> أكواد الخصم</h3>
+          <h3 className="font-bold text-[#262626] mb-6 flex items-center gap-2"><Tag className="text-[#E8B4BC]"/> أكواد الخصم</h3>
           
           <form onSubmit={handleAddCoupon} className="flex flex-col md:flex-row gap-4 mb-8 bg-[#FAF9F7] p-4 rounded-xl border border-[#E8B4BC]/15">
             <div className="flex-1">
-              <label className="text-xs font-bold text-[#171717]/60 block mb-1">الكود</label>
+              <label className="text-xs font-bold text-[#666666] block mb-1">الكود</label>
               <input 
                 type="text" 
                 placeholder="مثلاً SALE20" 
@@ -954,7 +954,7 @@ export default function Settings() {
               />
             </div>
             <div className="w-full md:w-40">
-              <label className="text-xs font-bold text-[#171717]/60 block mb-1">النوع</label>
+              <label className="text-xs font-bold text-[#666666] block mb-1">النوع</label>
               <select 
                 className="w-full border rounded-xl px-4 py-2 bg-white"
                 value={newCoupon.discount_type}
@@ -965,7 +965,7 @@ export default function Settings() {
               </select>
             </div>
             <div className="w-full md:w-40">
-              <label className="text-xs font-bold text-[#171717]/60 block mb-1">يشمل الخصم</label>
+              <label className="text-xs font-bold text-[#666666] block mb-1">يشمل الخصم</label>
               <select
                 className="w-full border rounded-xl px-4 py-2 bg-white"
                 value={newCoupon.scope}
@@ -977,7 +977,7 @@ export default function Settings() {
               </select>
             </div>
             <div className="w-full md:w-32">
-              <label className="text-xs font-bold text-[#171717]/60 block mb-1">القيمة</label>
+              <label className="text-xs font-bold text-[#666666] block mb-1">القيمة</label>
               <input 
                 type="number" 
                 placeholder="0" 
@@ -995,19 +995,19 @@ export default function Settings() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {coupons.length === 0 ? (
-              <p className="col-span-full text-center text-[#171717]/50 py-4">لا توجد أكواد خصم حالياً</p>
+              <p className="col-span-full text-center text-[#666666] py-4">لا توجد أكواد خصم حالياً</p>
             ) : (
               coupons.map(coupon => (
                 <div key={coupon.id} className={`p-4 rounded-xl border flex justify-between items-center ${coupon.is_active ? 'bg-white border-[#E8B4BC]/20' : 'bg-[#FAF9F7] border-[#E8B4BC]/15 opacity-70'}`}>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-black text-[#171717] text-lg">{coupon.code}</span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${coupon.is_active ? 'bg-[#E8B4BC]/15 text-[#E8B4BC]' : 'bg-[#E8B4BC]/10 text-[#171717]/60'}`}>
+                      <span className="font-black text-[#262626] text-lg">{coupon.code}</span>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${coupon.is_active ? 'bg-[#E8B4BC]/15 text-[#E8B4BC]' : 'bg-[#E8B4BC]/10 text-[#666666]'}`}>
                         {coupon.is_active ? 'نشط' : 'معطل'}
                       </span>
                     </div>
-                    <div className="text-sm text-[#171717]/60 mt-1 flex items-center gap-1">
-                      خصم: <span className="font-bold text-[#171717]/80">{coupon.discount_amount}</span>
+                    <div className="text-sm text-[#666666] mt-1 flex items-center gap-1">
+                      خصم: <span className="font-bold text-[#666666]">{coupon.discount_amount}</span>
                       {coupon.discount_type === 'percent' ? <Percent size={12}/> : <RiyalSign size="0.8em" />}
                     </div>
                     <div className="mt-1 text-[10px] font-bold text-[#C6A56B]">
@@ -1015,7 +1015,7 @@ export default function Settings() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => toggleCouponStatus(coupon.id, coupon.is_active)} className="text-[#171717]/50 hover:text-[#171717]/70">
+                    <button onClick={() => toggleCouponStatus(coupon.id, coupon.is_active)} className="text-[#666666] hover:text-[#404040]/70">
                       {coupon.is_active ? <ToggleRight size={28} className="text-[#E8B4BC]"/> : <ToggleLeft size={28}/>}
                     </button>
                     <button onClick={() => deleteCoupon(coupon.id)} className="p-2 text-red-400 hover:bg-red-50 hover:text-red-600 rounded-lg">
@@ -1032,10 +1032,10 @@ export default function Settings() {
         <div className="md:col-span-2 bg-white p-6 rounded-2xl border border-[#E8B4BC]/20 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
             <div>
-              <h3 className="font-bold text-[#171717] flex items-center gap-2">
+              <h3 className="font-bold text-[#262626] flex items-center gap-2">
                 <FileText className="text-[#C6A56B]" /> قوالب رسائل العملاء
               </h3>
-              <p className="text-xs text-[#171717]/50 mt-1">
+              <p className="text-xs text-[#666666] mt-1">
                 قوالب موحدة للطلبات، الدفع، الشحن، الاسترجاع، الحساب، والحملات التسويقية.
               </p>
             </div>
@@ -1051,7 +1051,7 @@ export default function Settings() {
           <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6">
             <form onSubmit={saveTemplate} className="bg-[#FAF9F7] border border-[#E8B4BC]/15 rounded-2xl p-4 space-y-4">
               <div className="flex items-center justify-between gap-3">
-                <h4 className="font-black text-[#171717] flex items-center gap-2">
+                <h4 className="font-black text-[#262626] flex items-center gap-2">
                   {editingTemplateId ? <Edit3 size={16} className="text-[#E8B4BC]" /> : <Plus size={16} className="text-[#E8B4BC]" />}
                   {editingTemplateId ? 'تعديل قالب' : 'إضافة قالب'}
                 </h4>
@@ -1059,7 +1059,7 @@ export default function Settings() {
                   <button
                     type="button"
                     onClick={resetTemplateForm}
-                    className="p-2 rounded-lg text-[#171717]/45 hover:text-red-500 hover:bg-white transition-colors"
+                    className="p-2 rounded-lg text-[#666666] hover:text-red-500 hover:bg-white transition-colors"
                     title="إلغاء التحرير"
                   >
                     <XCircle size={17} />
@@ -1069,7 +1069,7 @@ export default function Settings() {
 
               <div className="grid md:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#171717]/60 mb-1">مفتاح القالب</label>
+                  <label className="block text-xs font-bold text-[#666666] mb-1">مفتاح القالب</label>
                   <input
                     value={templateForm.template_key}
                     onChange={(e) => setTemplateForm((current) => ({ ...current, template_key: normalizeTemplateKey(e.target.value) }))}
@@ -1079,7 +1079,7 @@ export default function Settings() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#171717]/60 mb-1">اسم القالب</label>
+                  <label className="block text-xs font-bold text-[#666666] mb-1">اسم القالب</label>
                   <input
                     value={templateForm.name}
                     onChange={(e) => setTemplateForm((current) => ({ ...current, name: e.target.value }))}
@@ -1088,7 +1088,7 @@ export default function Settings() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#171717]/60 mb-1">التصنيف</label>
+                  <label className="block text-xs font-bold text-[#666666] mb-1">التصنيف</label>
                   <select
                     value={templateForm.category}
                     onChange={(e) => setTemplateForm((current) => ({ ...current, category: e.target.value }))}
@@ -1100,7 +1100,7 @@ export default function Settings() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#171717]/60 mb-1">القناة</label>
+                  <label className="block text-xs font-bold text-[#666666] mb-1">القناة</label>
                   <select
                     value={templateForm.channel}
                     onChange={(e) => setTemplateForm((current) => ({ ...current, channel: e.target.value }))}
@@ -1114,7 +1114,7 @@ export default function Settings() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#171717]/60 mb-1">عنوان البريد</label>
+                <label className="block text-xs font-bold text-[#666666] mb-1">عنوان البريد</label>
                 <input
                   value={templateForm.subject}
                   onChange={(e) => setTemplateForm((current) => ({ ...current, subject: e.target.value }))}
@@ -1124,7 +1124,7 @@ export default function Settings() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#171717]/60 mb-1">نص الرسالة</label>
+                <label className="block text-xs font-bold text-[#666666] mb-1">نص الرسالة</label>
                 <textarea
                   value={templateForm.body}
                   onChange={(e) => setTemplateForm((current) => ({ ...current, body: e.target.value }))}
@@ -1135,7 +1135,7 @@ export default function Settings() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#171717]/60 mb-1">المتغيرات</label>
+                <label className="block text-xs font-bold text-[#666666] mb-1">المتغيرات</label>
                 <input
                   value={templateForm.variablesText}
                   onChange={(e) => setTemplateForm((current) => ({ ...current, variablesText: e.target.value }))}
@@ -1146,20 +1146,20 @@ export default function Settings() {
               </div>
 
               <label className="flex items-center justify-between gap-3 bg-white border border-[#E8B4BC]/15 rounded-xl px-4 py-3">
-                <span className="text-sm font-bold text-[#171717]">القالب نشط</span>
+                <span className="text-sm font-bold text-[#262626]">القالب نشط</span>
                 <button
                   type="button"
                   onClick={() => setTemplateForm((current) => ({ ...current, is_active: !current.is_active }))}
                   className="text-[#E8B4BC]"
                 >
-                  {templateForm.is_active ? <ToggleRight size={30} /> : <ToggleLeft size={30} className="text-[#171717]/40" />}
+                  {templateForm.is_active ? <ToggleRight size={30} /> : <ToggleLeft size={30} className="text-[#666666]" />}
                 </button>
               </label>
 
               <button
                 type="submit"
                 disabled={savingTemplate}
-                className="w-full bg-[#171717] text-white py-3 rounded-xl font-bold hover:bg-[#333] disabled:opacity-60 flex items-center justify-center gap-2"
+                className="w-full bg-[#262626] text-white py-3 rounded-xl font-bold hover:bg-[#404040] disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {savingTemplate ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                 حفظ القالب
@@ -1170,7 +1170,7 @@ export default function Settings() {
               {messageTemplates.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-[#E8B4BC]/25 bg-[#FAF9F7]/60 p-8 text-center">
                   <FileText size={30} className="mx-auto mb-3 text-[#E8B4BC]/50" />
-                  <p className="text-sm font-bold text-[#171717]/55">لا توجد قوالب بعد. شغّل SQL الخاص بالقوالب أو أضف قالباً جديداً.</p>
+                  <p className="text-sm font-bold text-[#666666]">لا توجد قوالب بعد. شغّل SQL الخاص بالقوالب أو أضف قالباً جديداً.</p>
                 </div>
               ) : (
                 messageTemplates.map((template) => {
@@ -1180,20 +1180,20 @@ export default function Settings() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h4 className="font-black text-[#171717]">{template.name}</h4>
+                            <h4 className="font-black text-[#262626]">{template.name}</h4>
                             <span className="px-2 py-0.5 rounded-lg bg-[#E8B4BC]/10 text-[#E8B4BC] text-[10px] font-black">
                               {category?.label || template.category}
                             </span>
-                            <span className="px-2 py-0.5 rounded-lg bg-[#FAF9F7] text-[#171717]/55 text-[10px] font-black flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-lg bg-[#FAF9F7] text-[#666666] text-[10px] font-black flex items-center gap-1">
                               <Mail size={10} /> {channelLabels[template.channel] || template.channel}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs font-mono text-[#171717]/45 truncate" dir="ltr">{template.template_key}</p>
+                          <p className="mt-1 text-xs font-mono text-[#666666] truncate" dir="ltr">{template.template_key}</p>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
                           <button
                             onClick={() => editTemplate(template)}
-                            className="p-2 rounded-lg text-[#171717]/50 hover:text-[#E8B4BC] hover:bg-[#E8B4BC]/10 transition-colors"
+                            className="p-2 rounded-lg text-[#666666] hover:text-[#E8B4BC] hover:bg-[#E8B4BC]/10 transition-colors"
                             title="تعديل"
                           >
                             <Edit3 size={16} />
@@ -1203,7 +1203,7 @@ export default function Settings() {
                             className="p-1 rounded-lg text-[#E8B4BC] hover:bg-[#E8B4BC]/10 transition-colors"
                             title={template.is_active ? 'تعطيل' : 'تفعيل'}
                           >
-                            {template.is_active ? <ToggleRight size={27} /> : <ToggleLeft size={27} className="text-[#171717]/35" />}
+                            {template.is_active ? <ToggleRight size={27} /> : <ToggleLeft size={27} className="text-[#666666]" />}
                           </button>
                           <button
                             onClick={() => deleteTemplate(template)}
@@ -1216,11 +1216,11 @@ export default function Settings() {
                       </div>
 
                       {template.subject && (
-                        <p className="mt-3 text-sm font-bold text-[#171717] bg-[#FAF9F7] rounded-xl px-3 py-2">
+                        <p className="mt-3 text-sm font-bold text-[#262626] bg-[#FAF9F7] rounded-xl px-3 py-2">
                           {template.subject}
                         </p>
                       )}
-                      <p className="mt-3 text-xs leading-6 text-[#171717]/65 whitespace-pre-line line-clamp-4">
+                      <p className="mt-3 text-xs leading-6 text-[#666666] whitespace-pre-line line-clamp-4">
                         {template.body}
                       </p>
                       {Array.isArray(template.variables) && template.variables.length > 0 && (

@@ -69,8 +69,8 @@ export default function AdminLoginPage() {
         {/* الترويسة والشعار */}
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] text-[#171717]/60 mb-1">لوحة التحكم</p>
-            <h1 className="text-lg md:text-xl font-semibold text-[#171717]">
+            <p className="text-[11px] text-[#666666] mb-1">لوحة التحكم</p>
+            <h1 className="text-lg md:text-xl font-semibold text-[#262626]">
               تسجيل دخول المسؤول
             </h1>
           </div>
@@ -86,7 +86,7 @@ export default function AdminLoginPage() {
           
           {/* حقل البريد الإلكتروني */}
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-[#171717]">
+            <label className="block text-xs font-medium text-[#262626]">
               البريد الإلكتروني
             </label>
             <input
@@ -102,7 +102,7 @@ export default function AdminLoginPage() {
 
           {/* حقل كلمة المرور */}
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-[#171717]">
+            <label className="block text-xs font-medium text-[#262626]">
               كلمة المرور
             </label>
             <input
@@ -138,7 +138,7 @@ export default function AdminLoginPage() {
           <button
             type="button"
             onClick={handleBackToHome}
-            className="w-full px-4 py-3 rounded-2xl text-sm font-medium border border-[#E8B4BC]/25 text-[#171717]/70 hover:bg-[#FAF9F7] transition-all"
+            className="w-full px-4 py-3 rounded-2xl text-sm font-medium border border-[#E8B4BC]/25 text-[#666666] hover:bg-[#FAF9F7] transition-all"
           >
             الرجوع للصفحة الرئيسية
           </button>

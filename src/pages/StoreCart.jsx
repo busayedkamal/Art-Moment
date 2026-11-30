@@ -672,18 +672,18 @@ export default function StoreCart() {
 
   if (isSubmitted) {
     return (
-      <div className="art-page min-h-screen font-[Tajawal] flex flex-col items-center justify-center p-4 text-[#171717]" dir="rtl">
+      <div className="art-page min-h-screen font-[Tajawal] flex flex-col items-center justify-center p-4 text-[#262626]" dir="rtl">
         <div className="w-24 h-24 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center shadow-sm mb-6 animate-in zoom-in duration-500">
           <CheckCircle size={40} />
         </div>
         <h2 className="text-2xl md:text-3xl font-black mb-3 text-center">شكرًا، تم استلام طلبك</h2>
-        <p className="text-[#171717]/60 text-sm md:text-base mb-8 text-center max-w-md leading-relaxed">
-          رقم الطلب <strong className="text-[#171717]">#{String(orderResult?.short_id || orderResult?.id || '').slice(0, 6)}</strong>
+        <p className="text-[#666666] text-sm md:text-base mb-8 text-center max-w-md leading-relaxed">
+          رقم الطلب <strong className="text-[#262626]">#{String(orderResult?.short_id || orderResult?.id || '').slice(0, 6)}</strong>
         </p>
         <div className="mb-8 grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="border border-black/10 bg-white p-4 text-center"><span className="block text-xs text-black/50">نسخ الطباعة</span><strong>{orderResult?.printCopies || 0}</strong></div>
-          <div className="border border-black/10 bg-white p-4 text-center"><span className="block text-xs text-black/50">المنتجات</span><strong>{orderResult?.productCount || 0}</strong></div>
-          <div className="border border-black/10 bg-white p-4 text-center"><span className="block text-xs text-black/50">حالة الدفع</span><strong className="text-amber-700">بانتظار الدفع</strong></div>
+          <div className="border border-[#262626]/10 bg-white p-4 text-center"><span className="block text-xs text-[#666666]">نسخ الطباعة</span><strong>{orderResult?.printCopies || 0}</strong></div>
+          <div className="border border-[#262626]/10 bg-white p-4 text-center"><span className="block text-xs text-[#666666]">المنتجات</span><strong>{orderResult?.productCount || 0}</strong></div>
+          <div className="border border-[#262626]/10 bg-white p-4 text-center"><span className="block text-xs text-[#666666]">حالة الدفع</span><strong className="text-amber-700">بانتظار الدفع</strong></div>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -692,20 +692,20 @@ export default function StoreCart() {
               orderNumber: String(orderResult?.short_id || orderResult?.id || ''),
               trackingToken: orderResult?.trackingToken || '',
             } : undefined}
-            className="bg-[#171717] text-white px-8 py-3.5 rounded-full font-bold shadow-md hover:bg-[#E8B4BC] transition-all hover:-translate-y-1"
+            className="bg-[#262626] text-white px-8 py-3.5 rounded-full font-bold shadow-md hover:bg-[#E8B4BC] transition-all hover:-translate-y-1"
           >
             تتبع الطلب
           </Link>
           <Link
             to="/"
-            className="bg-white text-[#171717] border border-[#E8B4BC]/20 px-8 py-3.5 rounded-full font-bold shadow-sm hover:bg-[#FAF9F7] transition-all"
+            className="bg-white text-[#262626] border border-[#E8B4BC]/20 px-8 py-3.5 rounded-full font-bold shadow-sm hover:bg-[#FAF9F7] transition-all"
           >
             العودة للرئيسية
           </Link>
         </div>
         {orderResult?.isGuest && orderResult?.trackingToken && (
-          <p className="mt-5 max-w-md border-s-4 border-[#C6A56B] bg-white px-4 py-3 text-center text-xs leading-6 text-black/60">
-            احتفظ برمز التتبع الآمن <strong className="break-all font-mono text-sm text-[#171717]" dir="ltr">{orderResult.trackingToken}</strong> مع رقم الطلب، أو أنشئي حسابًا لاحقًا بنفس الجوال والبريد لربط طلباتك.
+          <p className="mt-5 max-w-md border-s-4 border-[#C6A56B] bg-white px-4 py-3 text-center text-xs leading-6 text-[#666666]">
+            احتفظ برمز التتبع الآمن <strong className="break-all font-mono text-sm text-[#262626]" dir="ltr">{orderResult.trackingToken}</strong> مع رقم الطلب، أو أنشئي حسابًا لاحقًا بنفس الجوال والبريد لربط طلباتك.
           </p>
         )}
       </div>
@@ -714,8 +714,8 @@ export default function StoreCart() {
 
   if (!cartHydrated || !remoteRestoreChecked || (cart.length === 0 && !printDraftChecked)) {
     return (
-      <div className="art-page flex min-h-screen items-start justify-center px-4 pt-28 font-[Tajawal] text-[#171717]" dir={direction}>
-        <div className="flex items-center gap-3 text-sm font-bold text-black/50" role="status" aria-live="polite">
+      <div className="art-page flex min-h-screen items-start justify-center px-4 pt-28 font-[Tajawal] text-[#262626]" dir={direction}>
+        <div className="flex items-center gap-3 text-sm font-bold text-[#666666]" role="status" aria-live="polite">
           <Loader2 className="animate-spin text-[#C6A56B]" size={22} />
           <span>{language === 'ar' ? 'نجهّز سلتك...' : 'Preparing your cart...'}</span>
         </div>
@@ -752,7 +752,7 @@ export default function StoreCart() {
     };
 
     return (
-      <div className="art-page min-h-screen px-4 pb-20 pt-14 font-[Tajawal] text-[#171717] sm:pt-20" dir={direction}>
+      <div className="art-page min-h-screen px-4 pb-20 pt-14 font-[Tajawal] text-[#262626] sm:pt-20" dir={direction}>
         <main className="mx-auto w-full max-w-[700px]">
           <section className="text-center" aria-labelledby="empty-cart-title">
             <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-[#E8B4BC]/35 bg-white text-[#E8B4BC] shadow-sm">
@@ -784,10 +784,10 @@ export default function StoreCart() {
                 </div>
               </div>
               <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
-                <Link to="/print" onClick={() => trackStoreEvent('empty_cart_draft_resume')} className="flex min-h-12 items-center justify-center gap-2 bg-[#171717] px-5 py-3 text-sm font-black text-white transition-colors hover:bg-[#B97882] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
+                <Link to="/print" onClick={() => trackStoreEvent('empty_cart_draft_resume')} className="flex min-h-12 items-center justify-center gap-2 bg-[#262626] px-5 py-3 text-sm font-black text-white transition-colors hover:bg-[#B97882] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
                   <Printer size={18} /> {isArabic ? 'متابعة طلب الطباعة' : 'Continue print order'}
                 </Link>
-                <button type="button" onClick={dismissPrintDraft} className="min-h-12 border border-black/10 bg-[#FAF9F7] px-5 py-3 text-sm font-bold text-black/55 transition-colors hover:border-[#E8B4BC] hover:text-[#171717]">
+                <button type="button" onClick={dismissPrintDraft} className="min-h-12 border border-[#262626]/10 bg-[#FAF9F7] px-5 py-3 text-sm font-bold text-[#666666] transition-colors hover:border-[#E8B4BC] hover:text-[#404040]">
                   {isArabic ? 'إزالة المسودة' : 'Remove draft'}
                 </button>
               </div>
@@ -795,13 +795,13 @@ export default function StoreCart() {
           )}
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <Link to="/print" onClick={() => trackStoreEvent('empty_cart_print_click')} className="flex min-h-14 items-center justify-center gap-2 bg-[#171717] px-6 py-4 font-black text-white shadow-sm transition-colors hover:bg-[#B97882] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
+            <Link to="/print" onClick={() => trackStoreEvent('empty_cart_print_click')} className="flex min-h-14 items-center justify-center gap-2 bg-[#262626] px-6 py-4 font-black text-white shadow-sm transition-colors hover:bg-[#B97882] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
               <Printer size={20} /> {isArabic ? 'اطبع صورك الآن' : 'Print your photos'}
             </Link>
-            <Link to="/store" onClick={() => trackStoreEvent('empty_cart_store_click')} className="flex min-h-14 items-center justify-center gap-2 border border-[#171717] bg-transparent px-6 py-4 font-black text-[#171717] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
+            <Link to="/store" onClick={() => trackStoreEvent('empty_cart_store_click')} className="flex min-h-14 items-center justify-center gap-2 border border-[#262626] bg-transparent px-6 py-4 font-black text-[#262626] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
               <ShoppingBag size={20} /> {isArabic ? 'تصفح المتجر' : 'Browse the store'}
             </Link>
-            <Link to="/" onClick={() => trackStoreEvent('empty_cart_home_click')} className="flex min-h-12 items-center justify-center gap-2 border border-black/10 bg-white px-6 py-3 text-sm font-black text-[#171717]/70 transition-colors hover:border-[#C6A56B] hover:text-[#171717] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B] sm:col-span-2">
+            <Link to="/" onClick={() => trackStoreEvent('empty_cart_home_click')} className="flex min-h-12 items-center justify-center gap-2 border border-[#262626]/10 bg-white px-6 py-3 text-sm font-black text-[#666666] transition-colors hover:border-[#C6A56B] hover:text-[#404040] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B] sm:col-span-2">
               <House size={18} /> {isArabic ? 'الصفحة الرئيسية' : 'Home page'}
             </Link>
           </div>
@@ -812,7 +812,7 @@ export default function StoreCart() {
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {categoryLinks.map(({ to, icon, label }) => (
-                <Link key={to} to={to} onClick={() => trackStoreEvent('empty_cart_category_click', { categoryPath: to })} className="group flex min-h-28 cursor-pointer flex-col justify-between rounded-lg border border-black/10 bg-white p-4 shadow-sm transition-all hover:-translate-y-1 hover:border-[#E8B4BC] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
+                <Link key={to} to={to} onClick={() => trackStoreEvent('empty_cart_category_click', { categoryPath: to })} className="group flex min-h-28 cursor-pointer flex-col justify-between rounded-lg border border-[#262626]/10 bg-white p-4 shadow-sm transition-all hover:-translate-y-1 hover:border-[#E8B4BC] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FAF9F7] text-[#B97882]">
                     {React.createElement(icon, { size: 20, strokeWidth: 1.8 })}
                   </span>
@@ -825,7 +825,7 @@ export default function StoreCart() {
             </div>
           </section>
 
-          <div className="mt-10 grid gap-3 border-t border-black/10 pt-5 text-center text-xs font-bold text-[#6B6561] sm:grid-cols-3 sm:text-sm">
+          <div className="mt-10 grid gap-3 border-t border-[#262626]/10 pt-5 text-center text-xs font-bold text-[#6B6561] sm:grid-cols-3 sm:text-sm">
             <span className="flex items-center justify-center gap-2"><CheckCircle size={16} className="text-[#C6A56B]" />{isArabic ? 'جودة طباعة احترافية' : 'Professional print quality'}</span>
             <span className="flex items-center justify-center gap-2"><ShieldCheck size={16} className="text-[#C6A56B]" />{isArabic ? 'خصوصية لصورك' : 'Your photos stay private'}</span>
             <span className="flex items-center justify-center gap-2"><ShoppingBag size={16} className="text-[#C6A56B]" />{isArabic ? 'طلب آمن وسهل' : 'Safe and easy ordering'}</span>
@@ -836,10 +836,10 @@ export default function StoreCart() {
   }
 
   return (
-    <div className="art-page min-h-screen font-[Tajawal] text-[#171717] pb-24" dir="rtl">
+    <div className="art-page min-h-screen font-[Tajawal] text-[#262626] pb-24" dir="rtl">
       {/* Header */}
       <header className="art-nav art-nav-scrolled sticky top-0 z-40 px-4 h-16 flex items-center justify-between">
-        <Link to="/store" className="flex items-center gap-2 text-[#171717]/60 hover:text-[#E8B4BC] text-sm font-bold transition-colors">
+        <Link to="/store" className="flex items-center gap-2 text-[#666666] hover:text-[#E8B4BC] text-sm font-bold transition-colors">
           <ArrowRight size={18} /> متابعة التسوق
         </Link>
         <h1 className="text-lg font-black">سلة التسوق</h1>
@@ -851,7 +851,7 @@ export default function StoreCart() {
         {/* قائمة المنتجات */}
         <div className="space-y-4 min-w-0">
           <div className="flex justify-between items-center mb-2">
-            <h2 className="font-black text-[#171717]">منتجاتك</h2>
+            <h2 className="font-black text-[#262626]">منتجاتك</h2>
             <button onClick={clearCart} className="text-xs text-red-400 font-bold hover:text-red-500 transition-colors">
               مسح السلة
             </button>
@@ -875,9 +875,9 @@ export default function StoreCart() {
               });
               return (
                 <article key={itemKey} className="border border-[#C6A56B]/35 bg-white shadow-sm">
-                  <div className="flex items-center justify-between border-b border-black/[0.06] px-4 py-3 sm:px-5">
+                  <div className="flex items-center justify-between border-b border-[#262626]/[0.06] px-4 py-3 sm:px-5">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center bg-[#171717] text-white"><Files size={19} /></span>
+                      <span className="flex h-10 w-10 items-center justify-center bg-[#262626] text-white"><Files size={19} /></span>
                       <div><p className="text-[10px] font-black text-[#C6A56B]">خدمة طباعة خاصة</p><h3 className="font-black">طلب طباعة صور</h3></div>
                     </div>
                     <strong className="text-lg text-[#B97882]">{formatMoney(item.price)} ر.س</strong>
@@ -902,7 +902,7 @@ export default function StoreCart() {
                           ['الإعدادات', printOptions || '—'],
                         ].map(([label, value]) => (
                           <div key={label} className={label === 'الإعدادات' ? 'col-span-2 sm:col-span-2' : ''}>
-                            <dt className="text-black/45">{label}</dt><dd className="mt-1 font-black text-black/80">{value}</dd>
+                            <dt className="text-[#666666]">{label}</dt><dd className="mt-1 font-black text-[#262626]">{value}</dd>
                           </div>
                         ))}
                       </dl>
@@ -911,8 +911,8 @@ export default function StoreCart() {
                           <AlertCircle size={16} className="mt-0.5 shrink-0" /> {item.availabilityMessage}
                         </div>
                       )}
-                      <div className="mt-5 flex flex-wrap gap-2 border-t border-black/[0.06] pt-4">
-                        <button type="button" onClick={() => editPrintItem(item)} disabled={isCloningPrint} className="inline-flex min-h-11 items-center gap-2 bg-[#171717] px-4 text-xs font-black text-white disabled:opacity-50">
+                      <div className="mt-5 flex flex-wrap gap-2 border-t border-[#262626]/[0.06] pt-4">
+                        <button type="button" onClick={() => editPrintItem(item)} disabled={isCloningPrint} className="inline-flex min-h-11 items-center gap-2 bg-[#262626] px-4 text-xs font-black text-white disabled:opacity-50">
                           {isCloningPrint ? <Loader2 size={15} className="animate-spin" /> : <Pencil size={15} />} تعديل الطلب
                         </button>
                         <button type="button" onClick={() => requestRemoveItem(item)} className="inline-flex min-h-11 items-center gap-2 border border-red-200 px-4 text-xs font-black text-red-600">
@@ -926,20 +926,20 @@ export default function StoreCart() {
             }
 
             return (
-              <article key={itemKey} className={`grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border bg-white p-4 shadow-sm sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center sm:p-5 ${item.availabilityIssue ? 'border-red-200' : 'border-black/[0.08]'}`}>
+              <article key={itemKey} className={`grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border bg-white p-4 shadow-sm sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center sm:p-5 ${item.availabilityIssue ? 'border-red-200' : 'border-[#262626]/[0.08]'}`}>
                 <div className="aspect-square overflow-hidden bg-[#FAF9F7]">
                   {item.image ? <img src={item.image} alt={item.name} className="h-full w-full object-cover" /> : <ImageIcon size={22} className="m-auto h-full text-[#E8B4BC]" />}
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-start justify-between gap-3"><div><p className="text-[10px] font-black text-[#C6A56B]">منتج من المتجر</p><h3 className="mt-0.5 font-black">{item.name}</h3></div><strong className="shrink-0 text-[#B97882] sm:hidden">{formatMoney(item.price * item.qty)} ر.س</strong></div>
-                  {optionLabels.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{optionLabels.map(option => <span key={option.id} className="bg-[#FAF9F7] px-2 py-1 text-[10px] font-bold text-black/55">{option.name}: {option.label}</span>)}</div>}
+                  {optionLabels.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{optionLabels.map(option => <span key={option.id} className="bg-[#FAF9F7] px-2 py-1 text-[10px] font-bold text-[#666666]">{option.name}: {option.label}</span>)}</div>}
                   {item.availabilityIssue ? (
                     <p className="mt-2 flex items-center gap-1 text-xs font-black text-red-600"><AlertCircle size={14} /> {item.availabilityMessage}</p>
                   ) : (
-                    <p className="mt-2 text-[10px] font-bold text-black/45">{availableStock === null ? 'متوفر' : `المتوفر: ${availableStock}`}</p>
+                    <p className="mt-2 text-[10px] font-bold text-[#666666]">{availableStock === null ? 'متوفر' : `المتوفر: ${availableStock}`}</p>
                   )}
                   <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <div className="flex min-h-11 items-center border border-black/10 bg-[#FAF9F7]">
+                    <div className="flex min-h-11 items-center border border-[#262626]/10 bg-[#FAF9F7]">
                       <button type="button" aria-label="زيادة الكمية" onClick={() => updateQty(itemKey, 1)} disabled={reachedMax} className="flex h-11 w-11 items-center justify-center disabled:opacity-25"><Plus size={15} /></button>
                       <input type="number" min="1" max={availableStock ?? undefined} value={item.qty} onChange={e => setExactQty(itemKey, e.target.value)} onBlur={() => handleBlurQty(itemKey, item.qty)} className="w-12 bg-transparent text-center text-sm font-black outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" dir="ltr" />
                       <button type="button" aria-label="تقليل الكمية" onClick={() => updateQty(itemKey, -1)} className="flex h-11 w-11 items-center justify-center"><Minus size={15} /></button>
@@ -947,14 +947,14 @@ export default function StoreCart() {
                     <button type="button" onClick={() => requestRemoveItem(item)} className="inline-flex min-h-11 items-center gap-2 px-2 text-xs font-black text-red-500"><Trash2 size={15} /> حذف</button>
                   </div>
                 </div>
-                <div className="hidden min-w-24 text-left sm:block"><span className="block text-[10px] text-black/40">الإجمالي</span><strong className="text-lg text-[#B97882]">{formatMoney(item.price * item.qty)} ر.س</strong></div>
+                <div className="hidden min-w-24 text-left sm:block"><span className="block text-[10px] text-[#666666]">الإجمالي</span><strong className="text-lg text-[#B97882]">{formatMoney(item.price * item.qty)} ر.س</strong></div>
               </article>
             );
           })}
           {cart.some((item) => item.itemType === 'print') && (
             <div className="border-s-4 border-[#C6A56B] bg-white p-5 shadow-sm">
-              <h3 className="font-black text-[#171717]">أكملي مجموعة ذكرياتك</h3>
-              <p className="mt-1 text-xs leading-6 text-[#171717]/55">اختر ألبومًا أو إطارًا مناسبًا لمقاس الصور الموجودة في السلة.</p>
+              <h3 className="font-black text-[#262626]">أكملي مجموعة ذكرياتك</h3>
+              <p className="mt-1 text-xs leading-6 text-[#666666]">اختر ألبومًا أو إطارًا مناسبًا لمقاس الصور الموجودة في السلة.</p>
               <div className="mt-3 flex gap-2">
                 <Link to="/store/albums" className="min-h-11 flex-1 border border-[#E8B4BC]/25 bg-[#FAF9F7] px-4 py-3 text-center text-xs font-black">عرض الألبومات</Link>
                 <Link to="/store/frames" className="min-h-11 flex-1 border border-[#E8B4BC]/25 bg-[#FAF9F7] px-4 py-3 text-center text-xs font-black">عرض الإطارات</Link>
@@ -967,18 +967,18 @@ export default function StoreCart() {
         <div className="contents">
           {/* ملخص */}
           <div className="art-panel p-6 rounded-[1.5rem] lg:sticky lg:top-24 lg:z-10 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start">
-            <h2 className="font-black text-[#171717] mb-4">ملخص السلة</h2>
+            <h2 className="font-black text-[#262626] mb-4">ملخص السلة</h2>
             <div className="space-y-3 mb-6 border-b border-[#FAF9F7] pb-4">
               <div className="flex justify-between text-sm">
-                <span className="flex items-center gap-2 text-[#171717]/60"><Package size={14} /> المنتجات</span>
+                <span className="flex items-center gap-2 text-[#666666]"><Package size={14} /> المنتجات</span>
                 <span className="font-bold">{formatMoney(productsSubtotal)} ر.س</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="flex items-center gap-2 text-[#171717]/60"><Files size={14} /> طلبات الطباعة</span>
+                <span className="flex items-center gap-2 text-[#666666]"><Files size={14} /> طلبات الطباعة</span>
                 <span className="font-bold">{formatMoney(printsSubtotal)} ر.س</span>
               </div>
               <div className="rounded-2xl bg-[#FAF9F7] border border-[#E8B4BC]/15 p-3">
-                <label className="mb-2 flex items-center gap-2 text-xs font-black text-[#171717]/60">
+                <label className="mb-2 flex items-center gap-2 text-xs font-black text-[#666666]">
                   <TicketPercent size={14} className="text-[#C6A56B]" /> كوبون خصم
                 </label>
                 <div className="flex gap-2">
@@ -1007,7 +1007,7 @@ export default function StoreCart() {
                       type="button"
                       onClick={applyCoupon}
                       disabled={isCheckingCoupon || !couponCode.trim()}
-                      className="px-4 rounded-xl bg-[#171717] text-white text-xs font-black disabled:opacity-45 flex items-center gap-2"
+                      className="px-4 rounded-xl bg-[#262626] text-white text-xs font-black disabled:opacity-45 flex items-center gap-2"
                     >
                       {isCheckingCoupon && <Loader2 size={13} className="animate-spin" />}
                       تطبيق
@@ -1031,10 +1031,10 @@ export default function StoreCart() {
                 <div className="rounded-2xl border border-[#E8B4BC]/20 bg-[#E8B4BC]/[0.06] p-3">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="flex items-center gap-2 text-xs font-black text-[#171717]">
+                      <p className="flex items-center gap-2 text-xs font-black text-[#262626]">
                         <Wallet size={14} className="text-[#E8B4BC]" /> نقاط لحظة فن
                       </p>
-                      <p className="mt-1 text-[10px] text-[#171717]/55">
+                      <p className="mt-1 text-[10px] text-[#666666]">
                         {availableRewardPoints.toLocaleString()} نقطة = {Number(rewardSummary.valueSar || 0).toFixed(2)} ر.س
                       </p>
                     </div>
@@ -1051,7 +1051,7 @@ export default function StoreCart() {
                           ? 'bg-[#E8B4BC] text-white'
                           : canUseRewardPoints
                             ? 'bg-white text-[#B97882] border border-[#E8B4BC]/25'
-                            : 'bg-white/70 text-[#171717]/30 cursor-not-allowed'
+                            : 'bg-white/70 text-[#666666]/70 cursor-not-allowed'
                       }`}
                     >
                       {useRewardPoints ? 'إلغاء الاستخدام' : 'استخدام النقاط'}
@@ -1078,13 +1078,13 @@ export default function StoreCart() {
                           الحد الأعلى
                         </button>
                       </div>
-                      <div className="mt-2 flex justify-between text-[10px] text-[#171717]/50">
+                      <div className="mt-2 flex justify-between text-[10px] text-[#666666]">
                         <span>الحد الأدنى {minimumRewardPoints.toLocaleString()} نقطة</span>
                         <span>خصم {rewardDiscountValue.toFixed(2)} ر.س</span>
                       </div>
                     </div>
                   ) : !canUseRewardPoints ? (
-                    <p className="mt-2 text-[10px] text-[#171717]/45">
+                    <p className="mt-2 text-[10px] text-[#666666]">
                       يبدأ الاستخدام من {minimumRewardPoints.toLocaleString()} نقطة وبحد أقصى {maximumRewardPercent}% من الطلب.
                     </p>
                   ) : null}
@@ -1097,7 +1097,7 @@ export default function StoreCart() {
                 </div>
               )}
               <div className="flex justify-between text-sm">
-                <span className="text-[#171717]/60">تكلفة الشحن</span>
+                <span className="text-[#666666]">تكلفة الشحن</span>
                 <span className="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded font-bold">تُحدد عبر واتساب</span>
               </div>
             </div>
@@ -1120,18 +1120,18 @@ export default function StoreCart() {
             >
               متابعة لإتمام الطلب <ChevronLeft size={17} />
             </button>
-            <Link to="/store" className="mt-3 flex min-h-11 items-center justify-center text-xs font-black text-black/55 hover:text-black">متابعة التسوق</Link>
+            <Link to="/store" className="mt-3 flex min-h-11 items-center justify-center text-xs font-black text-[#666666] hover:text-[#404040]">متابعة التسوق</Link>
           </div>
 
           <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">
-          <div ref={checkoutRef} className="scroll-mt-24 border border-black/[0.08] bg-white p-4 shadow-sm sm:p-5">
+          <div ref={checkoutRef} className="scroll-mt-24 border border-[#262626]/[0.08] bg-white p-4 shadow-sm sm:p-5">
             <div className="grid grid-cols-3 gap-2" aria-label="خطوات إتمام الطلب">
               {[
                 [1, 'بيانات العميل'],
                 [2, 'التوصيل'],
                 [3, 'الدفع والمراجعة'],
               ].map(([stepNumber, label]) => (
-                <button key={stepNumber} type="button" onClick={() => setCheckoutStep(stepNumber)} className={`min-h-12 border-b-2 px-1 text-[10px] font-black sm:text-xs ${checkoutStep === stepNumber ? 'border-[#171717] text-[#171717]' : 'border-black/10 text-black/35'}`}>
+                <button key={stepNumber} type="button" onClick={() => setCheckoutStep(stepNumber)} className={`min-h-12 border-b-2 px-1 text-[10px] font-black sm:text-xs ${checkoutStep === stepNumber ? 'border-[#262626] text-[#262626]' : 'border-[#262626]/10 text-[#666666]'}`}>
                   <span className="me-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#FAF9F7]">{stepNumber}</span>{label}
                 </button>
               ))}
@@ -1143,10 +1143,10 @@ export default function StoreCart() {
             {customerSession?.sessionToken ? (
               <div className="flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="flex items-center gap-2 font-black text-[#171717]">
+                  <p className="flex items-center gap-2 font-black text-[#262626]">
                     <ShieldCheck size={18} className="text-emerald-600" /> حسابك مرتبط بالطلب
                   </p>
-                  <p className="mt-1 truncate text-xs text-[#171717]/55">
+                  <p className="mt-1 truncate text-xs text-[#666666]">
                     {customerSession.name || customerSession.email || customerSession.phone}
                   </p>
                 </div>
@@ -1155,10 +1155,10 @@ export default function StoreCart() {
             ) : (
               <div>
                 <div className="mb-4">
-                  <h2 className="flex items-center gap-2 font-black text-[#171717]">
+                  <h2 className="flex items-center gap-2 font-black text-[#262626]">
                     <LogIn size={18} className="text-[#C6A56B]" /> الإتمام كزائر أو عبر الحساب
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#171717]/55">
+                  <p className="mt-1 text-xs leading-relaxed text-[#666666]">
                     يمكنك إتمام الطلب الآن دون إنشاء حساب. سجّلي الدخول فقط لاستخدام النقاط والعناوين المحفوظة ومشاهدة الطلب داخل «طلباتي».
                   </p>
                 </div>
@@ -1166,7 +1166,7 @@ export default function StoreCart() {
                   <button
                     type="button"
                     onClick={() => openCustomerAuth('login')}
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#171717] px-4 text-sm font-black text-white transition-colors hover:bg-[#E8B4BC]"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#262626] px-4 text-sm font-black text-white transition-colors hover:bg-[#E8B4BC]"
                   >
                     <LogIn size={17} /> تسجيل الدخول
                   </button>
@@ -1183,7 +1183,7 @@ export default function StoreCart() {
           </div>
 
           <div className="art-panel p-6 rounded-[1.5rem]">
-            <h2 className="mb-4 font-black text-[#171717]">بيانات العميل</h2>
+            <h2 className="mb-4 font-black text-[#262626]">بيانات العميل</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-xs font-bold">الاسم <span className="text-red-500">*</span></label>
@@ -1215,13 +1215,13 @@ export default function StoreCart() {
           {checkoutStep === 2 && <div className="space-y-4">
           <div className="art-panel p-6 rounded-[1.5rem]">
             <div className="mb-4">
-              <h2 className="font-black text-[#171717]">بيانات الاستلام <span className="text-xs font-bold text-[#171717]/40">(اختياري)</span></h2>
-              <p className="mt-1 text-xs text-[#171717]/50">لا يتوفر الشحن حاليًا، ويمكنك إكمال الطلب دون تسجيل عنوان.</p>
+              <h2 className="font-black text-[#262626]">بيانات الاستلام <span className="text-xs font-bold text-[#666666]">(اختياري)</span></h2>
+              <p className="mt-1 text-xs text-[#666666]">لا يتوفر الشحن حاليًا، ويمكنك إكمال الطلب دون تسجيل عنوان.</p>
             </div>
             <div className="space-y-4">
               {savedAddresses.length > 0 ? (
                 <div className="rounded-2xl border border-[#E8B4BC]/15 bg-[#FAF9F7] p-3">
-                  <label className="mb-2 flex items-center gap-2 text-xs font-black text-[#171717]/65">
+                  <label className="mb-2 flex items-center gap-2 text-xs font-black text-[#666666]">
                     <MapPin size={14} className="text-[#C6A56B]" /> العناوين المحفوظة
                   </label>
                   <select
@@ -1239,7 +1239,7 @@ export default function StoreCart() {
               ) : getCustomerSession()?.sessionToken ? (
                 <Link
                   to="/store/account"
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-[#E8B4BC]/25 bg-[#FAF9F7] px-4 py-3 text-xs font-black text-[#171717]/65 hover:border-[#E8B4BC] hover:text-[#E8B4BC] transition-colors"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-[#E8B4BC]/25 bg-[#FAF9F7] px-4 py-3 text-xs font-black text-[#666666] hover:border-[#E8B4BC] hover:text-[#E8B4BC] transition-colors"
                 >
                   <span className="flex items-center gap-2"><MapPin size={14} /> لا توجد عناوين محفوظة</span>
                   <span>إضافة عنوان</span>
@@ -1249,7 +1249,7 @@ export default function StoreCart() {
               {/* حقول الشحن */}
               <div className="pt-4 mt-2 border-t border-[#E8B4BC]/20 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold mb-1.5 text-[#171717]">
+                  <label className="block text-xs font-bold mb-1.5 text-[#262626]">
                     المدينة
                   </label>
                   <select
@@ -1268,7 +1268,7 @@ export default function StoreCart() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1.5 text-[#171717]">
+                  <label className="block text-xs font-bold mb-1.5 text-[#262626]">
                     الحي
                   </label>
                   <input
@@ -1280,7 +1280,7 @@ export default function StoreCart() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1.5 text-[#171717]">
+                  <label className="block text-xs font-bold mb-1.5 text-[#262626]">
                     الشارع
                   </label>
                   <input
@@ -1292,17 +1292,17 @@ export default function StoreCart() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1.5 text-[#171717]">رقم المبنى / الوصف</label>
+                  <label className="block text-xs font-bold mb-1.5 text-[#262626]">رقم المبنى / الوصف</label>
                   <input type="text" value={buildingNumber} onChange={e => setBuildingNumber(e.target.value)} placeholder="رقم المبنى أو وصف الموقع" className="art-input w-full rounded-xl px-4 py-2.5 outline-none" />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1.5 text-[#171717]">الرمز البريدي</label>
+                  <label className="block text-xs font-bold mb-1.5 text-[#262626]">الرمز البريدي</label>
                   <input type="text" inputMode="numeric" dir="ltr" maxLength="5" value={postalCode} onChange={e => setPostalCode(e.target.value.replace(/\D/g, '').slice(0, 5))} placeholder="00000" className="art-input w-full rounded-xl px-4 py-2.5 outline-none" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold mb-1.5 text-[#171717]/70">ملاحظات الطلب (اختياري)</label>
+                <label className="block text-xs font-bold mb-1.5 text-[#666666]">ملاحظات الطلب (اختياري)</label>
                 <textarea
                   value={notes}
                   onChange={e => setNotes(e.target.value)}
@@ -1314,7 +1314,7 @@ export default function StoreCart() {
           </div>
 
           <div className="flex gap-3">
-            <button type="button" onClick={() => setCheckoutStep(1)} className="min-h-12 flex-1 border border-black/10 bg-white px-4 text-sm font-black">السابق</button>
+            <button type="button" onClick={() => setCheckoutStep(1)} className="min-h-12 flex-1 border border-[#262626]/10 bg-white px-4 text-sm font-black">السابق</button>
             <button type="button" onClick={() => {
               setCheckoutStep(3);
               checkoutRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1324,7 +1324,7 @@ export default function StoreCart() {
 
           {checkoutStep === 3 && <div className="space-y-4">
           <div className="art-panel p-6 rounded-[1.5rem]">
-            <h2 className="font-black text-[#171717] mb-4 flex items-center gap-2">
+            <h2 className="font-black text-[#262626] mb-4 flex items-center gap-2">
               <Wallet size={18} className="text-[#C6A56B]" /> طريقة الدفع
             </h2>
             <div className="grid gap-3">
@@ -1351,31 +1351,31 @@ export default function StoreCart() {
                   }`}
                 >
                   <span className="flex items-center justify-between gap-3">
-                    <span className="font-black text-[#171717]">{method.title}</span>
+                    <span className="font-black text-[#262626]">{method.title}</span>
                     <span className={`h-4 w-4 rounded-full border-2 ${
                       paymentMethod === method.value ? 'border-[#C6A56B] bg-[#C6A56B]' : 'border-[#E8B4BC]/30'
                     }`} />
                   </span>
-                  <span className="block mt-1 text-xs leading-relaxed text-[#171717]/55">{method.description}</span>
+                  <span className="block mt-1 text-xs leading-relaxed text-[#666666]">{method.description}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="border border-black/[0.08] bg-white p-5">
+          <div className="border border-[#262626]/[0.08] bg-white p-5">
             <h3 className="font-black">مراجعة الطلب</h3>
             <div className="mt-4 space-y-3 text-xs">
               {cart.filter(item => item.itemType === 'print').map(item => (
-                <div key={getItemKey(item)} className="flex justify-between gap-4"><span><strong>طلب طباعة</strong><span className="block text-black/45">{item.printDetails?.fileCount || 0} ملف · {item.printDetails?.totalCopies || 0} نسخة · {item.printDetails?.printSize}</span></span><strong>{formatMoney(item.price)} ر.س</strong></div>
+                <div key={getItemKey(item)} className="flex justify-between gap-4"><span><strong>طلب طباعة</strong><span className="block text-[#666666]">{item.printDetails?.fileCount || 0} ملف · {item.printDetails?.totalCopies || 0} نسخة · {item.printDetails?.printSize}</span></span><strong>{formatMoney(item.price)} ر.س</strong></div>
               ))}
               {cart.filter(item => item.itemType !== 'print').map(item => (
-                <div key={getItemKey(item)} className="flex justify-between gap-4"><span><strong>{item.name}</strong><span className="block text-black/45">الكمية: {item.qty}</span></span><strong>{formatMoney(item.price * item.qty)} ر.س</strong></div>
+                <div key={getItemKey(item)} className="flex justify-between gap-4"><span><strong>{item.name}</strong><span className="block text-[#666666]">الكمية: {item.qty}</span></span><strong>{formatMoney(item.price * item.qty)} ر.س</strong></div>
               ))}
-              <div className="border-t border-black/10 pt-3"><span className="text-black/45">بيانات الاستلام</span><p className="mt-1 font-bold">{[city, district, street, buildingNumber, postalCode].filter(Boolean).join('، ') || 'غير مسجلة (اختيارية)'}</p></div>
+              <div className="border-t border-[#262626]/10 pt-3"><span className="text-[#666666]">بيانات الاستلام</span><p className="mt-1 font-bold">{[city, district, street, buildingNumber, postalCode].filter(Boolean).join('، ') || 'غير مسجلة (اختيارية)'}</p></div>
             </div>
           </div>
 
-          <button type="button" onClick={() => setCheckoutStep(2)} className="min-h-11 w-full border border-black/10 bg-white px-4 text-sm font-black">العودة إلى التوصيل</button>
+          <button type="button" onClick={() => setCheckoutStep(2)} className="min-h-11 w-full border border-[#262626]/10 bg-white px-4 text-sm font-black">العودة إلى التوصيل</button>
           <button
             onClick={handleCheckout}
             disabled={hasAvailabilityIssues || !name || !phone || !email || isSubmitting}
@@ -1395,21 +1395,21 @@ export default function StoreCart() {
         </div>
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-white/95 p-3 shadow-[0_-8px_24px_rgba(23,23,23,0.08)] backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626]/10 bg-white/95 p-3 shadow-[0_-8px_24px_rgba(38,38,38,0.08)] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-xl items-center gap-3">
-          <div className="min-w-24"><span className="block text-[10px] text-black/45">الإجمالي الحالي</span><strong className="text-lg text-[#B97882]">{payableTotal.toFixed(2)} ر.س</strong></div>
+          <div className="min-w-24"><span className="block text-[10px] text-[#666666]">الإجمالي الحالي</span><strong className="text-lg text-[#B97882]">{payableTotal.toFixed(2)} ر.س</strong></div>
           <button type="button" disabled={hasAvailabilityIssues} onClick={() => checkoutRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="art-cta min-h-12 flex-1 px-4 text-sm font-black disabled:opacity-40">إتمام الطلب</button>
         </div>
       </div>
 
       {printDeleteItem && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 p-4" role="dialog" aria-modal="true" aria-labelledby="delete-print-title" onMouseDown={(event) => event.target === event.currentTarget && setPrintDeleteItem(null)}>
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#262626]/55 p-4" role="dialog" aria-modal="true" aria-labelledby="delete-print-title" onMouseDown={(event) => event.target === event.currentTarget && setPrintDeleteItem(null)}>
           <div className="w-full max-w-md bg-white p-6 shadow-2xl">
             <div className="flex h-11 w-11 items-center justify-center bg-red-50 text-red-600"><Trash2 size={20} /></div>
             <h2 id="delete-print-title" className="mt-4 text-xl font-black">حذف طلب الطباعة؟</h2>
-            <p className="mt-2 text-sm leading-7 text-black/55">سيُزال هذا الطلب من السلة. الصور المرتبطة به ستخضع لسياسة حذف المسودات والملفات.</p>
+            <p className="mt-2 text-sm leading-7 text-[#666666]">سيُزال هذا الطلب من السلة. الصور المرتبطة به ستخضع لسياسة حذف المسودات والملفات.</p>
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => setPrintDeleteItem(null)} className="min-h-12 border border-black/10 font-black">إلغاء</button>
+              <button type="button" onClick={() => setPrintDeleteItem(null)} className="min-h-12 border border-[#262626]/10 font-black">إلغاء</button>
               <button type="button" onClick={() => { removeItem(getItemKey(printDeleteItem)); setPrintDeleteItem(null); toast.success('تم حذف طلب الطباعة من السلة'); }} className="min-h-12 bg-red-600 font-black text-white">حذف الطلب</button>
             </div>
           </div>

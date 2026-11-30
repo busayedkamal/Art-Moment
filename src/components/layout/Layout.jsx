@@ -76,7 +76,7 @@ export default function Layout() {
       <aside className={`
         fixed top-0 z-50 ${isArabic ? 'right-0' : 'left-0'}
         w-64 h-[100dvh]
-        bg-[#171717] text-white
+        bg-[#262626] text-white
         flex flex-col
         transition-transform duration-300 ease-in-out
         ${isMobileMenuOpen
@@ -213,13 +213,13 @@ export default function Layout() {
         <header className="md:hidden sticky top-0 z-40 flex items-center justify-between bg-white border-b border-[#E8B4BC]/20 px-4 py-3 shadow-sm">
           <button
             onClick={() => setIsMobileMenuOpen(true)}
-            className="p-2 text-[#171717]/80 hover:bg-[#FAF9F7] rounded-lg transition-colors"
+            className="p-2 text-[#666666] hover:bg-[#FAF9F7] rounded-lg transition-colors"
             aria-label="فتح القائمة الجانبية"
             title="فتح القائمة"
           >
             <Menu size={24} />
           </button>
-          <span className="font-bold text-[#171717]">لوحة التحكم</span>
+          <span className="font-bold text-[#262626]">لوحة التحكم</span>
         </header>
 
         {/* محتوى الصفحة */}
@@ -231,7 +231,7 @@ export default function Layout() {
       {/* طبقة التعتيم خلف السايدبار على الجوال */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:hidden backdrop-blur-sm"
+          className="fixed inset-0 z-40 bg-[#262626]/50 md:hidden backdrop-blur-sm"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}

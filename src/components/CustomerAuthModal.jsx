@@ -393,7 +393,7 @@ export default function CustomerAuthModal({ isOpen, onClose, redirectTo = '/stor
           type="button"
           onClick={onClose}
           aria-label="إغلاق"
-          className="absolute top-4 left-4 z-10 w-8 h-8 bg-white/60 backdrop-blur rounded-full flex items-center justify-center text-[#171717] hover:bg-white transition-colors"
+          className="absolute top-4 left-4 z-10 w-8 h-8 bg-white/60 backdrop-blur rounded-full flex items-center justify-center text-[#262626] hover:bg-white transition-colors"
         >
           <X size={18} />
         </button>
@@ -410,14 +410,14 @@ export default function CustomerAuthModal({ isOpen, onClose, redirectTo = '/stor
             <button
               type="button"
               onClick={() => changeMode('login')}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${isLogin ? 'bg-[#E8B4BC] text-white shadow-md' : 'text-[#171717]/60 hover:bg-[#FAF9F7]'}`}
+              className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${isLogin ? 'bg-[#E8B4BC] text-white shadow-md' : 'text-[#666666] hover:bg-[#FAF9F7]'}`}
             >
               تسجيل الدخول
             </button>
             <button
               type="button"
               onClick={() => changeMode('signup')}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${isSignup ? 'bg-[#C6A56B] text-white shadow-md' : 'text-[#171717]/60 hover:bg-[#FAF9F7]'}`}
+              className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${isSignup ? 'bg-[#C6A56B] text-white shadow-md' : 'text-[#666666] hover:bg-[#FAF9F7]'}`}
             >
               إنشاء حساب
             </button>
@@ -554,7 +554,7 @@ export default function CustomerAuthModal({ isOpen, onClose, redirectTo = '/stor
                 <button
                   type="button"
                   onClick={() => toggle('rememberMe')}
-                  className="text-xs font-bold text-[#171717]/70"
+                  className="text-xs font-bold text-[#666666]"
                 >
                   حفظ الدخول
                 </button>
@@ -584,7 +584,7 @@ export default function CustomerAuthModal({ isOpen, onClose, redirectTo = '/stor
               <button
                 type="button"
                 onClick={() => toggle('marketingOptIn')}
-                className="text-right text-xs leading-relaxed font-bold text-[#171717]/70"
+                className="text-right text-xs leading-relaxed font-bold text-[#666666]"
               >
                 أرغب باستقبال العروض والتحديثات على بريدي الإلكتروني.
               </button>
@@ -609,7 +609,7 @@ export default function CustomerAuthModal({ isOpen, onClose, redirectTo = '/stor
             <button
               type="button"
               onClick={() => changeMode('login')}
-              className="w-full h-10 rounded-xl text-xs font-black text-[#171717]/60 hover:text-[#171717] flex items-center justify-center gap-2 transition-colors"
+              className="w-full h-10 rounded-xl text-xs font-black text-[#666666] hover:text-[#404040] flex items-center justify-center gap-2 transition-colors"
             >
               <ArrowRight size={16} /> العودة لتسجيل الدخول
             </button>

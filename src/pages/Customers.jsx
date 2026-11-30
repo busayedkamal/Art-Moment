@@ -63,7 +63,7 @@ function CustomerActivityPanel({ logs = [], loading = false }) {
           <Loader2 size={16} className="animate-spin text-[#C6A56B]" />
         </div>
       ) : logs.length === 0 ? (
-        <p className="rounded-lg bg-[#FAF9F7] px-3 py-2 text-center text-[11px] font-bold text-[#171717]/40">
+        <p className="rounded-lg bg-[#FAF9F7] px-3 py-2 text-center text-[11px] font-bold text-[#666666]">
           لا يوجد نشاط مسجل لهذا العميل.
         </p>
       ) : (
@@ -71,14 +71,14 @@ function CustomerActivityPanel({ logs = [], loading = false }) {
           {logs.slice(0, 3).map((log) => (
             <div key={log.id} className="rounded-lg bg-[#FAF9F7] px-3 py-2 text-[11px]">
               <div className="flex items-center justify-between gap-3">
-                <p className="truncate font-black text-[#171717]">
+                <p className="truncate font-black text-[#262626]">
                   {ACTIVITY_ACTION_LABELS[log.action] || log.action}
                 </p>
-                <span className="shrink-0 text-[#171717]/45">
+                <span className="shrink-0 text-[#666666]">
                   {log.created_at ? new Date(log.created_at).toLocaleDateString('en-GB') : '—'}
                 </span>
               </div>
-              <p className="truncate text-[#171717]/45">{log.actor_email || 'الحساب الإداري'}</p>
+              <p className="truncate text-[#666666]">{log.actor_email || 'الحساب الإداري'}</p>
             </div>
           ))}
         </div>
@@ -1494,20 +1494,20 @@ export default function Customers() {
   ), [customersData]);
 
   return (
-    <div className="w-full pb-20 space-y-6 text-[#171717]">
+    <div className="w-full pb-20 space-y-6 text-[#262626]">
 
       {/* Header */}
       <div className="flex justify-between items-start pt-1 gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl font-black text-[#171717] tracking-tight flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-black text-[#262626] tracking-tight flex items-center gap-2">
             {isCustomerProfile ? (
-              <button type="button" onClick={() => navigate('/app/customers')} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8B4BC]/20 bg-white text-[#171717] hover:border-[#E8B4BC]" aria-label="العودة إلى العملاء">
+              <button type="button" onClick={() => navigate('/app/customers')} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8B4BC]/20 bg-white text-[#262626] hover:border-[#E8B4BC]" aria-label="العودة إلى العملاء">
                 <ArrowRight size={19} />
               </button>
             ) : <Users size={20} className="text-[#E8B4BC] shrink-0" />}
             {isCustomerProfile ? (filtered[0]?.name || 'ملف العميل') : 'سجل ولاء العملاء'}
           </h1>
-          <p className="text-xs sm:text-sm text-[#171717]/50 mt-0.5">{isCustomerProfile ? 'بيانات العميل ونشاطه وأرصدته وإيصالاته في صفحة واحدة' : 'إدارة متقدمة لبيانات ومحافظ العملاء'}</p>
+          <p className="text-xs sm:text-sm text-[#666666] mt-0.5">{isCustomerProfile ? 'بيانات العميل ونشاطه وأرصدته وإيصالاته في صفحة واحدة' : 'إدارة متقدمة لبيانات ومحافظ العملاء'}</p>
         </div>
         {!isCustomerProfile && <div className="flex gap-2 shrink-0">
           <button
@@ -1530,10 +1530,10 @@ export default function Customers() {
       {/* Stats */}
       <div className={`${isCustomerProfile ? 'hidden' : 'grid'} grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4`}>
         <div className="bg-white border border-[#E8B4BC]/20 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-[#171717]/50 text-xs font-bold mb-2">
+          <div className="flex items-center gap-2 text-[#666666] text-xs font-bold mb-2">
             <Users size={13} /> إجمالي العملاء
           </div>
-          <div className="text-3xl font-black text-[#171717]">{stats.totalCustomers}</div>
+          <div className="text-3xl font-black text-[#262626]">{stats.totalCustomers}</div>
         </div>
         <div className="bg-white border border-[#E8B4BC]/20 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center gap-2 text-amber-600/80 text-xs font-bold mb-2">
@@ -1545,9 +1545,9 @@ export default function Customers() {
           <div className="flex items-center gap-2 text-violet-500/80 text-xs font-bold mb-2">
             <Wallet size={13} /> رصيد النقاط
           </div>
-          <div className="text-3xl font-black text-[#171717]">
+          <div className="text-3xl font-black text-[#262626]">
             {customersData.reduce((sum, c) => sum + Number(c.rewardPoints || 0), 0).toLocaleString()}
-            <span className="text-sm font-normal text-[#171717]/40 mr-1">نقطة</span>
+            <span className="text-sm font-normal text-[#666666] mr-1">نقطة</span>
           </div>
         </div>
         <div className="bg-white border border-[#E8B4BC]/20 rounded-2xl p-5 shadow-sm">
@@ -1555,14 +1555,14 @@ export default function Customers() {
             <ShieldCheck size={13} /> حسابات المتجر
           </div>
           <div className="text-3xl font-black text-blue-600">{stats.storeCustomers}</div>
-          <div className="text-[10px] text-[#171717]/45 mt-1">{stats.storeRevenue.toFixed(0)} <RiyalSign size="0.8em" /> مدفوعات</div>
+          <div className="text-[10px] text-[#666666] mt-1">{stats.storeRevenue.toFixed(0)} <RiyalSign size="0.8em" /> مدفوعات</div>
         </div>
         <div className="bg-white border border-[#E8B4BC]/20 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center gap-2 text-emerald-500/80 text-xs font-bold mb-2">
             <Mail size={13} /> موافقات التسويق
           </div>
           <div className="text-3xl font-black text-emerald-600">{stats.marketingCustomers}</div>
-          <div className="text-[10px] text-[#171717]/45 mt-1">جاهزون لحملات Resend</div>
+          <div className="text-[10px] text-[#666666] mt-1">جاهزون لحملات Resend</div>
         </div>
         <div className="bg-gradient-to-br from-amber-500 to-amber-400 rounded-2xl p-5 shadow-lg shadow-amber-500/20">
           <div className="flex items-center gap-2 text-white/70 text-xs font-bold mb-2">
@@ -1588,9 +1588,9 @@ export default function Customers() {
         <div className="flex items-center gap-2 w-full md:w-auto flex-wrap">
           <div className="relative w-full md:w-80">
             {search ? (
-              <X size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#171717]/60 cursor-pointer hover:text-red-500 transition-colors" onClick={() => setSearch("")} />
+              <X size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666] cursor-pointer hover:text-red-500 transition-colors" onClick={() => setSearch("")} />
             ) : (
-              <Search size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#171717]/40" />
+              <Search size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666]" />
             )}
             <input
               value={search}
@@ -1599,24 +1599,24 @@ export default function Customers() {
               className="w-full border border-[#E8B4BC]/20 rounded-xl px-4 py-2.5 pr-9 outline-none focus:border-[#E8B4BC] focus:ring-2 focus:ring-[#E8B4BC]/20 text-sm bg-[#FAF9F7]/40"
             />
           </div>
-          <button onClick={() => setFilter("all")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border transition-all ${filter === "all" ? "bg-[#171717] text-white border-[#171717]" : "bg-white text-[#171717]/70 border-[#E8B4BC]/20 hover:border-[#171717]/30"}`}>
+          <button onClick={() => setFilter("all")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border transition-all ${filter === "all" ? "bg-[#262626] text-white border-[#262626]" : "bg-white text-[#666666] border-[#E8B4BC]/20 hover:border-[#262626]/30"}`}>
             الكل
           </button>
-          <button onClick={() => setFilter("vip")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border flex items-center gap-1.5 transition-all ${filter === "vip" ? "bg-amber-500 text-white border-amber-500 shadow-sm" : "bg-white text-[#171717]/70 border-[#E8B4BC]/20 hover:border-amber-300"}`}>
+          <button onClick={() => setFilter("vip")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border flex items-center gap-1.5 transition-all ${filter === "vip" ? "bg-amber-500 text-white border-amber-500 shadow-sm" : "bg-white text-[#666666] border-[#E8B4BC]/20 hover:border-amber-300"}`}>
             <Crown size={13} /> VIP
           </button>
-          <button onClick={() => setFilter("store")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border flex items-center gap-1.5 transition-all ${filter === "store" ? "bg-blue-600 text-white border-blue-600 shadow-sm" : "bg-white text-[#171717]/70 border-[#E8B4BC]/20 hover:border-blue-300"}`}>
+          <button onClick={() => setFilter("store")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border flex items-center gap-1.5 transition-all ${filter === "store" ? "bg-blue-600 text-white border-blue-600 shadow-sm" : "bg-white text-[#666666] border-[#E8B4BC]/20 hover:border-blue-300"}`}>
             <ShieldCheck size={13} /> المتجر
           </button>
-          <button onClick={() => setFilter("marketing")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border flex items-center gap-1.5 transition-all ${filter === "marketing" ? "bg-emerald-600 text-white border-emerald-600 shadow-sm" : "bg-white text-[#171717]/70 border-[#E8B4BC]/20 hover:border-emerald-300"}`}>
+          <button onClick={() => setFilter("marketing")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border flex items-center gap-1.5 transition-all ${filter === "marketing" ? "bg-emerald-600 text-white border-emerald-600 shadow-sm" : "bg-white text-[#666666] border-[#E8B4BC]/20 hover:border-emerald-300"}`}>
             <Mail size={13} /> التسويق
           </button>
-          <button onClick={() => setFilter("attention")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border flex items-center gap-1.5 transition-all ${filter === "attention" ? "bg-red-500 text-white border-red-500 shadow-sm" : "bg-white text-[#171717]/70 border-[#E8B4BC]/20 hover:border-red-300"}`}>
+          <button onClick={() => setFilter("attention")} className={`px-3 py-2.5 rounded-xl text-sm font-bold border flex items-center gap-1.5 transition-all ${filter === "attention" ? "bg-red-500 text-white border-red-500 shadow-sm" : "bg-white text-[#666666] border-[#E8B4BC]/20 hover:border-red-300"}`}>
             <AlertTriangle size={13} /> متابعة
           </button>
         </div>
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <span className="text-xs text-[#171717]/50 font-bold shrink-0">ترتيب حسب:</span>
+          <span className="text-xs text-[#666666] font-bold shrink-0">ترتيب حسب:</span>
           <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="border border-[#E8B4BC]/20 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#E8B4BC] bg-[#FAF9F7]/40 flex-1 md:flex-none">
             <option value="netBalance">الرصيد الصافي</option>
             <option value="lifetimeValue">قيمة العميل</option>
@@ -1633,9 +1633,9 @@ export default function Customers() {
       {/* ══ بطاقات الجوال (أقل من md) ══ */}
       <div className="md:hidden space-y-3">
         {loading ? (
-          <div className="text-center py-12 text-[#171717]/50">جاري التحميل...</div>
+          <div className="text-center py-12 text-[#666666]">جاري التحميل...</div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-12 text-[#171717]/50">لا يوجد عملاء</div>
+          <div className="text-center py-12 text-[#666666]">لا يوجد عملاء</div>
         ) : filtered.map((customer) => {
           const isExpanded = expandedCustomerId === customer.id;
           const segment = getSegmentMeta(customer.segment);
@@ -1655,14 +1655,14 @@ export default function Customers() {
                 {/* الاسم + الجوال */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-bold text-[#171717] text-sm leading-tight">{customer.name}</span>
+                    <span className="font-bold text-[#262626] text-sm leading-tight">{customer.name}</span>
                     {customer.nickname && <span className="text-[11px] font-bold text-[#C6A56B]">({customer.nickname})</span>}
                     {customer.isVip && <Crown size={12} className="text-amber-500 shrink-0"/>}
                     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-black ${segment.className}`}>
                       <SegmentIcon size={10} /> {segment.label}
                     </span>
                   </div>
-                  <div className="text-xs text-[#171717]/40 font-mono mt-0.5" dir="ltr">{customer.email || customer.phone || "—"}</div>
+                  <div className="text-xs text-[#666666] font-mono mt-0.5" dir="ltr">{customer.email || customer.phone || "—"}</div>
                   {/* الأرصدة */}
                   <div className="flex gap-2 mt-1.5 flex-wrap">
                     {customer.isStoreCustomer && (
@@ -1683,7 +1683,7 @@ export default function Customers() {
                     {customer.subscriptionCode && (
                       <button
                         onClick={(e) => { e.stopPropagation(); navigator.clipboard.writeText(customer.subscriptionCode); toast.success(`كود: ${customer.subscriptionCode}`); }}
-                        className="text-[10px] font-black bg-[#171717] text-white px-2 py-0.5 rounded-lg tracking-widest font-mono"
+                        className="text-[10px] font-black bg-[#262626] text-white px-2 py-0.5 rounded-lg tracking-widest font-mono"
                       >{customer.subscriptionCode}</button>
                     )}
                     {customer.packageBalance > 0.5 && (
@@ -1715,7 +1715,7 @@ export default function Customers() {
                     </button>
                   )}
                   {!isCustomerProfile && (
-                    <button onClick={() => handleExpandRow(customer)} className="p-2 rounded-xl text-[#171717]/40 transition-all" aria-label="عرض ملف العميل">
+                    <button onClick={() => handleExpandRow(customer)} className="p-2 rounded-xl text-[#666666] transition-all" aria-label="عرض ملف العميل">
                       <ArrowRight size={16} />
                     </button>
                   )}
@@ -1737,21 +1737,21 @@ export default function Customers() {
                   {/* ملخص النشاط */}
                   <div className="grid grid-cols-3 gap-2">
                     <div className="bg-white rounded-xl p-3 text-center border border-[#E8B4BC]/15">
-                      <span className="text-[9px] text-[#171717]/50 block mb-1">قيمة العميل</span>
-                      <span className="font-black text-[#171717] text-sm">{Number(customer.lifetimeValue || 0).toFixed(0)}</span>
-                      <span className="text-[9px] text-[#171717]/40 block"><RiyalSign size="0.8em" /></span>
+                      <span className="text-[9px] text-[#666666] block mb-1">قيمة العميل</span>
+                      <span className="font-black text-[#262626] text-sm">{Number(customer.lifetimeValue || 0).toFixed(0)}</span>
+                      <span className="text-[9px] text-[#666666] block"><RiyalSign size="0.8em" /></span>
                     </div>
                     <div className="bg-white rounded-xl p-3 text-center border border-[#E8B4BC]/15">
-                      <span className="text-[9px] text-[#171717]/50 block mb-1">طلبات المتجر</span>
+                      <span className="text-[9px] text-[#666666] block mb-1">طلبات المتجر</span>
                       <span className="font-black text-blue-600 text-sm">{customer.storeOrdersCount}</span>
                     </div>
                     <div className="bg-white rounded-xl p-3 text-center border border-red-100">
                       <span className="text-[9px] text-red-400 block mb-1">استرجاعات</span>
-                      <span className={`font-black text-sm ${customer.openReturnRequests > 0 ? 'text-red-500' : 'text-[#171717]/30'}`}>{customer.openReturnRequests || '—'}</span>
+                      <span className={`font-black text-sm ${customer.openReturnRequests > 0 ? 'text-red-500' : 'text-[#666666]/70'}`}>{customer.openReturnRequests || '—'}</span>
                     </div>
                     <div className="bg-white rounded-xl p-3 text-center border border-[#E8B4BC]/15">
-                      <span className="text-[9px] text-[#171717]/50 block mb-1">طلبات الطباعة</span>
-                      <span className="font-black text-[#171717] text-sm">{customer.printOrdersCount}</span>
+                      <span className="text-[9px] text-[#666666] block mb-1">طلبات الطباعة</span>
+                      <span className="font-black text-[#262626] text-sm">{customer.printOrdersCount}</span>
                     </div>
                     <div className="bg-white rounded-xl p-3 text-center border border-emerald-100">
                       <span className="text-[9px] text-emerald-500 block mb-1">مدفوعات المتجر</span>
@@ -1759,7 +1759,7 @@ export default function Customers() {
                     </div>
                     <div className="bg-white rounded-xl p-3 text-center border border-red-100">
                       <span className="text-[9px] text-red-400 block mb-1">مديونية</span>
-                      <span className={`font-black text-sm ${customer.debt + customer.storeDebt > 0.5 ? 'text-red-500' : 'text-[#171717]/30'}`}>
+                      <span className={`font-black text-sm ${customer.debt + customer.storeDebt > 0.5 ? 'text-red-500' : 'text-[#666666]/70'}`}>
                         {customer.debt + customer.storeDebt > 0.5 ? (customer.debt + customer.storeDebt).toFixed(1) : '—'}
                       </span>
                     </div>
@@ -1773,7 +1773,7 @@ export default function Customers() {
                         type="button"
                         onClick={() => handleSendRewardExpiryReminder(customer)}
                         disabled={sendingRewardReminderFor === customer.id || !customer.email || !customer.rewardDetails?.nextExpiryAt}
-                        className="flex items-center justify-center gap-2 rounded-xl bg-[#171717] px-3 py-2 text-xs font-black text-white disabled:opacity-40"
+                        className="flex items-center justify-center gap-2 rounded-xl bg-[#262626] px-3 py-2 text-xs font-black text-white disabled:opacity-40"
                       >
                         {sendingRewardReminderFor === customer.id ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                         إرسال تنبيه الانتهاء
@@ -1810,8 +1810,8 @@ export default function Customers() {
                       <div className="space-y-2">
                         {customer.messageLogs.slice(0, 2).map((log) => (
                           <div key={log.id} className="rounded-lg bg-[#FAF9F7] px-3 py-2 text-[11px]">
-                            <div className="font-black text-[#171717] truncate">{log.subject || MESSAGE_TYPE_LABELS[log.type] || log.type}</div>
-                            <div className="text-[#171717]/45">
+                            <div className="font-black text-[#262626] truncate">{log.subject || MESSAGE_TYPE_LABELS[log.type] || log.type}</div>
+                            <div className="text-[#666666]">
                               {MESSAGE_TYPE_LABELS[log.type] || log.type} · {log.sent_at || log.created_at ? new Date(log.sent_at || log.created_at).toLocaleDateString('en-GB') : '—'}
                             </div>
                           </div>
@@ -1828,33 +1828,33 @@ export default function Customers() {
                   {/* العنوان والملاحظات */}
                   <div className="space-y-3">
                     <div>
-                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#171717]/60 mb-1"><Users size={10}/> الاسم الرسمي</label>
+                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#666666] mb-1"><Users size={10}/> الاسم الرسمي</label>
                       <input type="text" maxLength={120} value={customerDetails.name}
                         onChange={(e) => setCustomerDetails({ ...customerDetails, name: e.target.value })}
                         className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm font-bold outline-none focus:border-[#C6A56B]"/>
-                      <p className="mt-1 text-[9px] text-[#171717]/40">يُستخدم في الطلبات والإيصالات والتواصل.</p>
+                      <p className="mt-1 text-[9px] text-[#666666]">يُستخدم في الطلبات والإيصالات والتواصل.</p>
                     </div>
                     <div>
-                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#171717]/60 mb-1"><Phone size={10}/> رقم الجوال</label>
+                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#666666] mb-1"><Phone size={10}/> رقم الجوال</label>
                       <input type="tel" inputMode="numeric" dir="ltr" value={customerDetails.phone}
                         onChange={(e) => setCustomerDetails({ ...customerDetails, phone: e.target.value })}
                         className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm text-right outline-none focus:border-[#C6A56B]"/>
                     </div>
                     <div>
-                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#171717]/60 mb-1"><Tag size={10}/> الاسم التعريفي الداخلي</label>
+                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#666666] mb-1"><Tag size={10}/> الاسم التعريفي الداخلي</label>
                       <input type="text" maxLength={80} placeholder="مثال: أم محمد (اختياري)" value={customerDetails.nickname}
                         disabled={!customer.customerId}
                         onChange={(e) => setCustomerDetails({ ...customerDetails, nickname: e.target.value })}
                         className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#C6A56B] disabled:opacity-50"/>
                     </div>
                     <div>
-                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#171717]/60 mb-1"><MapPin size={10}/> العنوان</label>
+                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#666666] mb-1"><MapPin size={10}/> العنوان</label>
                       <input type="text" placeholder="العنوان / موقع التوصيل" value={customerDetails.address}
                         onChange={(e) => setCustomerDetails({ ...customerDetails, address: e.target.value })}
                         className="w-full bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#E8B4BC]"/>
                     </div>
                     <div>
-                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#171717]/60 mb-1"><Tag size={10}/> الحالة الإدارية</label>
+                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#666666] mb-1"><Tag size={10}/> الحالة الإدارية</label>
                       <select
                         value={customerDetails.adminStatus}
                         onChange={(e) => setCustomerDetails({ ...customerDetails, adminStatus: e.target.value })}
@@ -1866,13 +1866,13 @@ export default function Customers() {
                       </select>
                     </div>
                     <div>
-                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#171717]/60 mb-1"><StickyNote size={10}/> ملاحظات</label>
+                      <label className="flex items-center gap-1 text-[10px] font-bold text-[#666666] mb-1"><StickyNote size={10}/> ملاحظات</label>
                       <textarea placeholder="ملاحظات خاصة بالعميل..." value={customerDetails.notes}
                         onChange={(e) => setCustomerDetails({ ...customerDetails, notes: e.target.value })}
                         className="w-full h-16 resize-none bg-white border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#E8B4BC]"/>
                     </div>
                     <button onClick={() => handleSaveCustomerDetails(customer)} disabled={isSavingDetails}
-                      className="w-full bg-[#171717] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+                      className="w-full bg-[#262626] text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
                       {isSavingDetails ? <Loader2 size={14} className="animate-spin"/> : <Save size={14}/>} حفظ
                     </button>
                   </div>
@@ -1888,7 +1888,7 @@ export default function Customers() {
         <div className="overflow-x-auto">
         <table className="min-w-full text-right">
           <thead className={`${isCustomerProfile ? 'hidden' : ''} bg-[#FAF9F7] border-b border-[#E8B4BC]/20`}>
-            <tr className="text-sm font-bold text-[#171717]/70 select-none">
+            <tr className="text-sm font-bold text-[#666666] select-none">
               <th className="px-6 py-4 cursor-pointer hover:bg-[#E8B4BC]/10 transition-colors" onClick={() => handleSort('name')}>
                 <div className="flex items-center gap-2">بيانات العميل <ArrowUpDown size={12} className={sortBy === 'name' ? 'text-[#E8B4BC]' : 'opacity-30'} /></div>
               </th>
@@ -1910,9 +1910,9 @@ export default function Customers() {
 
           <tbody className="divide-y divide-[#E8B4BC]/10">
             {loading ? (
-              <tr><td className="p-8 text-center text-[#171717]/70" colSpan={6}>جاري التحميل...</td></tr>
+              <tr><td className="p-8 text-center text-[#666666]" colSpan={6}>جاري التحميل...</td></tr>
             ) : filtered.length === 0 ? (
-              <tr><td className="p-8 text-center text-[#171717]/70" colSpan={6}>لا يوجد عملاء</td></tr>
+              <tr><td className="p-8 text-center text-[#666666]" colSpan={6}>لا يوجد عملاء</td></tr>
             ) : (
               filtered.map((customer) => {
                 const isExpanded = expandedCustomerId === customer.id;
@@ -1930,7 +1930,7 @@ export default function Customers() {
                             {(customer.name || "؟").slice(0, 1)}
                           </div>
                           <div>
-                            <div className="font-bold text-[#171717] text-base flex items-center gap-2">
+                            <div className="font-bold text-[#262626] text-base flex items-center gap-2">
                               {customer.name}
                               {customer.isVip && (
                                 <span className="bg-amber-100 text-amber-700 p-1 rounded-full" title="عميل VIP">
@@ -1954,12 +1954,12 @@ export default function Customers() {
                                 </span>
                               )}
                             </div>
-                            {customer.email && <div className="text-[11px] text-[#171717]/45 mt-1 dir-ltr text-right">{customer.email}</div>}
+                            {customer.email && <div className="text-[11px] text-[#666666] mt-1 dir-ltr text-right">{customer.email}</div>}
                           </div>
                         </div>
                       </td>
 
-                      <td className="px-6 py-4 font-mono text-sm text-[#171717]/80 dir-ltr text-right">
+                      <td className="px-6 py-4 font-mono text-sm text-[#666666] dir-ltr text-right">
                         {customer.phone || "-"}
                       </td>
 
@@ -1968,7 +1968,7 @@ export default function Customers() {
                         {customer.subscriptionCode ? (
                           <button
                             onClick={() => { navigator.clipboard.writeText(customer.subscriptionCode); toast.success(`تم نسخ الكود: ${customer.subscriptionCode}`); }}
-                            className="inline-flex items-center gap-1.5 bg-[#171717] text-white px-3 py-1.5 rounded-xl text-sm font-black tracking-widest hover:bg-[#333] transition-colors shadow-sm font-mono"
+                            className="inline-flex items-center gap-1.5 bg-[#262626] text-white px-3 py-1.5 rounded-xl text-sm font-black tracking-widest hover:bg-[#404040] transition-colors shadow-sm font-mono"
                             title="انقر لنسخ رقم الاشتراك"
                           >
                             {customer.subscriptionCode}
@@ -1977,7 +1977,7 @@ export default function Customers() {
                           <button
                             onClick={(e) => handleGenerateCode(customer, e)}
                             disabled={generatingCodeFor === customer.id}
-                            className="inline-flex items-center gap-1 text-[10px] font-bold text-[#171717]/50 hover:text-[#E8B4BC] border border-dashed border-[#E8B4BC]/30 hover:border-[#E8B4BC] px-2 py-1 rounded-lg transition-all"
+                            className="inline-flex items-center gap-1 text-[10px] font-bold text-[#666666] hover:text-[#E8B4BC] border border-dashed border-[#E8B4BC]/30 hover:border-[#E8B4BC] px-2 py-1 rounded-lg transition-all"
                           >
                             {generatingCodeFor === customer.id ? <Loader2 size={11} className="animate-spin"/> : <Sparkles size={11}/>}
                             توليد
@@ -1993,7 +1993,7 @@ export default function Customers() {
                             {customer.packageBalance.toFixed(1)} <RiyalSign />
                           </span>
                         ) : (
-                          <span className="text-[#171717]/30 text-xs font-bold">—</span>
+                          <span className="text-[#666666]/70 text-xs font-bold">—</span>
                         )}
                       </td>
 
@@ -2004,7 +2004,7 @@ export default function Customers() {
                             {Number(customer.rewardPoints).toLocaleString()} نقطة
                           </span>
                         ) : (
-                          <span className="text-[#171717]/30 text-xs font-bold">—</span>
+                          <span className="text-[#666666]/70 text-xs font-bold">—</span>
                         )}
                       </td>
 
@@ -2033,7 +2033,7 @@ export default function Customers() {
                             </button>
                           )}
                           {!isCustomerProfile && (
-                            <button className="p-2 rounded-xl text-[#171717]/50 transition-all group-hover:bg-[#FAF9F7]" aria-label="عرض ملف العميل">
+                            <button className="p-2 rounded-xl text-[#666666] transition-all group-hover:bg-[#FAF9F7]" aria-label="عرض ملف العميل">
                               <ArrowRight size={18} />
                             </button>
                           )}
@@ -2049,33 +2049,33 @@ export default function Customers() {
 
                             {/* القسم الأيمن */}
                             <div className="bg-white p-5 rounded-2xl border border-[#E8B4BC]/20 shadow-sm">
-                              <h4 className="font-bold text-[#171717] mb-4 flex items-center gap-2 border-b border-[#FAF9F7] pb-3">
+                              <h4 className="font-bold text-[#262626] mb-4 flex items-center gap-2 border-b border-[#FAF9F7] pb-3">
                                 <ShoppingBag size={18} className="text-[#C6A56B]" /> ملخص نشاط العميل
                               </h4>
                               <div className="grid grid-cols-2 gap-4">
                                 <div className="bg-[#FAF9F7] p-3 rounded-xl">
-                                  <span className="block text-[10px] text-[#171717]/60 font-bold mb-1">مشتريات الطباعة</span>
-                                  <span className="font-black text-[#171717] text-lg">{Number(customer.totalRequired || 0).toFixed(0)} <RiyalSign size="0.65em" /></span>
+                                  <span className="block text-[10px] text-[#666666] font-bold mb-1">مشتريات الطباعة</span>
+                                  <span className="font-black text-[#262626] text-lg">{Number(customer.totalRequired || 0).toFixed(0)} <RiyalSign size="0.65em" /></span>
                                 </div>
                                 <div className="bg-[#FAF9F7] p-3 rounded-xl">
-                                  <span className="block text-[10px] text-[#171717]/60 font-bold mb-1">طلبات الطباعة</span>
-                                  <span className="font-black text-[#171717] text-lg">{customer.printOrdersCount} <span className="text-xs font-normal">طلبات</span></span>
+                                  <span className="block text-[10px] text-[#666666] font-bold mb-1">طلبات الطباعة</span>
+                                  <span className="font-black text-[#262626] text-lg">{customer.printOrdersCount} <span className="text-xs font-normal">طلبات</span></span>
                                 </div>
                                 <div className="bg-[#FAF9F7] p-3 rounded-xl">
-                                  <span className="block text-[10px] text-[#171717]/60 font-bold mb-1">تاريخ آخر طلب</span>
-                                  <span className="font-bold text-[#171717] text-sm mt-1 block">
+                                  <span className="block text-[10px] text-[#666666] font-bold mb-1">تاريخ آخر طلب</span>
+                                  <span className="font-bold text-[#262626] text-sm mt-1 block">
                                     {customer.lastOrderDate ? customer.lastOrderDate.toLocaleDateString("en-GB") : "-"}
                                   </span>
                                 </div>
 
                                 {/* تفصيل الرصيد */}
                                 <div className="bg-[#FAF9F7] p-3 rounded-xl relative group">
-                                  <span className="block text-[10px] text-[#171717]/60 font-bold mb-1">تفصيل الرصيد</span>
+                                  <span className="block text-[10px] text-[#666666] font-bold mb-1">تفصيل الرصيد</span>
 
                                   {editingBalanceId === customer.id ? (
                                     <div className="mt-1 animate-in fade-in">
                                       <div className="flex items-center gap-1 mb-1">
-                                        <span className="text-[10px] font-bold text-[#171717]">النقاط:</span>
+                                        <span className="text-[10px] font-bold text-[#262626]">النقاط:</span>
                                         <input
                                           type="number"
                                           value={editWalletBalance}
@@ -2094,16 +2094,16 @@ export default function Customers() {
                                     </div>
                                   ) : (
                                     <>
-                                      <span className="font-bold text-[#171717] text-[11px] mt-1 block leading-tight">
+                                      <span className="font-bold text-[#262626] text-[11px] mt-1 block leading-tight">
                                         نقاط: <span className="text-violet-600">{Number(customer.rewardPoints || 0).toLocaleString()}</span>
-                                        <span className="text-[#171717]/40"> ({Number(customer.walletBalance || 0).toFixed(2)} ر.س)</span><br />
+                                        <span className="text-[#666666]"> ({Number(customer.walletBalance || 0).toFixed(2)} ر.س)</span><br />
                                         رصيد متجر: <span className="text-emerald-600">{Number(customer.storeCredit || 0).toFixed(2)} ر.س</span><br />
                                         باقات: <span className="text-amber-600">{Number(customer.packageBalance || 0).toFixed(1)}</span><br />
                                         مديونية: <span className="text-red-500">{Number(customer.debt || 0).toFixed(1)}</span>
                                       </span>
                                       <button
                                         onClick={() => { setEditingBalanceId(customer.id); setEditWalletBalance(customer.rewardPoints || 0); }}
-                                        className="absolute top-2 left-2 p-1 bg-white border border-[#E8B4BC]/20 rounded shadow-sm text-[#171717]/50 hover:text-[#E8B4BC] opacity-0 group-hover:opacity-100 transition-opacity"
+                                        className="absolute top-2 left-2 p-1 bg-white border border-[#E8B4BC]/20 rounded shadow-sm text-[#666666] hover:text-[#E8B4BC] opacity-0 group-hover:opacity-100 transition-opacity"
                                         title="تعديل رصيد النقاط"
                                       >
                                         <Edit2 size={12} />
@@ -2127,8 +2127,8 @@ export default function Customers() {
                                   <span className="font-black text-rose-700 text-lg">{customer.openReturnRequests}</span>
                                 </div>
                                 <div className="bg-[#FAF9F7] border border-[#E8B4BC]/10 p-3 rounded-xl">
-                                  <span className="block text-[10px] text-[#171717]/60 font-bold mb-1">قيمة العميل</span>
-                                  <span className="font-black text-[#171717] text-lg">{Number(customer.lifetimeValue || 0).toFixed(0)} <RiyalSign size="0.65em" /></span>
+                                  <span className="block text-[10px] text-[#666666] font-bold mb-1">قيمة العميل</span>
+                                  <span className="font-black text-[#262626] text-lg">{Number(customer.lifetimeValue || 0).toFixed(0)} <RiyalSign size="0.65em" /></span>
                                 </div>
                               </div>
 
@@ -2141,7 +2141,7 @@ export default function Customers() {
                                       type="button"
                                       onClick={() => handleSendRewardExpiryReminder(customer)}
                                       disabled={sendingRewardReminderFor === customer.id || !customer.email || !customer.rewardDetails?.nextExpiryAt}
-                                      className="flex items-center justify-center gap-2 rounded-xl bg-[#171717] px-4 py-2.5 text-xs font-black text-white disabled:opacity-40"
+                                      className="flex items-center justify-center gap-2 rounded-xl bg-[#262626] px-4 py-2.5 text-xs font-black text-white disabled:opacity-40"
                                     >
                                       {sendingRewardReminderFor === customer.id ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                                       إرسال تنبيه انتهاء النقاط
@@ -2162,19 +2162,19 @@ export default function Customers() {
                                   </div>
                                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                                     <div className="bg-white/80 rounded-lg p-2">
-                                      <span className="text-[#171717]/45 block mb-0.5">البريد</span>
+                                      <span className="text-[#666666] block mb-0.5">البريد</span>
                                       <span className="font-bold dir-ltr text-right block">{customer.email || 'غير مسجل'}</span>
                                     </div>
                                     <div className="bg-white/80 rounded-lg p-2">
-                                      <span className="text-[#171717]/45 block mb-0.5">التواصل المفضل</span>
+                                      <span className="text-[#666666] block mb-0.5">التواصل المفضل</span>
                                       <span className="font-bold">{CONTACT_METHOD_LABELS[customer.preferredContactMethod] || 'واتساب'}</span>
                                     </div>
                                     <div className="bg-white/80 rounded-lg p-2">
-                                      <span className="text-[#171717]/45 block mb-0.5">العناوين المحفوظة</span>
+                                      <span className="text-[#666666] block mb-0.5">العناوين المحفوظة</span>
                                       <span className="font-bold">{customer.savedAddresses?.length || 0}</span>
                                     </div>
                                     <div className="bg-white/80 rounded-lg p-2">
-                                      <span className="text-[#171717]/45 block mb-0.5">آخر دخول</span>
+                                      <span className="text-[#666666] block mb-0.5">آخر دخول</span>
                                       <span className="font-bold">{customer.lastLoginAt ? new Date(customer.lastLoginAt).toLocaleDateString('en-GB') : '—'}</span>
                                     </div>
                                   </div>
@@ -2202,10 +2202,10 @@ export default function Customers() {
                                         {customer.messageLogs.slice(0, 3).map((log) => (
                                           <div key={log.id} className="flex items-center justify-between gap-3 rounded-lg bg-[#FAF9F7] px-3 py-2 text-[11px]">
                                             <div className="min-w-0">
-                                              <p className="font-black text-[#171717] truncate">{log.subject || MESSAGE_TYPE_LABELS[log.type] || log.type}</p>
-                                              <p className="text-[#171717]/45">{MESSAGE_TYPE_LABELS[log.type] || log.type} · {log.status}</p>
+                                              <p className="font-black text-[#262626] truncate">{log.subject || MESSAGE_TYPE_LABELS[log.type] || log.type}</p>
+                                              <p className="text-[#666666]">{MESSAGE_TYPE_LABELS[log.type] || log.type} · {log.status}</p>
                                             </div>
-                                            <span className="shrink-0 text-[#171717]/45">
+                                            <span className="shrink-0 text-[#666666]">
                                               {log.sent_at || log.created_at ? new Date(log.sent_at || log.created_at).toLocaleDateString('en-GB') : '—'}
                                             </span>
                                           </div>
@@ -2241,12 +2241,12 @@ export default function Customers() {
 
                             {/* القسم الأيسر: التفاصيل القابلة للتعديل */}
                             <div className="bg-white p-5 rounded-2xl border border-[#E8B4BC]/20 shadow-sm flex flex-col">
-                              <h4 className="font-bold text-[#171717] mb-4 flex items-center gap-2 border-b border-[#FAF9F7] pb-3">
+                              <h4 className="font-bold text-[#262626] mb-4 flex items-center gap-2 border-b border-[#FAF9F7] pb-3">
                                 <StickyNote size={18} className="text-[#E8B4BC]" /> بيانات وتفاصيل العميل
                               </h4>
                               <div className="space-y-4 flex-1">
                                 <div>
-                                  <label className="flex items-center gap-1 text-xs font-bold text-[#171717]/70 mb-1.5">
+                                  <label className="flex items-center gap-1 text-xs font-bold text-[#666666] mb-1.5">
                                     <Users size={12} /> الاسم الرسمي
                                   </label>
                                   <input
@@ -2256,10 +2256,10 @@ export default function Customers() {
                                     onChange={(e) => setCustomerDetails({ ...customerDetails, name: e.target.value })}
                                     className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/20 rounded-xl px-3 py-2 text-sm font-bold outline-none focus:border-[#C6A56B] transition-colors"
                                   />
-                                  <p className="mt-1 text-[10px] text-[#171717]/40">يُستخدم في الطلبات والإيصالات والتواصل.</p>
+                                  <p className="mt-1 text-[10px] text-[#666666]">يُستخدم في الطلبات والإيصالات والتواصل.</p>
                                 </div>
                                 <div>
-                                  <label className="flex items-center gap-1 text-xs font-bold text-[#171717]/70 mb-1.5">
+                                  <label className="flex items-center gap-1 text-xs font-bold text-[#666666] mb-1.5">
                                     <Phone size={12} /> رقم الجوال
                                   </label>
                                   <input
@@ -2272,7 +2272,7 @@ export default function Customers() {
                                   />
                                 </div>
                                 <div>
-                                  <label className="flex items-center gap-1 text-xs font-bold text-[#171717]/70 mb-1.5">
+                                  <label className="flex items-center gap-1 text-xs font-bold text-[#666666] mb-1.5">
                                     <Tag size={12} /> الاسم التعريفي الداخلي
                                   </label>
                                   <input
@@ -2286,7 +2286,7 @@ export default function Customers() {
                                   />
                                 </div>
                                 <div>
-                                  <label className="flex items-center gap-1 text-xs font-bold text-[#171717]/70 mb-1.5">
+                                  <label className="flex items-center gap-1 text-xs font-bold text-[#666666] mb-1.5">
                                     <MapPin size={12} /> العنوان / موقع التوصيل
                                   </label>
                                   <input
@@ -2298,7 +2298,7 @@ export default function Customers() {
                                   />
                                 </div>
                                 <div>
-                                  <label className="flex items-center gap-1 text-xs font-bold text-[#171717]/70 mb-1.5">
+                                  <label className="flex items-center gap-1 text-xs font-bold text-[#666666] mb-1.5">
                                     <Tag size={12} /> الحالة الإدارية
                                   </label>
                                   <select
@@ -2312,7 +2312,7 @@ export default function Customers() {
                                   </select>
                                 </div>
                                 <div className="flex-1">
-                                  <label className="flex items-center gap-1 text-xs font-bold text-[#171717]/70 mb-1.5">
+                                  <label className="flex items-center gap-1 text-xs font-bold text-[#666666] mb-1.5">
                                     <StickyNote size={12} /> ملاحظات خاصة بالعميل
                                   </label>
                                   <textarea
@@ -2336,7 +2336,7 @@ export default function Customers() {
                                 <button
                                   onClick={() => handleSaveCustomerDetails(customer)}
                                   disabled={isSavingDetails}
-                                  className="bg-[#171717] hover:bg-[#333333] text-white text-sm font-bold py-2 px-6 rounded-xl transition-all flex items-center gap-2 disabled:opacity-70"
+                                  className="bg-[#262626] hover:bg-[#404040] text-white text-sm font-bold py-2 px-6 rounded-xl transition-all flex items-center gap-2 disabled:opacity-70"
                                 >
                                   {isSavingDetails ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                                   حفظ التعديلات
@@ -2358,7 +2358,7 @@ export default function Customers() {
       </div>
 
       {isMarketingModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
+        <div className="fixed inset-0 z-50 bg-[#262626]/50 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
           <div className="bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="bg-emerald-50 p-6 border-b border-emerald-100 flex justify-between items-center relative overflow-hidden">
               <div className="absolute -right-4 -top-4 text-emerald-200 opacity-60"><Megaphone size={88} /></div>
@@ -2368,7 +2368,7 @@ export default function Customers() {
                 </h3>
                 <p className="text-emerald-700/70 text-sm mt-1">{marketingRecipients.length} عميل موافق لديه بريد إلكتروني</p>
               </div>
-              <button onClick={() => setIsMarketingModalOpen(false)} className="p-2 bg-white rounded-full text-[#171717] hover:bg-red-50 hover:text-red-500 transition-colors relative z-10 shadow-sm"><X size={16} /></button>
+              <button onClick={() => setIsMarketingModalOpen(false)} className="p-2 bg-white rounded-full text-[#262626] hover:bg-red-50 hover:text-red-500 transition-colors relative z-10 shadow-sm"><X size={16} /></button>
             </div>
 
             <form onSubmit={handleSendMarketingCampaign} className="p-6 space-y-4">
@@ -2378,7 +2378,7 @@ export default function Customers() {
                 </div>
               )}
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1.5">قالب جاهز</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1.5">قالب جاهز</label>
                 <select
                   value={selectedMarketingTemplateId}
                   onChange={(event) => applyMarketingTemplate(event.target.value)}
@@ -2389,12 +2389,12 @@ export default function Customers() {
                     <option key={template.id} value={template.id}>{template.name}</option>
                   ))}
                 </select>
-                <p className="text-[11px] text-[#171717]/45 mt-1">
+                <p className="text-[11px] text-[#666666] mt-1">
                   يمكن استخدام المتغير {'{customer_name}'} داخل القالب وسيتم استبداله باسم العميل.
                 </p>
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1.5">عنوان البريد</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1.5">عنوان البريد</label>
                 <input
                   value={campaignForm.subject}
                   onChange={(event) => setCampaignForm((current) => ({ ...current, subject: event.target.value }))}
@@ -2405,7 +2405,7 @@ export default function Customers() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1.5">العنوان داخل الرسالة</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1.5">العنوان داخل الرسالة</label>
                 <input
                   value={campaignForm.title}
                   onChange={(event) => setCampaignForm((current) => ({ ...current, title: event.target.value }))}
@@ -2415,7 +2415,7 @@ export default function Customers() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1.5">نص الرسالة</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1.5">نص الرسالة</label>
                 <textarea
                   value={campaignForm.message}
                   onChange={(event) => setCampaignForm((current) => ({ ...current, message: event.target.value }))}
@@ -2431,7 +2431,7 @@ export default function Customers() {
                 <button
                   type="button"
                   onClick={() => setIsMarketingModalOpen(false)}
-                  className="flex-1 bg-[#FAF9F7] text-[#171717] py-3 rounded-xl font-bold hover:bg-gray-100"
+                  className="flex-1 bg-[#FAF9F7] text-[#262626] py-3 rounded-xl font-bold hover:bg-gray-100"
                 >
                   إغلاق
                 </button>
@@ -2451,7 +2451,7 @@ export default function Customers() {
 
       {/* Modal إضافة رصيد */}
       {isBonusModalOpen && selectedCustomer && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
+        <div className="fixed inset-0 z-50 bg-[#262626]/50 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
           <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="bg-amber-50 p-6 border-b border-amber-100 flex justify-between items-center relative overflow-hidden">
               <div className="absolute -right-4 -top-4 text-amber-200 opacity-50"><Gift size={80} /></div>
@@ -2461,7 +2461,7 @@ export default function Customers() {
                 </h3>
                 <p className="text-amber-700/70 text-sm mt-1">{selectedCustomer.name}</p>
               </div>
-              <button onClick={() => setIsBonusModalOpen(false)} className="p-2 bg-white rounded-full text-[#171717] hover:bg-red-50 hover:text-red-500 transition-colors relative z-10 shadow-sm"><X size={16} /></button>
+              <button onClick={() => setIsBonusModalOpen(false)} className="p-2 bg-white rounded-full text-[#262626] hover:bg-red-50 hover:text-red-500 transition-colors relative z-10 shadow-sm"><X size={16} /></button>
             </div>
 
             <form onSubmit={handleChargePackage} className="p-6 space-y-5">
@@ -2471,7 +2471,7 @@ export default function Customers() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1">المبلغ المدفوع (<RiyalSign />):</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1">المبلغ المدفوع (<RiyalSign />):</label>
                 <input
                   type="number" min="1" required
                   value={paidAmount}
@@ -2493,7 +2493,7 @@ export default function Customers() {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1">ملاحظة / اسم الباقة:</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1">ملاحظة / اسم الباقة:</label>
                 <input
                   type="text" required
                   value={packageNote}
@@ -2518,30 +2518,30 @@ export default function Customers() {
 
       {/* Modal شحن باقة / عميل جديد */}
       {isNewCustomerModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#262626]/50 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
             <div className="bg-amber-50 p-5 border-b border-amber-100 flex justify-between items-center">
               <div>
                 <h3 className="text-lg font-black text-amber-800 flex items-center gap-2"><Package size={18} /> شحن باقة / عميل جديد</h3>
                 <p className="text-amber-700/70 text-xs mt-0.5">إضافة رصيد باقات لعميل جديد</p>
               </div>
-              <button onClick={() => setIsNewCustomerModalOpen(false)} className="p-2 bg-white rounded-full text-[#171717] hover:bg-red-50 hover:text-red-500 transition-colors shadow-sm"><X size={16} /></button>
+              <button onClick={() => setIsNewCustomerModalOpen(false)} className="p-2 bg-white rounded-full text-[#262626] hover:bg-red-50 hover:text-red-500 transition-colors shadow-sm"><X size={16} /></button>
             </div>
             <form onSubmit={handleNewCustomerCharge} className="p-5 space-y-4">
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1">اسم العميل:</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1">اسم العميل:</label>
                 <input type="text" required value={newCustomerName} onChange={e => setNewCustomerName(e.target.value)}
                   className="w-full border border-[#E8B4BC]/30 rounded-xl px-4 py-2.5 outline-none focus:border-amber-400 text-sm"
                   placeholder="أدخل اسم العميل" />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1">رقم الجوال:</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1">رقم الجوال:</label>
                 <input type="tel" required dir="ltr" value={newCustomerPhone} onChange={e => setNewCustomerPhone(e.target.value)}
                   className="w-full border border-[#E8B4BC]/30 rounded-xl px-4 py-2.5 outline-none focus:border-amber-400 text-sm text-right"
                   placeholder="05xxxxxxxx" />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1">المبلغ المدفوع (<RiyalSign />):</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1">المبلغ المدفوع (<RiyalSign />):</label>
                 <input type="number" min="1" required value={newCustomerPaid} onChange={e => setNewCustomerPaid(e.target.value)}
                   className="w-full border border-[#E8B4BC]/30 rounded-xl px-4 py-3 outline-none focus:border-amber-400 font-bold text-lg text-amber-600" />
                 {newCustomerPaid && Number(newCustomerPaid) > 0 && (
@@ -2566,7 +2566,7 @@ export default function Customers() {
 
       {/* Modal تعديل رصيد الباقات */}
       {isEditPkgModalOpen && editPkgCustomer && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#262626]/50 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden">
             <div className="bg-orange-50 p-5 border-b border-orange-100 flex justify-between items-center">
               <div>
@@ -2581,7 +2581,7 @@ export default function Customers() {
                 <span className="font-black text-orange-600">{Number(editPkgCustomer.packageBalance || 0).toFixed(2)} <RiyalSign /></span>
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1">الرصيد الجديد (<RiyalSign />):</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1">الرصيد الجديد (<RiyalSign />):</label>
                 <input type="number" min="0" step="0.01" required value={editPkgAmount} onChange={e => setEditPkgAmount(e.target.value)}
                   className="w-full border border-orange-200 rounded-xl px-4 py-3 outline-none focus:border-orange-400 font-bold text-lg text-orange-600 text-center" />
               </div>

@@ -150,7 +150,7 @@ function CustomerHistoryView({ data, language, loading, error, onRefresh }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-64 flex-col items-center justify-center border border-[#E8B4BC]/20 bg-white p-8 text-[#171717]/55">
+      <div className="flex min-h-64 flex-col items-center justify-center border border-[#E8B4BC]/20 bg-white p-8 text-[#666666]">
         <Loader2 size={32} className="mb-4 animate-spin text-[#C6A56B]" />
         <p className="font-bold">{language === 'en' ? 'Loading your account...' : 'جاري تحميل سجل طلباتك...'}</p>
       </div>
@@ -162,7 +162,7 @@ function CustomerHistoryView({ data, language, loading, error, onRefresh }) {
       <div role="alert" className="border border-red-200 bg-red-50 p-6 text-center text-red-700">
         <AlertCircle size={30} className="mx-auto mb-3" />
         <p className="font-bold">{error}</p>
-        <button type="button" onClick={onRefresh} className="mt-4 min-h-11 bg-[#171717] px-5 py-2 font-black text-white">
+        <button type="button" onClick={onRefresh} className="mt-4 min-h-11 bg-[#262626] px-5 py-2 font-black text-white">
           {text.retry}
         </button>
       </div>
@@ -183,19 +183,19 @@ function CustomerHistoryView({ data, language, loading, error, onRefresh }) {
             <p className="text-xs font-black text-[#C6A56B]">{text.title}</p>
             <h2 className="mt-1 text-2xl font-black">{data.customer?.name || '-'}</h2>
             {data.customer?.subscriptionCode && (
-              <p className="mt-2 text-xs text-[#171717]/50">
+              <p className="mt-2 text-xs text-[#666666]">
                 {language === 'en' ? 'Friendship code' : 'كود الصداقة'}:
-                <strong className="ms-2 font-mono text-[#171717]" dir="ltr">{data.customer.subscriptionCode}</strong>
+                <strong className="ms-2 font-mono text-[#262626]" dir="ltr">{data.customer.subscriptionCode}</strong>
               </p>
             )}
           </div>
-          <button type="button" onClick={onRefresh} className="flex min-h-11 items-center gap-2 border border-[#171717]/10 bg-[#FAF9F7] px-4 py-2 text-sm font-black">
+          <button type="button" onClick={onRefresh} className="flex min-h-11 items-center gap-2 border border-[#262626]/10 bg-[#FAF9F7] px-4 py-2 text-sm font-black">
             <RefreshCw size={16} /> {language === 'en' ? 'Refresh' : 'تحديث'}
           </button>
         </div>
 
         <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div className="bg-[#FAF9F7] p-4"><span className="text-[11px] text-[#171717]/50">{text.totalOrders}</span><p className="mt-1 text-2xl font-black">{orders.length}</p></div>
+          <div className="bg-[#FAF9F7] p-4"><span className="text-[11px] text-[#666666]">{text.totalOrders}</span><p className="mt-1 text-2xl font-black">{orders.length}</p></div>
           <div className="bg-[#C6A56B]/10 p-4"><span className="text-[11px] text-[#9E7D35]">{text.activeOrders}</span><p className="mt-1 text-2xl font-black text-[#9E7D35]">{activeOrders}</p></div>
           <div className="bg-[#E8B4BC]/10 p-4"><span className="text-[11px] text-[#B97882]">{text.remaining}</span><p className="mt-1 text-lg font-black text-[#B97882]">{formatCurrency(remaining, language)}</p></div>
           <div className="bg-emerald-50 p-4"><span className="text-[11px] text-emerald-700/65">{text.storeCredit}</span><p className="mt-1 text-lg font-black text-emerald-700">{formatCurrency(data.rewards?.storeCreditSar, language)}</p></div>
@@ -207,45 +207,45 @@ function CustomerHistoryView({ data, language, loading, error, onRefresh }) {
       <section>
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2 className="text-xl font-black">{text.orders}</h2>
-          <span className="text-xs font-bold text-[#171717]/45">{orders.length}</span>
+          <span className="text-xs font-bold text-[#666666]">{orders.length}</span>
         </div>
 
         {orders.length === 0 ? (
           <div className="border border-[#E8B4BC]/20 bg-white p-8 text-center">
             <ShoppingBag size={36} className="mx-auto mb-3 text-[#E8B4BC]" />
-            <p className="font-bold text-[#171717]/60">{text.empty}</p>
+            <p className="font-bold text-[#666666]">{text.empty}</p>
           </div>
         ) : (
           <div className="grid gap-4 lg:grid-cols-2">
             {orders.map((item) => (
               <article key={item.id || item.orderNumber} className="border border-[#E8B4BC]/20 bg-white p-5 shadow-sm">
-                <header className="flex items-start justify-between gap-4 border-b border-[#171717]/8 pb-4">
+                <header className="flex items-start justify-between gap-4 border-b border-[#262626]/8 pb-4">
                   <div>
                     <p className="text-[11px] font-black text-[#C6A56B]">{item.orderType === 'print' ? text.print : text.store}</p>
                     <h3 className="mt-1 font-mono text-lg font-black" dir="ltr">#{item.orderNumber}</h3>
-                    <p className="mt-1 text-[11px] text-[#171717]/45">{formatDate(item.createdAt, language)}</p>
+                    <p className="mt-1 text-[11px] text-[#666666]">{formatDate(item.createdAt, language)}</p>
                   </div>
                   <span className="bg-[#FAF9F7] px-3 py-1.5 text-xs font-black">{statusCopy(item.status?.code, language)[0]}</span>
                 </header>
 
-                <div className="divide-y divide-[#171717]/8">
+                <div className="divide-y divide-[#262626]/8">
                   {(item.items || []).slice(0, 3).map((orderItem, index) => (
                     <div key={orderItem.id || index} className="flex items-center justify-between gap-3 py-3 text-sm">
                       <span className="font-bold">{orderItem.name}</span>
-                      <span className="shrink-0 text-xs text-[#171717]/50">{text.quantity}: {orderItem.quantity}</span>
+                      <span className="shrink-0 text-xs text-[#666666]">{text.quantity}: {orderItem.quantity}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-4 border-t border-[#171717]/8 pt-4">
-                  <span className="text-xs text-[#171717]/50">{text.remaining}</span>
+                <div className="mt-3 flex items-center justify-between gap-4 border-t border-[#262626]/8 pt-4">
+                  <span className="text-xs text-[#666666]">{text.remaining}</span>
                   <strong className={Number(item.financials?.remaining || 0) > 0 ? 'text-[#B97882]' : 'text-emerald-700'}>
                     {formatCurrency(item.financials?.remaining, language)}
                   </strong>
                 </div>
 
                 {item.orderType === 'store' && (
-                  <Link to={`/store/orders/${item.id}`} className="mt-4 flex min-h-11 items-center justify-center gap-2 bg-[#171717] px-4 py-2 text-sm font-black text-white">
+                  <Link to={`/store/orders/${item.id}`} className="mt-4 flex min-h-11 items-center justify-center gap-2 bg-[#262626] px-4 py-2 text-sm font-black text-white">
                     <ShieldCheck size={16} /> {text.openStoreOrder}
                   </Link>
                 )}
@@ -259,7 +259,7 @@ function CustomerHistoryView({ data, language, loading, error, onRefresh }) {
         <Link to="/store/account" className="flex min-h-12 items-center justify-center gap-2 border border-[#C6A56B]/30 bg-white px-5 py-3 font-black">
           <ShieldCheck size={18} /> {text.account}
         </Link>
-        <Link to="/store/orders" className="flex min-h-12 items-center justify-center gap-2 bg-[#171717] px-5 py-3 font-black text-white">
+        <Link to="/store/orders" className="flex min-h-12 items-center justify-center gap-2 bg-[#262626] px-5 py-3 font-black text-white">
           <ShoppingBag size={18} /> {text.allStoreOrders}
         </Link>
       </div>
@@ -476,7 +476,7 @@ export default function TrackOrderPage() {
   }, [customerSession?.sessionToken, location.search, orderNumber]);
 
   return (
-    <div className="art-page min-h-screen bg-[#FAF9F7] font-[Tajawal] text-[#171717]" dir={direction}>
+    <div className="art-page min-h-screen bg-[#FAF9F7] font-[Tajawal] text-[#262626]" dir={direction}>
       <SeoHead
         title={language === 'en' ? 'Track your order | Art Moment' : 'تتبع طلبك | لحظة فن'}
         description={text.description}
@@ -492,16 +492,16 @@ export default function TrackOrderPage() {
               <Package size={25} />
             </div>
             <h1 className="text-3xl font-black sm:text-4xl">{text.title}</h1>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#171717]/60">{text.description}</p>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#666666]">{text.description}</p>
           </div>
 
-          <div className="mb-6 grid grid-cols-2 border border-[#171717]/10 bg-white p-1 shadow-sm" role="tablist" aria-label={text.title}>
+          <div className="mb-6 grid grid-cols-2 border border-[#262626]/10 bg-white p-1 shadow-sm" role="tablist" aria-label={text.title}>
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'track'}
               onClick={() => setActiveTab('track')}
-              className={`flex min-h-12 items-center justify-center gap-2 px-4 py-3 text-sm font-black transition-colors ${activeTab === 'track' ? 'bg-[#171717] text-white' : 'text-[#171717]/60'}`}
+              className={`flex min-h-12 items-center justify-center gap-2 px-4 py-3 text-sm font-black transition-colors ${activeTab === 'track' ? 'bg-[#262626] text-white' : 'text-[#666666]'}`}
             >
               <Package size={18} /> {text.trackTab}
             </button>
@@ -510,7 +510,7 @@ export default function TrackOrderPage() {
               role="tab"
               aria-selected={activeTab === 'history'}
               onClick={() => setActiveTab('history')}
-              className={`flex min-h-12 items-center justify-center gap-2 px-4 py-3 text-sm font-black transition-colors ${activeTab === 'history' ? 'bg-[#C6A56B] text-white' : 'text-[#171717]/60'}`}
+              className={`flex min-h-12 items-center justify-center gap-2 px-4 py-3 text-sm font-black transition-colors ${activeTab === 'history' ? 'bg-[#C6A56B] text-white' : 'text-[#666666]'}`}
             >
               <History size={18} /> {text.historyTab}
             </button>
@@ -521,7 +521,7 @@ export default function TrackOrderPage() {
           <form id="tracking-form" onSubmit={submit} className="border border-[#E8B4BC]/25 bg-white p-5 shadow-sm sm:p-7">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-2 block text-xs font-black text-[#171717]/65">{text.orderNumber}</span>
+                <span className="mb-2 block text-xs font-black text-[#666666]">{text.orderNumber}</span>
                 <input
                   value={orderNumber}
                   onChange={(event) => setOrderNumber(event.target.value)}
@@ -532,7 +532,7 @@ export default function TrackOrderPage() {
                 />
               </label>
               <label className="block">
-                <span className="mb-2 block text-xs font-black text-[#171717]/65">{text.phone}</span>
+                <span className="mb-2 block text-xs font-black text-[#666666]">{text.phone}</span>
                 <input
                   value={phone}
                   onChange={(event) => setPhone(event.target.value)}
@@ -547,7 +547,7 @@ export default function TrackOrderPage() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 bg-[#171717] px-5 py-3 font-black text-white transition-colors hover:bg-[#C6A56B] disabled:opacity-60"
+              className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 bg-[#262626] px-5 py-3 font-black text-white transition-colors hover:bg-[#C6A56B] disabled:opacity-60"
             >
               {loading ? <Loader2 size={19} className="animate-spin" /> : <Search size={19} />}
               {text.submit}
@@ -566,7 +566,7 @@ export default function TrackOrderPage() {
 
           {order && (
             <article className="mt-8 space-y-5">
-              <header className="border border-[#171717]/10 bg-[#171717] p-6 text-white sm:p-8">
+              <header className="border border-[#262626]/10 bg-[#262626] p-6 text-white sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-5">
                   <div>
                     <p className="text-xs font-bold text-white/55">{order.orderType === 'print' ? text.print : text.store}</p>
@@ -586,12 +586,12 @@ export default function TrackOrderPage() {
                 </h3>
                 <ol className="grid gap-3 sm:grid-cols-2">
                   {(order.timeline || []).map((step, index) => (
-                    <li key={`${step.code}-${index}`} className={`flex items-start gap-3 border p-4 ${step.current ? 'border-[#C6A56B]/40 bg-[#C6A56B]/8' : 'border-[#171717]/8 bg-[#FAF9F7]'}`}>
+                    <li key={`${step.code}-${index}`} className={`flex items-start gap-3 border p-4 ${step.current ? 'border-[#C6A56B]/40 bg-[#C6A56B]/8' : 'border-[#262626]/8 bg-[#FAF9F7]'}`}>
                       <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-[#C6A56B]" />
                       <div>
                         <p className="text-sm font-black">{statusCopy(step.code, language)[0]}</p>
-                        {step.occurredAt && <p className="mt-1 text-[11px] text-[#171717]/50">{formatDate(step.occurredAt, language)}</p>}
-                        {step.reason && <p className="mt-2 text-xs text-[#171717]/60">{step.reason}</p>}
+                        {step.occurredAt && <p className="mt-1 text-[11px] text-[#666666]">{formatDate(step.occurredAt, language)}</p>}
+                        {step.reason && <p className="mt-2 text-xs text-[#666666]">{step.reason}</p>}
                       </div>
                     </li>
                   ))}
@@ -602,11 +602,11 @@ export default function TrackOrderPage() {
                 <section className="border border-[#C6A56B]/30 bg-[#C6A56B]/8 p-6 text-center sm:p-8">
                   <ShieldCheck size={30} className="mx-auto mb-3 text-[#C6A56B]" />
                   <h3 className="text-xl font-black">{text.protectedTitle}</h3>
-                  <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-[#171717]/60">{text.protectedCopy}</p>
+                  <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-[#666666]">{text.protectedCopy}</p>
                   <button
                     type="button"
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="mx-auto mt-5 flex min-h-12 items-center justify-center gap-2 bg-[#171717] px-6 py-3 font-black text-white"
+                    className="mx-auto mt-5 flex min-h-12 items-center justify-center gap-2 bg-[#262626] px-6 py-3 font-black text-white"
                   >
                     <LogIn size={18} /> {text.protectedAction}
                   </button>
@@ -619,7 +619,7 @@ export default function TrackOrderPage() {
                   <ShoppingBag size={19} className="text-[#E8B4BC]" /> {text.items}
                 </h3>
                 {(order.items || []).length > 0 ? (
-                  <div className="divide-y divide-[#171717]/8">
+                  <div className="divide-y divide-[#262626]/8">
                     {order.items.map((item, index) => (
                       <div key={item.id || index} className="flex items-start justify-between gap-4 py-4 first:pt-0 last:pb-0">
                         <div>
@@ -630,17 +630,17 @@ export default function TrackOrderPage() {
                               {itemStatusCopy(item.status, language)}
                             </span>
                           )}
-                          {optionText(item.options) && <p className="mt-1 text-xs leading-6 text-[#171717]/50">{optionText(item.options)}</p>}
+                          {optionText(item.options) && <p className="mt-1 text-xs leading-6 text-[#666666]">{optionText(item.options)}</p>}
                         </div>
                         <div className="shrink-0 text-end">
-                          <p className="text-xs text-[#171717]/50">{text.quantity}: {item.quantity}</p>
-                          {Number(item.unitPrice || 0) > 0 && <p className="mt-1 text-xs text-[#171717]/50">{text.unitPrice}: {formatCurrency(item.unitPrice, language)}</p>}
+                          <p className="text-xs text-[#666666]">{text.quantity}: {item.quantity}</p>
+                          {Number(item.unitPrice || 0) > 0 && <p className="mt-1 text-xs text-[#666666]">{text.unitPrice}: {formatCurrency(item.unitPrice, language)}</p>}
                           {item.lineTotal !== undefined && <p className="mt-1 font-black text-[#C6A56B]">{formatCurrency(item.lineTotal, language)}</p>}
                         </div>
                       </div>
                     ))}
                   </div>
-                ) : <p className="text-sm text-[#171717]/50">{text.noItems}</p>}
+                ) : <p className="text-sm text-[#666666]">{text.noItems}</p>}
               </section>
               )}
 
@@ -650,19 +650,19 @@ export default function TrackOrderPage() {
                   <CreditCard size={19} className="text-[#C6A56B]" /> {text.financials}
                 </h3>
                 <dl className="space-y-3 text-sm">
-                  <div className="flex justify-between gap-4"><dt className="text-[#171717]/55">{text.subtotal}</dt><dd className="font-black">{formatCurrency(order.financials?.subtotal, language)}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-[#666666]">{text.subtotal}</dt><dd className="font-black">{formatCurrency(order.financials?.subtotal, language)}</dd></div>
                   {Array.isArray(order.financials?.discounts) && order.financials.discounts.length > 0 ? order.financials.discounts.map((discount, index) => (
                     <div key={`${discount.type}-${index}`} className="flex justify-between gap-4 text-emerald-700">
                       <dt>{discount.type === 'coupon' ? `${text.coupon}${discount.code ? ` ${discount.code}` : ''}` : discount.type === 'package' ? text.packageDiscount : text.directDiscount}</dt>
                       <dd className="font-black">-{formatCurrency(discount.amount, language)}</dd>
                     </div>
                   )) : Number(order.financials?.discount || 0) > 0 && <div className="flex justify-between gap-4 text-emerald-700"><dt>{order.financials?.couponCode ? `${text.coupon} ${order.financials.couponCode}` : text.discount}</dt><dd className="font-black">-{formatCurrency(order.financials.discount, language)}</dd></div>}
-                  <div className="flex justify-between gap-4"><dt className="text-[#171717]/55">{text.totalAfterDiscount}</dt><dd className="font-black">{formatCurrency(order.financials?.productsTotal, language)}</dd></div>
-                  <div className="flex justify-between gap-4"><dt className="text-[#171717]/55">{text.delivery}</dt><dd className="font-black">{formatCurrency(order.financials?.deliveryFee, language)}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-[#666666]">{text.totalAfterDiscount}</dt><dd className="font-black">{formatCurrency(order.financials?.productsTotal, language)}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-[#666666]">{text.delivery}</dt><dd className="font-black">{formatCurrency(order.financials?.deliveryFee, language)}</dd></div>
                   {Number(order.financials?.cashPaid || 0) > 0 && <div className="flex justify-between gap-4 text-emerald-700"><dt>{text.cashPaid}</dt><dd className="font-black">{formatCurrency(order.financials.cashPaid, language)}</dd></div>}
                   {Number(order.financials?.pointsPaid || 0) > 0 && <div className="flex justify-between gap-4 text-[#B97882]"><dt>{text.pointsPaid}</dt><dd className="font-black">{formatCurrency(order.financials.pointsPaid, language)}</dd></div>}
                   {Number(order.financials?.refunded || 0) > 0 && <div className="flex justify-between gap-4 text-orange-700"><dt>{text.refunded}</dt><dd className="font-black">{formatCurrency(order.financials.refunded, language)}</dd></div>}
-                  <div className="flex justify-between gap-4 border-t border-[#171717]/10 pt-4 text-base"><dt className="font-black">{text.remaining}</dt><dd className="font-black text-[#E8B4BC]">{formatCurrency(order.financials?.remaining, language)}</dd></div>
+                  <div className="flex justify-between gap-4 border-t border-[#262626]/10 pt-4 text-base"><dt className="font-black">{text.remaining}</dt><dd className="font-black text-[#E8B4BC]">{formatCurrency(order.financials?.remaining, language)}</dd></div>
                 </dl>
               </section>
               )}
@@ -672,19 +672,19 @@ export default function TrackOrderPage() {
                   <h3 className="mb-4 flex items-center gap-2 font-black"><Truck size={19} /> {text.shipment}</h3>
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs text-[#171717]/50">{text.courier}: {order.shipment.courier || '-'}</p>
+                      <p className="text-xs text-[#666666]">{text.courier}: {order.shipment.courier || '-'}</p>
                       <p className="mt-1 font-mono text-lg font-black" dir="ltr">{order.shipment.trackingNumber}</p>
                     </div>
-                    {shipmentLink && <a href={shipmentLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 bg-[#171717] px-4 py-2 text-sm font-black text-white">{text.openCourier} <ArrowIcon size={16} /></a>}
+                    {shipmentLink && <a href={shipmentLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 bg-[#262626] px-4 py-2 text-sm font-black text-white">{text.openCourier} <ArrowIcon size={16} /></a>}
                   </div>
                 </section>
               )}
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <Link to="/store/orders" className="flex min-h-12 items-center justify-center gap-2 border border-[#C6A56B]/30 bg-white px-5 py-3 font-black text-[#171717]">
+                <Link to="/store/orders" className="flex min-h-12 items-center justify-center gap-2 border border-[#C6A56B]/30 bg-white px-5 py-3 font-black text-[#262626]">
                   <ShieldCheck size={18} /> {text.account}
                 </Link>
-                <Link to="/store" className="flex min-h-12 items-center justify-center gap-2 bg-[#171717] px-5 py-3 font-black text-white">
+                <Link to="/store" className="flex min-h-12 items-center justify-center gap-2 bg-[#262626] px-5 py-3 font-black text-white">
                   <ShoppingBag size={18} /> {text.storeLink}
                 </Link>
               </div>
@@ -705,11 +705,11 @@ export default function TrackOrderPage() {
                 <LogIn size={27} />
               </div>
               <h2 className="text-2xl font-black">{text.secureHistoryTitle}</h2>
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#171717]/60">{text.secureHistoryCopy}</p>
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#666666]">{text.secureHistoryCopy}</p>
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="mx-auto mt-6 flex min-h-12 items-center justify-center gap-2 bg-[#171717] px-7 py-3 font-black text-white"
+                className="mx-auto mt-6 flex min-h-12 items-center justify-center gap-2 bg-[#262626] px-7 py-3 font-black text-white"
               >
                 <LogIn size={18} /> {text.secureHistoryAction}
               </button>

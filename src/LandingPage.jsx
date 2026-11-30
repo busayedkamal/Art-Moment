@@ -358,14 +358,14 @@ export default function LandingPage() {
 
       {/* iOS PWA instructions modal */}
       {showIOSInstructions && (
-        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 animate-in fade-in">
+        <div className="fixed inset-0 z-[60] bg-[#262626]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 animate-in fade-in">
           <div className="bg-[#FAF9F7] w-full max-w-sm rounded-2xl p-6 shadow-2xl relative">
-            <button onClick={() => setShowIOSInstructions(false)} className="absolute top-4 left-4 text-[#171717] hover:text-[#C6A56B]"><X size={24} /></button>
+            <button onClick={() => setShowIOSInstructions(false)} className="absolute top-4 left-4 text-[#262626] hover:text-[#C6A56B]"><X size={24} /></button>
             <div className="text-center mb-6">
               <img src={logo} alt="App Icon" className="w-16 h-16 mx-auto mb-2 object-contain" />
-              <h3 className="text-xl font-black text-[#171717]">تثبيت تطبيق لحظة فن</h3>
+              <h3 className="text-xl font-black text-[#262626]">تثبيت تطبيق لحظة فن</h3>
             </div>
-            <div className="space-y-4 text-sm font-medium text-[#171717]">
+            <div className="space-y-4 text-sm font-medium text-[#262626]">
               <div className="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm"><Share size={20} className="text-[#C6A56B]" /> <span>1. اضغط زر "مشاركة"</span></div>
               <div className="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm"><PlusSquare size={20} className="text-[#C6A56B]" /> <span>2. اختر "إضافة للشاشة الرئيسية"</span></div>
             </div>
@@ -374,7 +374,7 @@ export default function LandingPage() {
         </div>
       )}
 
-      <div className="bg-[#171717] text-white">
+      <div className="bg-[#262626] text-white">
         <div className="art-shell min-h-9 py-2 flex flex-nowrap items-center justify-center gap-3 sm:gap-8 text-[9px] sm:text-xs font-bold text-white/80">
           {copy.strip.map((item, index) => (
             <span key={item} className="flex items-center gap-1.5">
@@ -418,9 +418,9 @@ export default function LandingPage() {
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-[#171717]/60" />
+          <div className="absolute inset-0 bg-[#262626]/60" />
           <div className="max-w-4xl mx-auto relative z-10 space-y-6 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 text-[#171717] text-[10px] sm:text-xs font-bold border border-white mx-auto shadow-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 text-[#262626] text-[10px] sm:text-xs font-bold border border-white mx-auto shadow-sm">
               <Sparkles size={14} className="text-[#C6A56B]" /> {copy.heroEyebrow}
             </div>
 
@@ -431,10 +431,10 @@ export default function LandingPage() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 justify-center pt-2">
-              <Link to="/print" className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-[#171717] border border-white font-black hover:bg-[#FAF9F7] flex items-center justify-center gap-2 transition-colors shadow-lg">
+              <Link to="/print" className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-[#262626] border border-white font-black hover:bg-[#FAF9F7] flex items-center justify-center gap-2 transition-colors shadow-lg">
                 <Printer size={20} className="text-[#E8B4BC]" /> {copy.printCta}
               </Link>
-              <Link to="/store" className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#171717]/75 border border-white/60 text-white font-bold hover:bg-[#171717] flex items-center justify-center gap-2 transition-colors">
+              <Link to="/store" className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#262626]/75 border border-white/60 text-white font-bold hover:bg-[#404040] flex items-center justify-center gap-2 transition-colors">
                 <ShoppingBag size={20} className="text-[#C6A56B]" /> {copy.shopCta}
               </Link>
             </div>
@@ -446,19 +446,19 @@ export default function LandingPage() {
       <section id="print-process" className="art-shell content-auto py-12 sm:py-16 scroll-mt-28">
         <div className="max-w-2xl mb-9 sm:mb-12">
           <p className="text-xs font-black text-[#C6A56B] mb-2">{copy.processEyebrow}</p>
-          <h2 className="text-2xl sm:text-4xl font-black text-[#171717] mb-3">{copy.processTitle}</h2>
-          <p className="text-sm sm:text-base text-[#171717]/60 leading-relaxed">{copy.processText}</p>
+          <h2 className="text-2xl sm:text-4xl font-black text-[#262626] mb-3">{copy.processTitle}</h2>
+          <p className="text-sm sm:text-base text-[#666666] leading-relaxed">{copy.processText}</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-y border-[#171717]/10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-y border-[#262626]/10">
           {[
             { icon: ShoppingBag, ar: 'اختر منتج الطباعة والمقاس المناسب', en: 'Choose your print product and size' },
             { icon: ImageIcon, ar: 'أرسل صورك الأصلية بأعلى دقة', en: 'Send your original, high-resolution photos' },
             { icon: Truck, ar: 'نطبع ونغلف ثم نوصّل طلبك', en: 'We print, package, and deliver your order' },
           ].map((step, index) => (
-            <div key={step.ar} className="relative px-4 py-7 sm:p-8 border-b md:border-b-0 md:border-e border-[#171717]/10 last:border-0">
-              <span className="absolute top-6 end-4 text-5xl font-black text-[#171717]/5">0{index + 1}</span>
+            <div key={step.ar} className="relative px-4 py-7 sm:p-8 border-b md:border-b-0 md:border-e border-[#262626]/10 last:border-0">
+              <span className="absolute top-6 end-4 text-5xl font-black text-[#666666]/15">0{index + 1}</span>
               <step.icon size={28} strokeWidth={1.6} className={index === 1 ? 'text-[#E8B4BC]' : 'text-[#C6A56B]'} />
-              <h3 className="mt-5 max-w-xs font-black text-[#171717] leading-relaxed">{language === 'en' ? step.en : step.ar}</h3>
+              <h3 className="mt-5 max-w-xs font-black text-[#262626] leading-relaxed">{language === 'en' ? step.en : step.ar}</h3>
             </div>
           ))}
         </div>
@@ -468,7 +468,7 @@ export default function LandingPage() {
       <section id="categories" className="art-shell content-auto py-12 sm:py-16">
         <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-12">
           <p className="text-xs font-black text-[#C6A56B] mb-2">{copy.categoriesEyebrow}</p>
-          <h2 className="text-2xl sm:text-4xl font-black text-[#171717]">{copy.categoriesTitle}</h2>
+          <h2 className="text-2xl sm:text-4xl font-black text-[#262626]">{copy.categoriesTitle}</h2>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {[
@@ -477,11 +477,11 @@ export default function LandingPage() {
             { icon: LayoutDashboard, ar: 'الإطارات', en: 'Frames', to: '/store/frames' },
             { icon: Gift, ar: 'المستلزمات', en: 'Supplies', to: '/store/photo-supplies' },
           ].map((category, index) => (
-            <Link key={category.ar} to={category.to} className="group min-h-40 sm:min-h-48 bg-white border border-[#171717]/10 rounded-lg p-5 sm:p-7 flex flex-col justify-between hover:border-[#E8B4BC] hover:-translate-y-1 hover:shadow-lg transition-all">
+            <Link key={category.ar} to={category.to} className="group min-h-40 sm:min-h-48 bg-white border border-[#262626]/10 rounded-lg p-5 sm:p-7 flex flex-col justify-between hover:border-[#E8B4BC] hover:-translate-y-1 hover:shadow-lg transition-all">
               <category.icon size={30} strokeWidth={1.5} className={index % 2 === 0 ? 'text-[#E8B4BC]' : 'text-[#C6A56B]'} />
               <div className="flex items-end justify-between gap-2">
-                <h3 className="font-black text-[#171717] text-sm sm:text-lg">{language === 'en' ? category.en : category.ar}</h3>
-                <ArrowLeft size={18} className={`text-[#171717]/35 group-hover:text-[#171717] transition-all ${language === 'en' ? 'rotate-180 group-hover:translate-x-1' : 'group-hover:-translate-x-1'}`} />
+                <h3 className="font-black text-[#262626] text-sm sm:text-lg">{language === 'en' ? category.en : category.ar}</h3>
+                <ArrowLeft size={18} className={`text-[#666666] group-hover:text-[#404040] transition-all ${language === 'en' ? 'rotate-180 group-hover:translate-x-1' : 'group-hover:-translate-x-1'}`} />
               </div>
             </Link>
           ))}
@@ -494,10 +494,10 @@ export default function LandingPage() {
       <main id="products" className="art-shell content-auto py-12 sm:py-14">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <p className="text-xs font-black text-[#C6A56B] mb-2">{copy.featuredEyebrow}</p>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#171717] mb-4">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#262626] mb-4">
             {copy.featuredTitle}
           </h2>
-          <p className="text-sm sm:text-base text-[#171717]/60 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
             {copy.featuredText}
           </p>
         </div>
@@ -505,7 +505,7 @@ export default function LandingPage() {
         {/* Product grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 lg:gap-8">
           {products.length === 0 ? (
-            <div className="col-span-full text-center py-20 text-[#171717]/50 font-bold">{copy.noProducts}</div>
+            <div className="col-span-full text-center py-20 text-[#666666] font-bold">{copy.noProducts}</div>
           ) : (
             products.filter(p => p.isBestSeller).slice(0, 6).map(product => {
               const productQty = getProductQty(product.id);
@@ -537,7 +537,7 @@ export default function LandingPage() {
                   )}
                   <span className={`absolute bottom-2 right-2 z-20 text-[10px] font-black px-2.5 py-1 rounded-full shadow-sm border ${
                     productAvailable
-                      ? 'bg-white/90 text-[#171717] border-[#E8B4BC]/20'
+                      ? 'bg-white/90 text-[#262626] border-[#E8B4BC]/20'
                       : 'bg-red-500 text-white border-red-400'
                   }`}>
                     {getStockLabel(product)}
@@ -550,8 +550,8 @@ export default function LandingPage() {
                 </div>
 
                 <div className="flex-1 flex flex-col">
-                  <h3 className="font-black text-[#171717] text-sm md:text-base line-clamp-2 leading-snug mb-1">{product.name}</h3>
-                  <p className="text-[#171717]/50 text-xs line-clamp-2 mb-3 flex-1">{product.description}</p>
+                  <h3 className="font-black text-[#262626] text-sm md:text-base line-clamp-2 leading-snug mb-1">{product.name}</h3>
+                  <p className="text-[#666666] text-xs line-clamp-2 mb-3 flex-1">{product.description}</p>
                   <div className="mt-auto pt-3 border-t border-[#FAF9F7] space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="font-black text-[#E8B4BC]">{product.price} <span className="text-[10px]">ر.س</span></span>
@@ -561,7 +561,7 @@ export default function LandingPage() {
                       disabled={!canAddProduct}
                       className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-xl text-xs font-black transition-all sm:text-sm ${
                         canAddProduct
-                          ? 'bg-[#171717] text-white hover:bg-[#E8B4BC] shadow-md'
+                          ? 'bg-[#262626] text-white hover:bg-[#E8B4BC] shadow-md'
                           : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                       }`}
                     >
@@ -594,19 +594,19 @@ export default function LandingPage() {
       <section id="why" className="art-shell content-auto py-14 sm:py-20 scroll-mt-28">
         <div className="max-w-2xl mb-10 sm:mb-14">
           <p className="text-xs font-black text-[#C6A56B] mb-2">{copy.whyEyebrow}</p>
-          <h2 className="text-2xl sm:text-4xl font-black text-[#171717]">{copy.whyTitle}</h2>
+          <h2 className="text-2xl sm:text-4xl font-black text-[#262626]">{copy.whyTitle}</h2>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-[#171717]/10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-[#262626]/10">
           {[
             { icon: Award, ar: 'جودة طباعة واضحة', en: 'Crisp print quality', textAr: 'ورق وألوان مختارة لتبقى الصورة جميلة.', textEn: 'Paper and color selected to keep every photo beautiful.' },
             { icon: ShieldCheck, ar: 'خصوصية صورك', en: 'Your photos stay private', textAr: 'تُستخدم ملفاتك لتنفيذ الطلب فقط.', textEn: 'Your files are used only to fulfil your order.' },
             { icon: Smartphone, ar: 'طلب سهل', en: 'Simple ordering', textAr: 'تجربة واضحة من الجوال وحتى الاستلام.', textEn: 'A clear experience from mobile order to delivery.' },
             { icon: Gift, ar: 'تغليف بعناية', en: 'Thoughtful packaging', textAr: 'نحمي المطبوعات لتصل بحالة ممتازة.', textEn: 'Prints are protected so they arrive in excellent condition.' },
           ].map((feature, index) => (
-            <div key={feature.ar} className="p-5 sm:p-8 border-b border-e border-[#171717]/10 [&:nth-child(2n)]:border-e-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-e lg:last:border-e-0">
+            <div key={feature.ar} className="p-5 sm:p-8 border-b border-e border-[#262626]/10 [&:nth-child(2n)]:border-e-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-e lg:last:border-e-0">
               <feature.icon size={28} strokeWidth={1.5} className={index % 2 === 0 ? 'text-[#E8B4BC]' : 'text-[#C6A56B]'} />
-              <h3 className="mt-5 font-black text-[#171717] text-sm sm:text-base">{language === 'en' ? feature.en : feature.ar}</h3>
-              <p className="mt-2 text-xs sm:text-sm text-[#171717]/55 leading-relaxed">{language === 'en' ? feature.textEn : feature.textAr}</p>
+              <h3 className="mt-5 font-black text-[#262626] text-sm sm:text-base">{language === 'en' ? feature.en : feature.ar}</h3>
+              <p className="mt-2 text-xs sm:text-sm text-[#666666] leading-relaxed">{language === 'en' ? feature.textEn : feature.textAr}</p>
             </div>
           ))}
         </div>
@@ -614,7 +614,7 @@ export default function LandingPage() {
 
       {/* ══════════════════════════════════ SHOWCASE ══════════════════════════════════ */}
       <section className="art-shell content-auto py-10 sm:py-16">
-        <div className="art-crop-marks relative rounded-lg overflow-hidden shadow-xl border-[8px] border-white h-[390px] md:h-[520px] flex items-center justify-center group bg-[#171717]">
+        <div className="art-crop-marks relative rounded-lg overflow-hidden shadow-xl border-[8px] border-white h-[390px] md:h-[520px] flex items-center justify-center group bg-[#262626]">
           <video
             autoPlay
             loop
@@ -627,7 +627,7 @@ export default function LandingPage() {
             <source src={promoVideo} type="video/mp4" />
             {language === 'en' ? 'Your browser does not support video.' : 'متصفحك لا يدعم تشغيل الفيديو.'}
           </video>
-          <div className="absolute inset-0 bg-[#171717]/35" />
+          <div className="absolute inset-0 bg-[#262626]/35" />
           <div className="relative z-10 text-center px-6 mt-auto pb-10 sm:pb-14 w-full">
             <p className="text-xs font-black text-[#C6A56B] mb-3">{copy.showcaseEyebrow}</p>
             <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">{copy.showcaseTitle}</h2>
@@ -640,25 +640,25 @@ export default function LandingPage() {
       <section id="reviews" className="art-shell py-14 sm:py-20">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <p className="text-xs font-black text-[#C6A56B] mb-2">{copy.reviewsEyebrow}</p>
-          <h2 className="text-2xl sm:text-4xl font-black text-[#171717]">{copy.reviewsTitle}</h2>
+          <h2 className="text-2xl sm:text-4xl font-black text-[#262626]">{copy.reviewsTitle}</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
           {REVIEWS.map((review) => {
             const reviewName = language === 'en' ? review.nameEn : review.name;
             return (
-              <article key={review.id} className="bg-white border border-[#171717]/10 rounded-lg p-6 sm:p-8 shadow-sm">
+              <article key={review.id} className="bg-white border border-[#262626]/10 rounded-lg p-6 sm:p-8 shadow-sm">
                 <Quote size={28} strokeWidth={1.5} className="text-[#E8B4BC] mb-6" />
                 <div className="flex gap-1 text-[#C6A56B] mb-4" aria-label={`${review.rating} / 5`}>
                   {[...Array(5)].map((_, index) => (
-                    <Star key={index} size={15} fill={index < review.rating ? 'currentColor' : 'none'} className={index < review.rating ? '' : 'text-[#171717]/15'} />
+                    <Star key={index} size={15} fill={index < review.rating ? 'currentColor' : 'none'} className={index < review.rating ? '' : 'text-[#666666]/35'} />
                   ))}
                 </div>
-                <p className="text-sm text-[#171717]/75 leading-7 min-h-20">“{language === 'en' ? review.commentEn : review.comment}”</p>
-                <div className="mt-6 pt-5 border-t border-[#171717]/10 flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-full bg-[#FAF9F7] grid place-items-center font-black text-[#171717]">{reviewName.charAt(0)}</span>
+                <p className="text-sm text-[#666666] leading-7 min-h-20">“{language === 'en' ? review.commentEn : review.comment}”</p>
+                <div className="mt-6 pt-5 border-t border-[#262626]/10 flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-full bg-[#FAF9F7] grid place-items-center font-black text-[#262626]">{reviewName.charAt(0)}</span>
                   <div>
-                    <p className="font-black text-sm text-[#171717]">{reviewName}</p>
-                    <p className="text-[10px] text-[#171717]/45">{copy.verifiedReview}</p>
+                    <p className="font-black text-sm text-[#262626]">{reviewName}</p>
+                    <p className="text-[10px] text-[#666666]">{copy.verifiedReview}</p>
                   </div>
                 </div>
               </article>
@@ -672,23 +672,23 @@ export default function LandingPage() {
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16 items-start">
           <div className="lg:sticky lg:top-28">
             <p className="text-xs font-black text-[#C6A56B] mb-2">{copy.faqEyebrow}</p>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#171717]">{copy.faqTitle}</h2>
+            <h2 className="text-2xl sm:text-4xl font-black text-[#262626]">{copy.faqTitle}</h2>
           </div>
-          <div className="border-t border-[#171717]/10">
+          <div className="border-t border-[#262626]/10">
             {FAQS.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
-                <div key={faq.q} className="border-b border-[#171717]/10">
+                <div key={faq.q} className="border-b border-[#262626]/10">
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : index)}
                     className="w-full py-5 sm:py-6 flex items-center justify-between gap-5 text-start"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-black text-sm sm:text-base text-[#171717]">{language === 'en' ? faq.qEn : faq.q}</span>
+                    <span className="font-black text-sm sm:text-base text-[#262626]">{language === 'en' ? faq.qEn : faq.q}</span>
                     <ChevronDown size={19} className={`shrink-0 text-[#E8B4BC] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
-                    <p className="pb-6 text-sm text-[#171717]/60 leading-7 animate-in fade-in slide-in-from-top-1">
+                    <p className="pb-6 text-sm text-[#666666] leading-7 animate-in fade-in slide-in-from-top-1">
                       {language === 'en' ? faq.aEn : faq.a}
                     </p>
                   )}
@@ -707,31 +707,31 @@ export default function LandingPage() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <img src={logo} alt="لحظة فن" className="w-10 h-10 object-contain grayscale opacity-80" />
-              <h2 className="text-xl font-black text-[#171717]">{language === 'en' ? 'Art Moment' : 'لحظة فن'}</h2>
+              <h2 className="text-xl font-black text-[#262626]">{language === 'en' ? 'Art Moment' : 'لحظة فن'}</h2>
             </div>
-            <p className="text-sm text-[#171717]/70 leading-relaxed mb-6">{copy.footerText}</p>
+            <p className="text-sm text-[#666666] leading-relaxed mb-6">{copy.footerText}</p>
             <div className="flex items-center gap-2 bg-[#FAF9F7] w-max px-4 py-2 rounded-xl border border-[#E8B4BC]/20">
               <ShieldCheck size={18} className="text-emerald-500" />
               <div className="text-start">
-                <p className="text-[10px] text-[#171717]/60 font-bold">{copy.verifiedAt}</p>
-                <p className="text-xs font-black text-[#171717]">{copy.businessCenter}</p>
+                <p className="text-[10px] text-[#666666] font-bold">{copy.verifiedAt}</p>
+                <p className="text-xs font-black text-[#262626]">{copy.businessCenter}</p>
               </div>
             </div>
           </div>
 
           <div>
-            <h3 className="font-black text-[#171717] mb-4">{copy.importantLinks}</h3>
+            <h3 className="font-black text-[#262626] mb-4">{copy.importantLinks}</h3>
             <ul className="space-y-3">
-              <li><button onClick={() => setOpenPolicyModal(true)} className="text-sm text-[#171717]/70 hover:text-[#E8B4BC] font-bold transition-colors">{copy.returnsPolicy}</button></li>
-              <li><button onClick={() => setOpenPolicyModal(true)} className="text-sm text-[#171717]/70 hover:text-[#E8B4BC] font-bold transition-colors">{copy.terms}</button></li>
-              <li><Link to="/track"      className="text-sm text-[#171717]/70 hover:text-[#E8B4BC] font-bold transition-colors">{copy.navTrack}</Link></li>
-              <li><Link to="/links"      className="text-sm text-[#171717]/70 hover:text-[#E8B4BC] font-bold transition-colors">{copy.officialAccounts}</Link></li>
-              <li><Link to="/store/cart" className="text-sm text-[#171717]/70 hover:text-[#E8B4BC] font-bold transition-colors">{copy.shoppingCart}</Link></li>
+              <li><button onClick={() => setOpenPolicyModal(true)} className="text-sm text-[#666666] hover:text-[#E8B4BC] font-bold transition-colors">{copy.returnsPolicy}</button></li>
+              <li><button onClick={() => setOpenPolicyModal(true)} className="text-sm text-[#666666] hover:text-[#E8B4BC] font-bold transition-colors">{copy.terms}</button></li>
+              <li><Link to="/track"      className="text-sm text-[#666666] hover:text-[#E8B4BC] font-bold transition-colors">{copy.navTrack}</Link></li>
+              <li><Link to="/links"      className="text-sm text-[#666666] hover:text-[#E8B4BC] font-bold transition-colors">{copy.officialAccounts}</Link></li>
+              <li><Link to="/store/cart" className="text-sm text-[#666666] hover:text-[#E8B4BC] font-bold transition-colors">{copy.shoppingCart}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-black text-[#171717] mb-4">{copy.contactUs}</h3>
+            <h3 className="font-black text-[#262626] mb-4">{copy.contactUs}</h3>
             <div className="flex gap-2 flex-wrap">
               {[
                 { id: 'whatsapp',  icon: whatsappIcon,  url: 'https://wa.me/966560301744',                alt: 'WhatsApp' },
@@ -751,12 +751,12 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="art-shell flex flex-col items-center gap-4 border-t border-[#FAF9F7] pt-8 text-center">
-          <p className="text-xs font-bold text-[#171717]/50">{copy.rights} © {new Date().getFullYear()}</p>
+          <p className="text-xs font-bold text-[#666666]">{copy.rights} © {new Date().getFullYear()}</p>
           <a
             href="https://www.waseet-shop.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-bold text-[#171717]/60 transition-colors hover:text-[#056ab3]"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#666666] transition-colors hover:text-[#056ab3]"
             aria-label="زيارة منصة وسيط شوب"
           >
             <span>{language === 'en' ? 'Website designed by Waseet Shop' : 'تم تصميم الموقع بواسطة منصة (وسيط شوب)'}</span>
@@ -767,12 +767,12 @@ export default function LandingPage() {
 
       {/* QUICK VIEW MODAL */}
       {selectedProduct && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+        <div className="fixed inset-0 z-50 bg-[#262626]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           onClick={e => e.target === e.currentTarget && setSelectedProduct(null)}>
           <div className="bg-white w-full max-w-4xl rounded-3xl shadow-2xl flex flex-col my-auto animate-in zoom-in-95 duration-300 overflow-hidden relative">
 
             <button onClick={() => setSelectedProduct(null)}
-              className="absolute top-4 left-4 z-10 p-2 bg-white/80 backdrop-blur rounded-full hover:bg-white text-[#171717] transition-colors shadow-sm">
+              className="absolute top-4 left-4 z-10 p-2 bg-white/80 backdrop-blur rounded-full hover:bg-white text-[#262626] transition-colors shadow-sm">
               <X size={20} />
             </button>
 
@@ -786,13 +786,13 @@ export default function LandingPage() {
                 <span className="text-[#E8B4BC] text-xs font-bold px-3 py-1 bg-[#E8B4BC]/10 rounded-full w-max mb-3">
                   {getCategoryLabel(selectedProduct.category)}
                 </span>
-                <h2 className="text-2xl font-black text-[#171717] mb-3">{selectedProduct.name}</h2>
+                <h2 className="text-2xl font-black text-[#262626] mb-3">{selectedProduct.name}</h2>
                 <p className="text-2xl font-black text-[#C6A56B] mb-6">{selectedProduct.price} <span className="text-sm font-normal">ر.س</span></p>
-                <p className="text-sm text-[#171717]/70 leading-relaxed mb-8 flex-1">
+                <p className="text-sm text-[#666666] leading-relaxed mb-8 flex-1">
                   {selectedProduct.description || 'تصميم فريد بجودة عالية، صُنع خصيصاً ليحفظ أجمل لحظاتك بأناقة.'}
                 </p>
                 <button onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }}
-                  className="w-full bg-[#171717] text-white py-4 rounded-2xl font-black flex items-center justify-center gap-2 hover:bg-[#E8B4BC] transition-all shadow-lg hover:-translate-y-1">
+                  className="w-full bg-[#262626] text-white py-4 rounded-2xl font-black flex items-center justify-center gap-2 hover:bg-[#E8B4BC] transition-all shadow-lg hover:-translate-y-1">
                   <ShoppingCart size={20} /> أضف إلى السلة
                 </button>
               </div>
@@ -800,7 +800,7 @@ export default function LandingPage() {
 
             {getRelatedProducts(selectedProduct).length > 0 && (
               <div className="bg-[#FAF9F7]/50 p-6 md:p-8 border-t border-[#E8B4BC]/15">
-                <h3 className="font-black text-[#171717] mb-4 flex items-center gap-2">
+                <h3 className="font-black text-[#262626] mb-4 flex items-center gap-2">
                   <Star size={18} className="text-[#C6A56B]" /> أكملي مجموعتك الفنية
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -812,7 +812,7 @@ export default function LandingPage() {
                           ? <img src={related.image} alt={related.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                           : <ImageIcon size={24} className="text-[#E8B4BC]/30" />}
                       </div>
-                      <p className="font-bold text-[#171717] text-xs line-clamp-1 mb-1">{related.name}</p>
+                      <p className="font-bold text-[#262626] text-xs line-clamp-1 mb-1">{related.name}</p>
                       <p className="font-black text-[#C6A56B] text-xs">{related.price} ر.س</p>
                     </div>
                   ))}
@@ -825,18 +825,18 @@ export default function LandingPage() {
 
       {/* LEGAL POLICIES MODAL */}
       {openPolicyModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+        <div className="fixed inset-0 z-50 bg-[#262626]/60 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={e => e.target === e.currentTarget && setOpenPolicyModal(false)}>
           <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="p-6 border-b border-[#FAF9F7] flex justify-between items-center bg-[#FAF9F7]/50">
-              <h2 className="text-xl font-black text-[#171717] flex items-center gap-2">
+              <h2 className="text-xl font-black text-[#262626] flex items-center gap-2">
                 <FileText size={20} className="text-[#E8B4BC]" /> السياسات والأحكام
               </h2>
               <button onClick={() => setOpenPolicyModal(false)} className="p-2 hover:bg-white rounded-full transition-colors"><X size={18} /></button>
             </div>
-            <div className="p-6 overflow-y-auto space-y-6 text-sm text-[#171717]/80 leading-relaxed">
+            <div className="p-6 overflow-y-auto space-y-6 text-sm text-[#666666] leading-relaxed">
               <div>
-                <h3 className="font-black text-[#171717] text-base mb-2">1. سياسة الاسترجاع والاستبدال للمنتجات الجاهزة</h3>
+                <h3 className="font-black text-[#262626] text-base mb-2">1. سياسة الاسترجاع والاستبدال للمنتجات الجاهزة</h3>
                 <p>نلتزم في "لحظة فن" بنظام التجارة الإلكترونية السعودي. يحق للعميل استرجاع أو استبدال المنتجات الجاهزة (مثل الألبومات الفارغة والإطارات) خلال <strong>7 أيام</strong> من تاريخ الاستلام، بشرط أن يكون المنتج بحالته الأصلية غير مستخدم وفي تغليفه الأصلي. يتحمل العميل تكاليف الشحن المترتبة على الاسترجاع ما لم يكن المنتج معيباً.</p>
               </div>
               <div className="bg-red-50 p-4 rounded-2xl border border-red-100">
@@ -844,17 +844,17 @@ export default function LandingPage() {
                 <p className="text-red-600/80">استناداً إلى اللوائح المنظمة، <strong>يُستثنى حق الاسترجاع أو الفسخ</strong> للطلبات التي تُصنع خصيصاً للعميل (مثل طباعة الصور الشخصية). بمجرد تأكيد طلب الطباعة وبدء التنفيذ، لا يمكن إلغاء الطلب أو استرجاع المبلغ، نظراً لخصوصية المنتج وعدم إمكانية إعادة بيعه.</p>
               </div>
               <div>
-                <h3 className="font-black text-[#171717] text-base mb-2">3. ضمان التوصيل (شرط الـ 15 يوماً)</h3>
+                <h3 className="font-black text-[#262626] text-base mb-2">3. ضمان التوصيل (شرط الـ 15 يوماً)</h3>
                 <p>نسعى دائماً لتوصيل طلباتكم في أسرع وقت ممكن (عادة خلال 24-48 ساعة داخل الأحساء). ونلتزم قانونياً بتسليم الطلب في مدة لا تتجاوز 15 يوماً من تاريخ التأكيد. في حال تجاوز هذه المدة، يحق للعميل إلغاء الطلب واسترداد كامل المبلغ.</p>
               </div>
               <div>
-                <h3 className="font-black text-[#171717] text-base mb-2">4. الخصوصية وسرية البيانات</h3>
+                <h3 className="font-black text-[#262626] text-base mb-2">4. الخصوصية وسرية البيانات</h3>
                 <p>نولي في "لحظة فن" خصوصية صوركم وبياناتكم الشخصية أولوية قصوى. تُعالج الصور المرفوعة بسرية تامة لغرض الطباعة فقط، ولا تُشارك مع أي طرف ثالث وتُحذف من خوادمنا بشكل دوري بعد تسليم الطلب.</p>
               </div>
             </div>
             <div className="p-6 border-t border-[#FAF9F7] bg-[#FAF9F7]/30">
               <button onClick={() => setOpenPolicyModal(false)}
-                className="w-full bg-[#171717] text-white py-3 rounded-xl font-bold hover:bg-[#E8B4BC] transition-colors">
+                className="w-full bg-[#262626] text-white py-3 rounded-xl font-bold hover:bg-[#E8B4BC] transition-colors">
                 قرأت وموافق
               </button>
             </div>
@@ -865,7 +865,7 @@ export default function LandingPage() {
       {/* Floating Cart Button — redirects to full store for cross-selling */}
       {cartCount > 0 && (
         <div className="fixed bottom-24 left-1/2 z-40 hidden -translate-x-1/2 animate-in slide-in-from-bottom-10 sm:block">
-        <Link to="/store" className="flex items-center gap-3 bg-[#171717] text-white px-6 py-3.5 rounded-full font-black hover:shadow-2xl hover:scale-105 transition-all shadow-lg border-2 border-white group">
+        <Link to="/store" className="flex items-center gap-3 bg-[#262626] text-white px-6 py-3.5 rounded-full font-black hover:shadow-2xl hover:scale-105 transition-all shadow-lg border-2 border-white group">
             <ShoppingBag size={20} className="group-hover:-translate-y-1 transition-transform" />
             أكمل طلبك من المتجر ({cartCount})
             <ChevronLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
@@ -876,7 +876,7 @@ export default function LandingPage() {
       {isAccountSidebarOpen && customer && (
         <div className="fixed inset-0 z-[110] flex justify-end">
           <div
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#262626]/40 backdrop-blur-sm"
             onClick={() => setIsAccountSidebarOpen(false)}
           />
           <div className="relative w-full max-w-sm bg-[#FAF9F7] h-[100dvh] shadow-2xl animate-in slide-in-from-right duration-300 flex flex-col" dir="rtl">
@@ -885,7 +885,7 @@ export default function LandingPage() {
                 <X size={18} />
               </button>
               <div className="flex items-center gap-4 mt-6 relative z-10">
-            <div className="w-16 h-16 bg-[#E8B4BC] text-[#171717] rounded-full flex items-center justify-center text-2xl font-black shadow-lg border-2 border-white shrink-0">
+            <div className="w-16 h-16 bg-[#E8B4BC] text-[#262626] rounded-full flex items-center justify-center text-2xl font-black shadow-lg border-2 border-white shrink-0">
                   {customer.name ? customer.name.charAt(0) : <User size={28} />}
                 </div>
                 <div className="min-w-0">
@@ -901,33 +901,33 @@ export default function LandingPage() {
                   <div className="w-12 h-12 bg-[#E8B4BC]/10 rounded-full flex items-center justify-center text-[#E8B4BC] group-hover:scale-110 transition-transform">
                     <ShoppingBag size={22} />
                   </div>
-                  <span className="font-bold text-sm text-[#171717]">طلباتي</span>
+                  <span className="font-bold text-sm text-[#262626]">طلباتي</span>
                 </Link>
                 <Link to="/store/orders" onClick={() => setIsAccountSidebarOpen(false)} className="bg-white p-4 rounded-2xl shadow-sm border border-[#C6A56B]/10 flex flex-col items-center justify-center gap-2 hover:border-[#C6A56B]/40 transition-colors group">
                   <div className="w-12 h-12 bg-[#C6A56B]/10 rounded-full flex items-center justify-center text-[#C6A56B] group-hover:scale-110 transition-transform">
                     <Wallet size={22} />
                   </div>
-                  <span className="font-bold text-sm text-[#171717]">المحفظة</span>
+                  <span className="font-bold text-sm text-[#262626]">المحفظة</span>
                 </Link>
               </div>
 
               <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#E8B4BC]/10">
-                <h3 className="font-black text-[#171717] mb-4 flex items-center gap-2">
+                <h3 className="font-black text-[#262626] mb-4 flex items-center gap-2">
                   <User size={16} className="text-[#C6A56B]" /> بيانات الحساب
                 </h3>
                 <div className="space-y-4">
                   <div>
-                    <label className="text-[10px] font-bold text-[#171717]/50 block mb-1">الاسم</label>
-                    <input type="text" defaultValue={customer.name || ''} readOnly className="w-full bg-[#FAF9F7] border border-transparent rounded-xl px-4 py-3 text-sm outline-none text-[#171717] font-bold" />
+                    <label className="text-[10px] font-bold text-[#666666] block mb-1">الاسم</label>
+                    <input type="text" defaultValue={customer.name || ''} readOnly className="w-full bg-[#FAF9F7] border border-transparent rounded-xl px-4 py-3 text-sm outline-none text-[#262626] font-bold" />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-[#171717]/50 block mb-1">البريد الإلكتروني</label>
-                    <input type="email" defaultValue={customer.email || 'غير مسجل'} readOnly className="w-full bg-[#FAF9F7] border border-transparent rounded-xl px-4 py-3 text-sm outline-none dir-ltr text-right text-[#171717] font-bold" />
+                    <label className="text-[10px] font-bold text-[#666666] block mb-1">البريد الإلكتروني</label>
+                    <input type="email" defaultValue={customer.email || 'غير مسجل'} readOnly className="w-full bg-[#FAF9F7] border border-transparent rounded-xl px-4 py-3 text-sm outline-none dir-ltr text-right text-[#262626] font-bold" />
                   </div>
                   <Link
                     to="/store/account"
                     onClick={() => setIsAccountSidebarOpen(false)}
-                    className="w-full py-3 mt-2 bg-[#FAF9F7] text-[#171717] font-bold text-xs rounded-xl hover:bg-[#E8B4BC]/10 transition-colors border border-[#E8B4BC]/20 flex items-center justify-center gap-2"
+                    className="w-full py-3 mt-2 bg-[#FAF9F7] text-[#262626] font-bold text-xs rounded-xl hover:bg-[#E8B4BC]/10 transition-colors border border-[#E8B4BC]/20 flex items-center justify-center gap-2"
                   >
                     <User size={15} className="text-[#C6A56B]" /> إدارة الحساب
                   </Link>
@@ -956,11 +956,11 @@ export default function LandingPage() {
         }}
       />
 
-      <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-black/10 bg-white/95 p-3 shadow-[0_-8px_25px_rgba(0,0,0,0.08)] backdrop-blur-xl sm:hidden" aria-label={language === 'en' ? 'Quick shopping actions' : 'إجراءات التسوق السريعة'}>
-        <Link to="/print" className="flex min-h-12 items-center justify-center gap-2 bg-[#171717] px-5 text-sm font-black text-white">
+      <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-[#262626]/10 bg-white/95 p-3 shadow-[0_-8px_25px_rgba(38,38,38,0.08)] backdrop-blur-xl sm:hidden" aria-label={language === 'en' ? 'Quick shopping actions' : 'إجراءات التسوق السريعة'}>
+        <Link to="/print" className="flex min-h-12 items-center justify-center gap-2 bg-[#262626] px-5 text-sm font-black text-white">
           <Printer size={19} /> {copy.printCta}
         </Link>
-        <Link to="/store/cart" className="relative flex h-12 w-12 items-center justify-center border border-black/10 bg-[#FAF9F7] text-[#171717]" aria-label={copy.navCart}>
+        <Link to="/store/cart" className="relative flex h-12 w-12 items-center justify-center border border-[#262626]/10 bg-[#FAF9F7] text-[#262626]" aria-label={copy.navCart}>
           <ShoppingCart size={20} />
           {cartCount > 0 && <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E8B4BC] px-1 text-[9px] font-black text-white">{cartCount}</span>}
         </Link>

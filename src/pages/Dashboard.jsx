@@ -216,7 +216,7 @@ export default function Dashboard() {
     <div className="flex items-center justify-center min-h-[60vh]">
       <div className="text-center">
         <Loader2 className="animate-spin text-[#E8B4BC] mx-auto mb-3" size={36}/>
-        <p className="text-[#171717]/60 text-sm">جاري تحميل البيانات...</p>
+        <p className="text-[#666666] text-sm">جاري تحميل البيانات...</p>
       </div>
     </div>
   );
@@ -229,13 +229,13 @@ export default function Dashboard() {
   });
 
   return (
-    <div className="w-full max-w-none space-y-5 lg:space-y-6 pb-12 text-[#171717]">
+    <div className="w-full max-w-none space-y-5 lg:space-y-6 pb-12 text-[#262626]">
 
       {/* ── Header ── */}
       <div className="flex items-center justify-between pt-2">
         <div>
-          <h1 className="text-2xl font-black text-[#171717] tracking-tight">لوحة القيادة</h1>
-          <p className="text-sm text-[#171717]/50 mt-0.5">{stats.totalOrders} طلب إجمالاً · {stats.newOrders} جديد</p>
+          <h1 className="text-2xl font-black text-[#262626] tracking-tight">لوحة القيادة</h1>
+          <p className="text-sm text-[#666666] mt-0.5">{stats.totalOrders} طلب إجمالاً · {stats.newOrders} جديد</p>
         </div>
         <div className="text-3xl select-none">🚀</div>
       </div>
@@ -251,8 +251,8 @@ export default function Dashboard() {
             </div>
           </div>
           <div>
-            <p className="text-xl sm:text-2xl font-black leading-none text-[#171717] break-words">{formatMoney(stats.totalCashReceived)}</p>
-            <span className="mt-1.5 block text-[10px] leading-tight text-[#171717]/40">دفعات + متجر + باقات</span>
+            <p className="text-xl sm:text-2xl font-black leading-none text-[#262626] break-words">{formatMoney(stats.totalCashReceived)}</p>
+            <span className="mt-1.5 block text-[10px] leading-tight text-[#666666]">دفعات + متجر + باقات</span>
           </div>
         </div>
 
@@ -291,11 +291,11 @@ export default function Dashboard() {
             <div className="w-7 h-7 bg-amber-50 rounded-lg flex items-center justify-center shrink-0 text-amber-600"><Wallet size={14}/></div>
           </div>
           <p className="text-xl sm:text-2xl font-black leading-none text-amber-700">{formatMoney(stats.totalDebt)}</p>
-          <span className="text-[10px] leading-tight text-[#171717]/40">منها مسلّم {formatMoney(stats.deliveredDebt)}</span>
+          <span className="text-[10px] leading-tight text-[#666666]">منها مسلّم {formatMoney(stats.deliveredDebt)}</span>
         </div>
 
         {/* الصافي المتوقع */}
-        <div className="min-h-[104px] bg-[#171717] rounded-xl shadow-md p-3 sm:p-4 flex flex-col justify-between gap-2 text-white">
+        <div className="min-h-[104px] bg-[#262626] rounded-xl shadow-md p-3 sm:p-4 flex flex-col justify-between gap-2 text-white">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-bold leading-tight text-white/80">الصافي المتوقع</span>
             <div className="w-7 h-7 bg-white/10 rounded-lg flex items-center justify-center shrink-0"><TrendingUp size={14}/></div>
@@ -312,10 +312,10 @@ export default function Dashboard() {
         <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="font-black text-[#171717]">حركة المبيعات والمصروفات</h3>
-              <p className="text-xs text-[#171717]/40 mt-0.5">آخر 7 أيام</p>
+              <h3 className="font-black text-[#262626]">حركة المبيعات والمصروفات</h3>
+              <p className="text-xs text-[#666666] mt-0.5">آخر 7 أيام</p>
             </div>
-            <div className="flex items-center gap-3 text-xs text-[#171717]/50">
+            <div className="flex items-center gap-3 text-xs text-[#666666]">
               <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>مبيعات</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-red-500 inline-block"></span>مصروفات</span>
             </div>
@@ -326,7 +326,7 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9"/>
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 11, fill: '#94a3b8'}}/>
                 <YAxis axisLine={false} tickLine={false} tick={{fontSize: 11, fill: '#94a3b8'}} width={40}/>
-                <RechartsTooltip cursor={{fill: '#f8fafc', radius: 8}} contentStyle={{borderRadius: '8px', border: 'none', boxShadow: '0 8px 24px rgba(0,0,0,0.08)', padding: '10px 16px'}}/>
+                <RechartsTooltip cursor={{fill: '#f8fafc', radius: 8}} contentStyle={{borderRadius: '8px', border: 'none', boxShadow: '0 8px 24px rgba(38,38,38,0.08)', padding: '10px 16px'}}/>
                 <Bar dataKey="sales" name="المبيعات" fill="#10b981" radius={[6, 6, 0, 0]} barSize={22}/>
                 <Bar dataKey="expenses" name="المصروفات" fill="#EF4444" radius={[6, 6, 0, 0]} barSize={22}/>
               </BarChart>
@@ -342,8 +342,8 @@ export default function Dashboard() {
                 <Wallet size={16} className="text-red-500"/>
               </div>
               <div>
-                <h3 className="font-black text-[#171717] text-sm">مستحقات التسليم</h3>
-                <p className="text-[10px] text-[#171717]/40">مُسلَّمة ولم تُدفع</p>
+                <h3 className="font-black text-[#262626] text-sm">مستحقات التسليم</h3>
+                <p className="text-[10px] text-[#666666]">مُسلَّمة ولم تُدفع</p>
               </div>
             </div>
             {unpaidDelivered.length > 0 && (
@@ -361,8 +361,8 @@ export default function Dashboard() {
                 return (
                   <div key={order.id} className="flex items-center justify-between p-3 bg-red-50/60 hover:bg-red-50 rounded-xl border border-red-100/80 transition-colors group">
                     <div>
-                      <p className="font-bold text-[#171717] text-sm leading-tight">{order.customer_name}</p>
-                      <p className="text-[10px] text-[#171717]/40 mt-0.5 font-mono">#{order.id.slice(0, 6)}</p>
+                      <p className="font-bold text-[#262626] text-sm leading-tight">{order.customer_name}</p>
+                      <p className="text-[10px] text-[#666666] mt-0.5 font-mono">#{order.id.slice(0, 6)}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-red-600 font-black text-sm">{remaining.toFixed(0)} <RiyalSign /></span>
@@ -380,14 +380,14 @@ export default function Dashboard() {
             ) : (
               <div className="h-full flex flex-col items-center justify-center py-10 text-center">
                 <span className="text-4xl mb-2">🎉</span>
-                <p className="text-sm text-[#171717]/40 font-medium">لا توجد مديونيات</p>
+                <p className="text-sm text-[#666666] font-medium">لا توجد مديونيات</p>
               </div>
             )}
           </div>
 
           {unpaidDelivered.length > 0 && (
             <div className="px-5 py-3 bg-red-50/50 border-t border-red-100/60 flex justify-between items-center">
-              <span className="text-xs text-[#171717]/50 font-medium">المستحقات المسلّمة</span>
+              <span className="text-xs text-[#666666] font-medium">المستحقات المسلّمة</span>
               <span className="font-black text-red-600 text-sm">
                 {unpaidDelivered.reduce((sum, o) => sum + (o.total_amount - (o.deposit||0) - Number(o.wallet_used||0)), 0).toFixed(2)} <RiyalSign />
               </span>
@@ -404,8 +404,8 @@ export default function Dashboard() {
               <ShoppingBag size={16} className="text-[#E8B4BC]"/>
             </div>
             <div>
-              <h3 className="font-black text-[#171717] text-sm">أحدث الطلبات الجديدة</h3>
-              <p className="text-[10px] text-[#171717]/40">بانتظار المعالجة</p>
+              <h3 className="font-black text-[#262626] text-sm">أحدث الطلبات الجديدة</h3>
+              <p className="text-[10px] text-[#666666]">بانتظار المعالجة</p>
             </div>
           </div>
           <Link to="/app/orders" className="text-xs text-[#E8B4BC] font-bold hover:text-[#C6A56B] transition-colors flex items-center gap-1">
@@ -419,7 +419,7 @@ export default function Dashboard() {
             <div className="overflow-x-auto hidden md:block">
               <table className="w-full text-right text-sm">
                 <thead>
-                  <tr className="bg-slate-50/60 text-[#171717]/40 text-xs font-bold uppercase tracking-wide">
+                  <tr className="bg-slate-50/60 text-[#666666] text-xs font-bold uppercase tracking-wide">
                     <th className="px-6 py-3.5">رقم الطلب</th>
                     <th className="px-6 py-3.5">العميل</th>
                     <th className="px-6 py-3.5">موعد التسليم</th>
@@ -431,7 +431,7 @@ export default function Dashboard() {
                   {recentNewOrders.map((order) => (
                     <tr key={order.id} className="hover:bg-slate-50/50 transition-colors">
                       <td className="px-6 py-4">
-                        <span className="font-mono text-xs font-bold text-[#171717]/50 bg-slate-100 px-2 py-1 rounded-md">#{order.id.slice(0, 6)}</span>
+                        <span className="font-mono text-xs font-bold text-[#666666] bg-slate-100 px-2 py-1 rounded-md">#{order.id.slice(0, 6)}</span>
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
@@ -439,19 +439,19 @@ export default function Dashboard() {
                             {order.customer_name?.charAt(0)}
                           </div>
                           <div>
-                            <p className="font-bold text-[#171717] text-sm leading-tight">{order.customer_name}</p>
-                            <p className="text-[11px] text-[#171717]/40 font-mono mt-0.5 dir-ltr text-right">{order.phone}</p>
+                            <p className="font-bold text-[#262626] text-sm leading-tight">{order.customer_name}</p>
+                            <p className="text-[11px] text-[#666666] font-mono mt-0.5 dir-ltr text-right">{order.phone}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-[#171717]/60 bg-slate-100 px-3 py-1.5 rounded-lg font-medium">
+                        <span className="inline-flex items-center gap-1.5 text-xs text-[#666666] bg-slate-100 px-3 py-1.5 rounded-lg font-medium">
                           <Calendar size={12}/> {order.delivery_date || '—'}
                         </span>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="font-black text-[#171717]">{order.total_amount}</span>
-                        <span className="text-[11px] text-[#171717]/40 mr-1"><RiyalSign /></span>
+                        <span className="font-black text-[#262626]">{order.total_amount}</span>
+                        <span className="text-[11px] text-[#666666] mr-1"><RiyalSign /></span>
                       </td>
                       <td className="px-6 py-4 text-left">
                         <Link to={`/app/orders/${order.id}`}
@@ -471,10 +471,10 @@ export default function Dashboard() {
                 <div key={order.id} className="bg-[#FAF9F7]/50 p-4 rounded-2xl border border-[#E8B4BC]/20 flex flex-col gap-3">
                   {/* Top row: ID & Price */}
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-[#171717]">
+                    <span className="font-black text-[#262626]">
                       {order.total_amount} <RiyalSign />
                     </span>
-                    <span className="font-mono text-xs bg-white px-2 py-1 rounded-md text-[#171717]/60 border border-[#E8B4BC]/20">
+                    <span className="font-mono text-xs bg-white px-2 py-1 rounded-md text-[#666666] border border-[#E8B4BC]/20">
                       #{order.id.slice(0, 6)}
                     </span>
                   </div>
@@ -485,8 +485,8 @@ export default function Dashboard() {
                       {order.customer_name?.charAt(0)}
                     </div>
                     <div>
-                      <p className="font-bold text-[#171717] text-sm leading-tight">{order.customer_name}</p>
-                      <p className="text-[11px] text-[#171717]/40 font-mono mt-0.5 dir-ltr">{order.phone}</p>
+                      <p className="font-bold text-[#262626] text-sm leading-tight">{order.customer_name}</p>
+                      <p className="text-[11px] text-[#666666] font-mono mt-0.5 dir-ltr">{order.phone}</p>
                     </div>
                   </div>
 
@@ -496,7 +496,7 @@ export default function Dashboard() {
                       className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#E8B4BC] hover:bg-[#C6A56B] text-white rounded-xl text-xs font-bold transition-colors shadow-sm shadow-[#E8B4BC]/30">
                       معالجة <ChevronRight size={13} className="rotate-180"/>
                     </Link>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#171717]/60 bg-slate-100 px-3 py-1.5 rounded-lg font-medium">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[#666666] bg-slate-100 px-3 py-1.5 rounded-lg font-medium">
                       <Calendar size={12}/> {order.delivery_date || '—'}
                     </span>
                   </div>
@@ -507,7 +507,7 @@ export default function Dashboard() {
         ) : (
           <div className="py-16 text-center">
             <p className="text-5xl mb-3">🎉</p>
-            <p className="text-[#171717]/40 font-medium">لا توجد طلبات جديدة حالياً</p>
+            <p className="text-[#666666] font-medium">لا توجد طلبات جديدة حالياً</p>
           </div>
         )}
       </div>

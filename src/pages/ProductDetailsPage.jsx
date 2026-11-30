@@ -389,8 +389,8 @@ export default function ProductDetailsPage() {
     return (
       <div className="art-page flex min-h-screen flex-col items-center justify-center gap-5 px-4 text-center font-[Tajawal]" dir={direction}>
         <ImageIcon size={46} className="text-[#E8B4BC]/40" />
-        <h1 className="text-2xl font-black text-[#171717]">{error}</h1>
-        <Link to="/store" className="rounded-xl bg-[#171717] px-6 py-3 text-sm font-black text-white">
+        <h1 className="text-2xl font-black text-[#262626]">{error}</h1>
+        <Link to="/store" className="rounded-xl bg-[#262626] px-6 py-3 text-sm font-black text-white">
           {text.back}
         </Link>
       </div>
@@ -398,7 +398,7 @@ export default function ProductDetailsPage() {
   }
 
   return (
-    <div className="art-page min-h-screen pb-32 font-[Tajawal] text-[#171717] lg:pb-24" dir={direction}>
+    <div className="art-page min-h-screen pb-32 font-[Tajawal] text-[#262626] lg:pb-24" dir={direction}>
       <SeoHead
         title={`${product.name} | ${language === 'en' ? 'Art Moment Store' : 'متجر لحظة فن'}`}
         description={(product.description || text.fallback).slice(0, 160)}
@@ -410,12 +410,12 @@ export default function ProductDetailsPage() {
       <PublicHeader cartCount={cartCount} />
 
       <main className="art-shell py-6 sm:py-10">
-        <nav className="mb-6 flex items-center gap-2 text-xs font-bold text-[#171717]/50" aria-label={language === 'en' ? 'Breadcrumb' : 'مسار التنقل'}>
+        <nav className="mb-6 flex items-center gap-2 text-xs font-bold text-[#666666]" aria-label={language === 'en' ? 'Breadcrumb' : 'مسار التنقل'}>
           <Link to="/" className="hover:text-[#B96F7D]">{language === 'en' ? 'Home' : 'الرئيسية'}</Link>
           <span>/</span>
           <Link to="/store" className="hover:text-[#B96F7D]">{language === 'en' ? 'Store' : 'المتجر'}</Link>
           <span>/</span>
-          <span className="truncate text-[#171717]" aria-current="page">{product.name}</span>
+          <span className="truncate text-[#262626]" aria-current="page">{product.name}</span>
         </nav>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:items-start">
           <section className="min-w-0">
@@ -431,7 +431,7 @@ export default function ProductDetailsPage() {
                 <ImageIcon className="h-full w-full p-24 text-[#E8B4BC]/15" />
               )}
               {selectedImage && (
-                <span className="absolute bottom-3 end-3 flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#171717] shadow-sm backdrop-blur">
+                <span className="absolute bottom-3 end-3 flex h-11 w-11 items-center justify-center rounded-full border border-[#262626]/10 bg-white/90 text-[#262626] shadow-sm backdrop-blur">
                   <Maximize2 size={18} />
                 </span>
               )}
@@ -463,7 +463,7 @@ export default function ProductDetailsPage() {
               <button
                 type="button"
                 onClick={handleShare}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E8B4BC]/20 bg-white text-[#171717] transition-colors hover:border-[#C6A56B] hover:text-[#B96F7D]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E8B4BC]/20 bg-white text-[#262626] transition-colors hover:border-[#C6A56B] hover:text-[#B96F7D]"
                 aria-label={text.share}
                 title={text.share}
               >
@@ -492,14 +492,14 @@ export default function ProductDetailsPage() {
                   <a
                     href={'mailto:?subject=' + encodeURIComponent(product.name) + '&body=' + encodeURIComponent(shareText + '\n' + sharedProductUrl)}
                     onClick={() => trackStoreEvent('product_share_email', shareMetadata)}
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#FAF9F7] px-3 text-xs font-black text-[#171717]"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#FAF9F7] px-3 text-xs font-black text-[#262626]"
                   >
                     <Mail size={16} /> {language === 'en' ? 'Email' : 'البريد'}
                   </a>
                   <button
                     type="button"
                     onClick={copyProductLink}
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#FAF9F7] px-3 text-xs font-black text-[#171717]"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#FAF9F7] px-3 text-xs font-black text-[#262626]"
                   >
                     <Copy size={16} /> {language === 'en' ? 'Copy' : 'نسخ الرابط'}
                   </button>
@@ -515,9 +515,9 @@ export default function ProductDetailsPage() {
                 <div className="flex items-start gap-3">
                   <PackageCheck size={22} className="mt-0.5 shrink-0 text-[#C6A56B]" />
                   <div>
-                    <h2 className="text-sm font-black text-[#171717]">{text.bundle}</h2>
+                    <h2 className="text-sm font-black text-[#262626]">{text.bundle}</h2>
                     {bundleCapacity && <p className="mt-1 text-lg font-black text-[#B97882]">{text.bundleCapacity(bundleCapacity)}</p>}
-                    {product.packageContents && <p className="mt-2 whitespace-pre-line text-sm leading-7 text-[#171717]/65">{product.packageContents}</p>}
+                    {product.packageContents && <p className="mt-2 whitespace-pre-line text-sm leading-7 text-[#666666]">{product.packageContents}</p>}
                   </div>
                 </div>
               </section>
@@ -525,7 +525,7 @@ export default function ProductDetailsPage() {
 
             <div className="mt-6 flex items-end justify-between border-y border-[#E8B4BC]/12 py-5">
               <div>
-                <span className="block text-[11px] font-bold text-[#171717]/45">{text.price}</span>
+                <span className="block text-[11px] font-bold text-[#666666]">{text.price}</span>
                 <strong className="mt-1 block text-3xl font-black text-[#C6A56B]">{unitPrice.toFixed(2)} {language === 'en' ? 'SAR' : 'ر.س'}</strong>
               </div>
               <span className={`rounded-full px-3 py-1.5 text-xs font-black ${
@@ -558,14 +558,14 @@ export default function ProductDetailsPage() {
                             aria-label={unavailable ? `${value.label} - ${language === 'en' ? 'Unavailable' : 'غير متوفر'}` : value.label}
                             className={`flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-black transition-colors ${
                               unavailable
-                                ? 'cursor-not-allowed border-black/8 bg-black/[0.03] text-black/30 line-through'
+                                ? 'cursor-not-allowed border-[#262626]/8 bg-[#262626]/[0.03] text-[#666666]/70 line-through'
                                 : active
                                   ? 'border-[#C6A56B] bg-[#C6A56B] text-white'
                                   : 'border-[#E8B4BC]/20 bg-white hover:border-[#C6A56B]/50'
                             }`}
                           >
                             {value.colorHex && (
-                              <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: value.colorHex }} />
+                              <span className="h-4 w-4 rounded-full border border-[#262626]/10" style={{ backgroundColor: value.colorHex }} />
                             )}
                             {value.label}
                             {unavailable && <span className="text-[10px] no-underline">{language === 'en' ? 'Unavailable' : 'غير متوفر'}</span>}
@@ -583,27 +583,27 @@ export default function ProductDetailsPage() {
               <dl className="mt-7 divide-y divide-[#E8B4BC]/10 rounded-2xl border border-[#E8B4BC]/12 bg-white px-4">
                 {Object.entries(product.specifications).map(([name, value]) => (
                   <div key={name} className="flex items-center justify-between gap-4 py-3 text-sm">
-                    <dt className="font-bold text-[#171717]/55">{name}</dt>
+                    <dt className="font-bold text-[#666666]">{name}</dt>
                     <dd className="font-black">{String(value)}</dd>
                   </div>
                 ))}
               </dl>
             )}
 
-            <div className="mt-7 grid grid-cols-3 gap-2 border-y border-[#171717]/8 py-4 text-center">
+            <div className="mt-7 grid grid-cols-3 gap-2 border-y border-[#262626]/8 py-4 text-center">
               {[
                 [ShieldCheck, text.secure],
                 [PackageCheck, text.original],
                 [Check, text.support],
               ].map(([icon, label]) => (
-                <div key={label} className="flex min-h-16 flex-col items-center justify-center gap-2 px-1 text-[10px] font-black text-[#171717]/60 sm:text-xs">
+                <div key={label} className="flex min-h-16 flex-col items-center justify-center gap-2 px-1 text-[10px] font-black text-[#666666] sm:text-xs">
                   {React.createElement(icon, { size: 18, className: 'text-[#C6A56B]' })} {label}
                 </div>
               ))}
             </div>
 
             {(product.packageContents || product.preparationTime || product.returnPolicy) && (
-              <div className="mt-7 divide-y divide-[#171717]/8 border-y border-[#171717]/8">
+              <div className="mt-7 divide-y divide-[#262626]/8 border-y border-[#262626]/8">
                 {[
                   [PackageCheck, text.package, product.packageContents],
                   [Clock3, text.preparation, product.preparationTime],
@@ -611,7 +611,7 @@ export default function ProductDetailsPage() {
                 ].filter(([, , value]) => value).map(([icon, title, value]) => (
                   <div key={title} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 py-4">
                     <span className="flex h-11 w-11 items-center justify-center bg-[#FAF9F7] text-[#C6A56B]">{React.createElement(icon, { size: 19 })}</span>
-                    <div><h2 className="text-sm font-black">{title}</h2><p className="mt-1 whitespace-pre-line text-sm leading-7 text-[#171717]/60">{value}</p></div>
+                    <div><h2 className="text-sm font-black">{title}</h2><p className="mt-1 whitespace-pre-line text-sm leading-7 text-[#666666]">{value}</p></div>
                   </div>
                 ))}
               </div>
@@ -620,13 +620,13 @@ export default function ProductDetailsPage() {
             {product.productFaqs.length > 0 && (
               <section className="mt-8">
                 <h2 className="mb-3 text-lg font-black">{text.faq}</h2>
-                <div className="divide-y divide-[#171717]/8 border-y border-[#171717]/8">
+                <div className="divide-y divide-[#262626]/8 border-y border-[#262626]/8">
                   {product.productFaqs.map((item) => (
                     <details key={item.question} className="group py-1">
                       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-black">
                         {item.question}<ChevronDown size={17} className="shrink-0 transition-transform group-open:rotate-180" />
                       </summary>
-                      <p className="pb-4 text-sm leading-7 text-[#171717]/60">{item.answer}</p>
+                      <p className="pb-4 text-sm leading-7 text-[#666666]">{item.answer}</p>
                     </details>
                   ))}
                 </div>
@@ -654,7 +654,7 @@ export default function ProductDetailsPage() {
                 type="button"
                 onClick={addToCart}
                 disabled={!isProductAvailable(product)}
-                className="flex h-14 items-center justify-center gap-2 rounded-xl bg-[#171717] px-5 text-sm font-black text-white shadow-lg transition-colors hover:bg-[#C6A56B] disabled:cursor-not-allowed disabled:bg-gray-300"
+                className="flex h-14 items-center justify-center gap-2 rounded-xl bg-[#262626] px-5 text-sm font-black text-white shadow-lg transition-colors hover:bg-[#C6A56B] disabled:cursor-not-allowed disabled:bg-gray-300"
               >
                 <ShoppingCart size={19} /> {isPrintingBundle ? text.choosePackage : text.add}
               </button>
@@ -663,17 +663,17 @@ export default function ProductDetailsPage() {
         </div>
 
         {['album', 'frame', 'printing_bundle'].includes(productType) && (
-          <section className="mt-12 flex flex-col items-start justify-between gap-5 border-y border-[#171717]/8 py-7 sm:flex-row sm:items-center">
+          <section className="mt-12 flex flex-col items-start justify-between gap-5 border-y border-[#262626]/8 py-7 sm:flex-row sm:items-center">
             <div>
               <span className="text-xs font-black text-[#B97882]">{language === 'en' ? 'Art Moment printing' : 'طباعة لحظة فن'}</span>
-              <h2 className="mt-1 text-xl font-black text-[#171717]">{text.printNow}</h2>
-              <p className="mt-1 text-sm leading-7 text-[#171717]/55">
+              <h2 className="mt-1 text-xl font-black text-[#262626]">{text.printNow}</h2>
+              <p className="mt-1 text-sm leading-7 text-[#666666]">
                 {language === 'en'
                   ? 'Choose the print size, upload your photos privately, then review the price before checkout.'
                   : 'اختر المقاس، ارفع صورك بخصوصية، ثم راجع العدد والسعر قبل إتمام الطلب.'}
               </p>
             </div>
-            <Link to="/print" className="flex min-h-12 shrink-0 items-center justify-center gap-2 bg-[#171717] px-6 text-sm font-black text-white transition-colors hover:bg-[#C6A56B]">
+            <Link to="/print" className="flex min-h-12 shrink-0 items-center justify-center gap-2 bg-[#262626] px-6 text-sm font-black text-white transition-colors hover:bg-[#C6A56B]">
               <Printer size={18} /> {language === 'en' ? 'Open Print Builder' : 'ابدأ طباعة الصور'}
             </Link>
           </section>
@@ -683,7 +683,7 @@ export default function ProductDetailsPage() {
           <section className="mt-12" aria-labelledby="related-products-heading">
             <div className="mb-5 flex items-center gap-2">
               <Sparkles size={20} className="text-[#C6A56B]" />
-              <h2 id="related-products-heading" className="text-xl font-black text-[#171717]">{text.related}</h2>
+              <h2 id="related-products-heading" className="text-xl font-black text-[#262626]">{text.related}</h2>
             </div>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {recommendations.map((recommendation) => (
@@ -707,7 +707,7 @@ export default function ProductDetailsPage() {
                       <ImageIcon className="h-full w-full p-12 text-[#E8B4BC]/20" />
                     )}
                   </div>
-                  <h3 className="mt-3 line-clamp-2 text-sm font-black leading-6 text-[#171717]">{recommendation.name}</h3>
+                  <h3 className="mt-3 line-clamp-2 text-sm font-black leading-6 text-[#262626]">{recommendation.name}</h3>
                   <p className="mt-1 font-black text-[#B97882]">{Number(recommendation.price || 0).toFixed(2)} {language === 'en' ? 'SAR' : 'ر.س'}</p>
                 </Link>
               ))}
@@ -721,13 +721,13 @@ export default function ProductDetailsPage() {
           role="dialog"
           aria-modal="true"
           aria-label={product.name}
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-3 sm:p-8"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#262626]/90 p-3 sm:p-8"
           onClick={() => setIsImageOpen(false)}
         >
           <button
             type="button"
             onClick={() => setIsImageOpen(false)}
-            className="absolute end-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#171717]"
+            className="absolute end-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#262626]"
             aria-label={text.close}
           >
             <X size={22} />
@@ -737,7 +737,7 @@ export default function ProductDetailsPage() {
               <button
                 type="button"
                 onClick={(event) => { event.stopPropagation(); showAdjacentImage(direction === 'rtl' ? 1 : -1); }}
-                className="absolute start-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#171717] sm:start-6"
+                className="absolute start-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#262626] sm:start-6"
                 aria-label={language === 'en' ? 'Previous image' : 'الصورة السابقة'}
               >
                 <ChevronLeft size={24} />
@@ -745,7 +745,7 @@ export default function ProductDetailsPage() {
               <button
                 type="button"
                 onClick={(event) => { event.stopPropagation(); showAdjacentImage(direction === 'rtl' ? -1 : 1); }}
-                className="absolute end-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#171717] sm:end-6"
+                className="absolute end-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#262626] sm:end-6"
                 aria-label={language === 'en' ? 'Next image' : 'الصورة التالية'}
               >
                 <ChevronRight size={24} />
@@ -761,12 +761,12 @@ export default function ProductDetailsPage() {
         </div>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 p-3 shadow-[0_-10px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#262626]/10 bg-white/95 p-3 shadow-[0_-10px_30px_rgba(38,38,38,0.08)] backdrop-blur-xl lg:hidden">
         <div className="mx-auto grid max-w-xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-          <button type="button" onClick={addToCart} disabled={!isProductAvailable(product)} className="flex min-h-12 items-center justify-center gap-2 bg-[#171717] px-5 text-sm font-black text-white disabled:bg-gray-300">
+          <button type="button" onClick={addToCart} disabled={!isProductAvailable(product)} className="flex min-h-12 items-center justify-center gap-2 bg-[#262626] px-5 text-sm font-black text-white disabled:bg-gray-300">
             <ShoppingCart size={19} /> {isPrintingBundle ? text.choosePackage : text.add}
           </button>
-          <div className="text-end"><span className="block text-[9px] font-bold text-black/40">{text.price}</span><strong className="text-lg font-black text-[#C6A56B]">{unitPrice.toFixed(2)}</strong></div>
+          <div className="text-end"><span className="block text-[9px] font-bold text-[#666666]">{text.price}</span><strong className="text-lg font-black text-[#C6A56B]">{unitPrice.toFixed(2)}</strong></div>
         </div>
       </div>
     </div>

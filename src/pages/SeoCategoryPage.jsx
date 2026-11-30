@@ -185,20 +185,20 @@ export default function SeoCategoryPage({ pageKey }) {
       <PublicHeader cartCount={cartCount} />
 
       <main>
-        <section className="art-shell border-b border-black/10 py-10 sm:py-16">
-          <nav className="mb-7 flex items-center gap-2 text-xs font-bold text-[#171717]/50" aria-label={language === 'en' ? 'Breadcrumb' : 'مسار التنقل'}>
+        <section className="art-shell border-b border-[#262626]/10 py-10 sm:py-16">
+          <nav className="mb-7 flex items-center gap-2 text-xs font-bold text-[#666666]" aria-label={language === 'en' ? 'Breadcrumb' : 'مسار التنقل'}>
             <Link to="/" className="hover:text-[#B96F7D]">{language === 'en' ? 'Home' : 'الرئيسية'}</Link>
             <span>/</span>
-            <span className="text-[#171717]">{text.title}</span>
+            <span className="text-[#262626]">{text.title}</span>
           </nav>
           <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div className="max-w-3xl">
               <p className="mb-3 text-xs font-black text-[#C6A56B]">{text.eyebrow}</p>
               <h1 className="art-page-title">{text.title}</h1>
               <p className="art-body mt-5 max-w-2xl font-medium">{text.description}</p>
-              <p className="art-body mt-3 max-w-2xl text-[#171717]/55">{text.intro}</p>
+              <p className="art-body mt-3 max-w-2xl text-[#666666]">{text.intro}</p>
             </div>
-            <Link to="/print" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#171717] px-6 text-sm font-black text-white">
+            <Link to="/print" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#262626] px-6 text-sm font-black text-white">
               <Printer size={19} /> {language === 'en' ? 'Print your photos now' : 'اطبع صورك الآن'}
             </Link>
           </div>
@@ -210,20 +210,20 @@ export default function SeoCategoryPage({ pageKey }) {
               <p className="text-xs font-black text-[#C6A56B]">{language === 'en' ? 'Available now' : 'المتوفر الآن'}</p>
               <h2 className="art-section-title mt-2">{language === 'en' ? 'Choose your product' : 'اختر منتجك'}</h2>
             </div>
-            <Link to="/store" className="flex items-center gap-2 text-sm font-black text-[#171717]/65 hover:text-[#B96F7D]">
+            <Link to="/store" className="flex items-center gap-2 text-sm font-black text-[#666666] hover:text-[#B96F7D]">
               {language === 'en' ? 'Full store' : 'كل المتجر'} <Arrow size={17} />
             </Link>
           </div>
 
           {loading ? (
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-              {[0, 1, 2, 3].map((item) => <div key={item} className="aspect-[4/5] animate-pulse bg-black/5" />)}
+              {[0, 1, 2, 3].map((item) => <div key={item} className="aspect-[4/5] animate-pulse bg-[#262626]/5" />)}
             </div>
           ) : loadError ? (
             <div className="border-y border-red-100 bg-red-50/40 py-14 text-center">
               <AlertCircle className="mx-auto text-red-400" size={32} />
-              <p className="mt-4 text-sm font-bold text-[#171717]/65">{loadError}</p>
-              <button type="button" onClick={() => window.location.reload()} className="mt-5 inline-flex min-h-11 items-center gap-2 bg-[#171717] px-5 text-sm font-black text-white">
+              <p className="mt-4 text-sm font-bold text-[#666666]">{loadError}</p>
+              <button type="button" onClick={() => window.location.reload()} className="mt-5 inline-flex min-h-11 items-center gap-2 bg-[#262626] px-5 text-sm font-black text-white">
                 <RefreshCw size={16} /> {language === 'en' ? 'Try again' : 'إعادة المحاولة'}
               </button>
             </div>
@@ -247,8 +247,8 @@ export default function SeoCategoryPage({ pageKey }) {
                           decoding="async"
                           className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
                         />
-                      ) : <ImageIcon className="h-full w-full p-16 text-[#171717]/10" />}
-                      <span className={`absolute bottom-2 end-2 px-2 py-1 text-[10px] font-black ${available ? 'bg-white text-[#171717]' : 'bg-red-500 text-white'}`}>
+                      ) : <ImageIcon className="h-full w-full p-16 text-[#666666]/25" />}
+                      <span className={`absolute bottom-2 end-2 px-2 py-1 text-[10px] font-black ${available ? 'bg-white text-[#262626]' : 'bg-red-500 text-white'}`}>
                         {available
                           ? (stock === null ? (language === 'en' ? 'Available' : 'متوفر') : `${language === 'en' ? 'Available' : 'المتوفر'}: ${stock}`)
                           : (language === 'en' ? 'Out of stock' : 'غير متوفر')}
@@ -258,10 +258,10 @@ export default function SeoCategoryPage({ pageKey }) {
                       <h3 className="art-product-title">
                         <Link to={`/store/products/${product.id}`} className="hover:text-[#B96F7D]">{productName}</Link>
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-xs leading-6 text-[#171717]/50">{description}</p>
-                      <div className="mt-auto flex items-end justify-between gap-2 border-t border-black/10 pt-4">
+                      <p className="mt-2 line-clamp-2 text-xs leading-6 text-[#666666]">{description}</p>
+                      <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#262626]/10 pt-4">
                         <strong className="text-lg font-black text-[#B96F7D]">{Number(product.price || 0).toFixed(2)} <small>{language === 'en' ? 'SAR' : 'ر.س'}</small></strong>
-                        <Link to={`/store/products/${product.id}`} className="flex h-11 w-11 items-center justify-center bg-[#171717] text-white" aria-label={productName}>
+                        <Link to={`/store/products/${product.id}`} className="flex h-11 w-11 items-center justify-center bg-[#262626] text-white" aria-label={productName}>
                           <ShoppingBag size={18} />
                         </Link>
                       </div>
@@ -271,18 +271,18 @@ export default function SeoCategoryPage({ pageKey }) {
               })}
             </div>
           ) : (
-            <div className="border-y border-black/10 py-16 text-center">
-              <p className="text-sm font-bold text-[#171717]/55">{language === 'en' ? 'No products are listed in this category yet.' : 'لا توجد منتجات مدرجة في هذا القسم حالياً.'}</p>
-              <Link to="/store" className="mt-5 inline-flex min-h-11 items-center bg-[#171717] px-5 text-sm font-black text-white">
+            <div className="border-y border-[#262626]/10 py-16 text-center">
+              <p className="text-sm font-bold text-[#666666]">{language === 'en' ? 'No products are listed in this category yet.' : 'لا توجد منتجات مدرجة في هذا القسم حالياً.'}</p>
+              <Link to="/store" className="mt-5 inline-flex min-h-11 items-center bg-[#262626] px-5 text-sm font-black text-white">
                 {language === 'en' ? 'Browse the store' : 'تصفح المتجر'}
               </Link>
             </div>
           )}
         </section>
 
-        <nav className="art-shell grid grid-cols-2 gap-2 border-t border-black/10 pt-8 text-sm sm:grid-cols-3 lg:grid-cols-6" aria-label={language === 'en' ? 'Related categories' : 'أقسام ذات صلة'}>
+        <nav className="art-shell grid grid-cols-2 gap-2 border-t border-[#262626]/10 pt-8 text-sm sm:grid-cols-3 lg:grid-cols-6" aria-label={language === 'en' ? 'Related categories' : 'أقسام ذات صلة'}>
           {Object.values(SEO_CATEGORY_PAGES).map((page) => (
-            <Link key={page.path} to={page.path} className="flex min-h-12 items-center border border-black/10 bg-white px-3 font-bold transition-colors hover:border-[#C6A56B]">
+            <Link key={page.path} to={page.path} className="flex min-h-12 items-center border border-[#262626]/10 bg-white px-3 font-bold transition-colors hover:border-[#C6A56B]">
               {page[language]?.title || page.ar.title}
             </Link>
           ))}

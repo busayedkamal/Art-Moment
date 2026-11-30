@@ -133,21 +133,21 @@ export default function WhatsAppSettingsCard() {
     <section className="space-y-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h4 className="flex items-center gap-2 text-sm font-black text-[#171717]">
+          <h4 className="flex items-center gap-2 text-sm font-black text-[#262626]">
             <MessageCircle size={18} className="text-emerald-600" />
             WhatsApp Business Platform - Meta
           </h4>
-          <p className="mt-1 text-[11px] text-[#171717]/55">إشعارات رسمية عبر Meta Cloud API والقوالب المعتمدة.</p>
+          <p className="mt-1 text-[11px] text-[#666666]">إشعارات رسمية عبر Meta Cloud API والقوالب المعتمدة.</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold ${connected ? 'text-emerald-700' : 'text-[#171717]/45'}`}>
-            <span className={`h-2 w-2 rounded-full ${connected ? 'bg-emerald-500' : 'bg-[#171717]/25'}`} />
+          <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold ${connected ? 'text-emerald-700' : 'text-[#666666]'}`}>
+            <span className={`h-2 w-2 rounded-full ${connected ? 'bg-emerald-500' : 'bg-[#262626]/25'}`} />
             {connected ? 'متصل بـ Meta' : 'غير مختبر'}
           </span>
           <button type="button" onClick={() => update('enabled', !settings.enabled)} aria-label="تفعيل إشعارات واتساب">
             {settings.enabled
               ? <ToggleRight size={34} className="text-emerald-600" />
-              : <ToggleLeft size={34} className="text-[#171717]/35" />}
+              : <ToggleLeft size={34} className="text-[#666666]" />}
           </button>
         </div>
       </div>
@@ -157,22 +157,22 @@ export default function WhatsAppSettingsCard() {
       ) : (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="text-[11px] font-bold text-[#171717]/65">
+            <label className="text-[11px] font-bold text-[#666666]">
               Phone Number ID
               <input dir="ltr" value={settings.phoneNumberId} onChange={(event) => update('phoneNumberId', event.target.value)} className="mt-1 w-full border bg-white px-3 py-2 font-mono text-xs outline-none focus:border-emerald-500" placeholder="123456789012345" />
             </label>
-            <label className="text-[11px] font-bold text-[#171717]/65">
+            <label className="text-[11px] font-bold text-[#666666]">
               WhatsApp Business Account ID
               <input dir="ltr" value={settings.wabaId} onChange={(event) => update('wabaId', event.target.value)} className="mt-1 w-full border bg-white px-3 py-2 font-mono text-xs outline-none focus:border-emerald-500" placeholder="WABA ID" />
             </label>
-            <label className="text-[11px] font-bold text-[#171717]/65">
+            <label className="text-[11px] font-bold text-[#666666]">
               إصدار Meta Graph API
               <select dir="ltr" value={settings.apiVersion} onChange={(event) => update('apiVersion', event.target.value)} className="mt-1 w-full border bg-white px-3 py-2 text-xs outline-none focus:border-emerald-500">
                 <option value="v26.0">v26.0</option>
                 <option value="v25.0">v25.0</option>
               </select>
             </label>
-            <label className="text-[11px] font-bold text-[#171717]/65">
+            <label className="text-[11px] font-bold text-[#666666]">
               لغة القالب
               <select value={settings.templateLanguage} onChange={(event) => update('templateLanguage', event.target.value)} className="mt-1 w-full border bg-white px-3 py-2 text-xs outline-none focus:border-emerald-500">
                 <option value="ar">العربية (ar)</option>
@@ -182,12 +182,12 @@ export default function WhatsAppSettingsCard() {
             </label>
           </div>
 
-          <label className="block text-[11px] font-bold text-[#171717]/65">
+          <label className="block text-[11px] font-bold text-[#666666]">
             قالب تحديث حالة الطلب
             <input dir="ltr" value={settings.orderStatusTemplate} onChange={(event) => update('orderStatusTemplate', event.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))} className="mt-1 w-full border bg-white px-3 py-2 font-mono text-xs outline-none focus:border-emerald-500" placeholder="order_status_update" />
           </label>
 
-          <label className="block text-[11px] font-bold text-[#171717]/65">
+          <label className="block text-[11px] font-bold text-[#666666]">
             قالب إرسال إيصال القبض
             <input dir="ltr" value={settings.receiptTemplate} onChange={(event) => update('receiptTemplate', event.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))} className="mt-1 w-full border bg-white px-3 py-2 font-mono text-xs outline-none focus:border-emerald-500" placeholder="receipt_issued" />
           </label>
@@ -209,7 +209,7 @@ export default function WhatsAppSettingsCard() {
           )}
 
           <div className="flex flex-col gap-2 sm:flex-row">
-            <button type="button" onClick={save} disabled={Boolean(action)} className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#171717] px-4 text-xs font-black text-white disabled:opacity-50">
+            <button type="button" onClick={save} disabled={Boolean(action)} className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#262626] px-4 text-xs font-black text-white disabled:opacity-50">
               {action === 'save' ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} حفظ الإعدادات
             </button>
             <button type="button" onClick={testConnection} disabled={Boolean(action)} className="inline-flex min-h-11 items-center justify-center gap-2 border border-emerald-300 bg-white px-4 text-xs font-black text-emerald-700 disabled:opacity-50">

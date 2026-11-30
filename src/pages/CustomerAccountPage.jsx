@@ -87,7 +87,7 @@ function customerToProfile(customer) {
 function Field({ label, icon: Icon, children }) {
   return (
     <label className="block">
-      <span className="mb-2 flex items-center gap-2 text-xs font-black text-[#171717]/55">
+      <span className="mb-2 flex items-center gap-2 text-xs font-black text-[#666666]">
         {Icon && <Icon size={14} className="text-[#C6A56B]" />}
         {label}
       </span>
@@ -269,14 +269,14 @@ export default function CustomerAccountPage() {
 
   if (!session && !loading) {
     return (
-      <div className="art-page min-h-screen font-sans text-[#171717]" dir="rtl">
+      <div className="art-page min-h-screen font-sans text-[#262626]" dir="rtl">
         <header className="art-nav art-nav-scrolled sticky top-0 z-40">
           <div className="art-shell h-16 flex items-center justify-between">
-            <Link to="/store" className="inline-flex items-center gap-2 text-sm font-black text-[#171717]/60 hover:text-[#E8B4BC]">
+            <Link to="/store" className="inline-flex items-center gap-2 text-sm font-black text-[#666666] hover:text-[#E8B4BC]">
               <ArrowRight size={18} /> المتجر
             </Link>
             <img src={logo} alt="لحظة فن" className="h-9 w-auto" />
-            <Link to="/" className="h-10 w-10 rounded-full border border-[#E8B4BC]/20 bg-white flex items-center justify-center text-[#171717]/60">
+            <Link to="/" className="h-10 w-10 rounded-full border border-[#E8B4BC]/20 bg-white flex items-center justify-center text-[#666666]">
               <Home size={17} />
             </Link>
           </div>
@@ -287,12 +287,12 @@ export default function CustomerAccountPage() {
               <ShieldCheck size={28} />
             </div>
             <h1 className="text-2xl font-black mb-3">حساب العميل</h1>
-            <p className="text-sm leading-7 text-[#171717]/60 mb-6">
+            <p className="text-sm leading-7 text-[#666666] mb-6">
               سجلي الدخول أولاً لعرض بياناتك، عناوينك، وتفضيلات التواصل بشكل آمن.
             </p>
             <button
               onClick={() => setIsAuthModalOpen(true)}
-              className="w-full rounded-2xl bg-[#171717] px-6 py-4 text-sm font-black text-white shadow-md hover:bg-[#E8B4BC] transition-colors"
+              className="w-full rounded-2xl bg-[#262626] px-6 py-4 text-sm font-black text-white shadow-md hover:bg-[#E8B4BC] transition-colors"
             >
               تسجيل الدخول
             </button>
@@ -311,14 +311,14 @@ export default function CustomerAccountPage() {
   }
 
   return (
-    <div className="art-page min-h-screen font-sans text-[#171717] pb-20" dir="rtl">
+    <div className="art-page min-h-screen font-sans text-[#262626] pb-20" dir="rtl">
       <header className="art-nav art-nav-scrolled sticky top-0 z-40">
         <div className="art-shell h-16 flex items-center justify-between">
-          <Link to="/store" className="inline-flex items-center gap-2 text-sm font-black text-[#171717]/60 hover:text-[#E8B4BC]">
+          <Link to="/store" className="inline-flex items-center gap-2 text-sm font-black text-[#666666] hover:text-[#E8B4BC]">
             <ArrowRight size={18} /> المتجر
           </Link>
           <img src={logo} alt="لحظة فن" className="h-9 w-auto" />
-          <Link to="/store/orders" className="h-10 w-10 rounded-full border border-[#E8B4BC]/20 bg-white flex items-center justify-center text-[#171717]/60 hover:text-[#E8B4BC]">
+          <Link to="/store/orders" className="h-10 w-10 rounded-full border border-[#E8B4BC]/20 bg-white flex items-center justify-center text-[#666666] hover:text-[#E8B4BC]">
             <ShoppingBag size={17} />
           </Link>
         </div>
@@ -329,7 +329,7 @@ export default function CustomerAccountPage() {
           <div>
             <span className="text-xs font-black text-[#C6A56B]">حساب العميل</span>
             <h1 className="mt-2 text-3xl sm:text-4xl font-black">حسابي</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#171717]/60">
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#666666]">
               بياناتك محفوظة خلف جلسة آمنة، ويمكنك تحديثها بدون كشف جداول العملاء مباشرة للمتصفح.
             </p>
           </div>
@@ -339,13 +339,13 @@ export default function CustomerAccountPage() {
             </div>
             <div className="min-w-0">
               <p className="text-lg font-black truncate">{profile.name || session?.name || 'عميل لحظة فن'}</p>
-              <p className="text-xs font-mono text-[#171717]/55 truncate" dir="ltr">{profile.phone || session?.phone}</p>
+              <p className="text-xs font-mono text-[#666666] truncate" dir="ltr">{profile.phone || session?.phone}</p>
             </div>
           </div>
         </section>
 
         {loading ? (
-          <div className="rounded-[2rem] bg-white border border-[#E8B4BC]/15 p-10 flex items-center justify-center gap-3 text-[#171717]/60">
+          <div className="rounded-[2rem] bg-white border border-[#E8B4BC]/15 p-10 flex items-center justify-center gap-3 text-[#666666]">
             <Loader2 size={20} className="animate-spin text-[#E8B4BC]" />
             جاري تحميل بيانات الحساب...
           </div>
@@ -358,7 +358,7 @@ export default function CustomerAccountPage() {
                     <h2 className="text-xl font-black flex items-center gap-2">
                       <User size={20} className="text-[#C6A56B]" /> بيانات الحساب
                     </h2>
-                    <p className="mt-1 text-xs text-[#171717]/55">تستخدم في الطلبات، الدعم، والفواتير.</p>
+                    <p className="mt-1 text-xs text-[#666666]">تستخدم في الطلبات، الدعم، والفواتير.</p>
                   </div>
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-black text-emerald-600 border border-emerald-100">
                     <CheckCircle size={13} /> جلسة آمنة
@@ -402,7 +402,7 @@ export default function CustomerAccountPage() {
                     <h2 className="text-xl font-black flex items-center gap-2">
                       <Bell size={20} className="text-[#C6A56B]" /> تفضيلات التواصل
                     </h2>
-                    <p className="mt-1 text-xs text-[#171717]/55">العروض التسويقية ترسل فقط عند الموافقة.</p>
+                    <p className="mt-1 text-xs text-[#666666]">العروض التسويقية ترسل فقط عند الموافقة.</p>
                   </div>
                 </div>
 
@@ -421,7 +421,7 @@ export default function CustomerAccountPage() {
                   <label className="rounded-2xl border border-[#E8B4BC]/15 bg-[#FAF9F7] p-4 flex items-center justify-between gap-4">
                     <div>
                       <p className="font-black text-sm">استقبال العروض</p>
-                      <p className="mt-1 text-xs text-[#171717]/55">يمكن إلغاء الاشتراك في أي وقت.</p>
+                      <p className="mt-1 text-xs text-[#666666]">يمكن إلغاء الاشتراك في أي وقت.</p>
                     </div>
                     <input
                       type="checkbox"
@@ -439,7 +439,7 @@ export default function CustomerAccountPage() {
                     <h2 className="text-xl font-black flex items-center gap-2">
                       <MapPin size={20} className="text-[#C6A56B]" /> العناوين المحفوظة
                     </h2>
-                    <p className="mt-1 text-xs text-[#171717]/55">تسرّع تعبئة بيانات التوصيل في الطلبات القادمة.</p>
+                    <p className="mt-1 text-xs text-[#666666]">تسرّع تعبئة بيانات التوصيل في الطلبات القادمة.</p>
                   </div>
                   <button
                     type="button"
@@ -451,7 +451,7 @@ export default function CustomerAccountPage() {
                 </div>
 
                 {profile.savedAddresses.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-[#E8B4BC]/25 bg-[#FAF9F7]/70 p-6 text-center text-sm font-bold text-[#171717]/50">
+                  <div className="rounded-2xl border border-dashed border-[#E8B4BC]/25 bg-[#FAF9F7]/70 p-6 text-center text-sm font-bold text-[#666666]">
                     لا توجد عناوين محفوظة بعد.
                   </div>
                 ) : (
@@ -500,7 +500,7 @@ export default function CustomerAccountPage() {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="mt-5 w-full rounded-2xl bg-[#171717] px-5 py-4 text-sm font-black text-white shadow-md hover:bg-[#E8B4BC] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
+                  className="mt-5 w-full rounded-2xl bg-[#262626] px-5 py-4 text-sm font-black text-white shadow-md hover:bg-[#E8B4BC] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
                 >
                   {savingProfile ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                   حفظ التغييرات
@@ -510,7 +510,7 @@ export default function CustomerAccountPage() {
 
             <aside className="space-y-6">
               <section className="rounded-[2rem] bg-white border border-[#C6A56B]/25 p-5 sm:p-6 shadow-sm overflow-hidden relative">
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-[#E8B4BC] via-[#C6A56B] to-[#171717]" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-[#E8B4BC] via-[#C6A56B] to-[#262626]" />
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-xs font-black text-[#C6A56B]">مكافآت لحظة فن</p>
@@ -524,27 +524,27 @@ export default function CustomerAccountPage() {
                 <div className="mt-5 rounded-2xl bg-[#FAF9F7] p-4">
                   <div className="flex items-end justify-between gap-3">
                     <div>
-                      <p className="text-3xl font-black text-[#171717]" dir="ltr">
+                      <p className="text-3xl font-black text-[#262626]" dir="ltr">
                         {Number(rewards?.points || 0).toLocaleString()}
                       </p>
-                      <p className="mt-1 text-xs font-bold text-[#171717]/55">نقطة متاحة</p>
+                      <p className="mt-1 text-xs font-bold text-[#666666]">نقطة متاحة</p>
                     </div>
                     <div className="text-left">
                       <p className="text-lg font-black text-[#B97882]" dir="ltr">
                         {Number(rewards?.valueSar || 0).toFixed(2)} ر.س
                       </p>
-                      <p className="text-[10px] text-[#171717]/45">القيمة الحالية</p>
+                      <p className="text-[10px] text-[#666666]">القيمة الحالية</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
                   <div className="rounded-xl border border-[#E8B4BC]/15 p-3">
-                    <p className="text-[#171717]/50">بدء الاستبدال</p>
+                    <p className="text-[#666666]">بدء الاستبدال</p>
                     <p className="mt-1 font-black">{Number(rewards?.minimumRedemptionPoints || 500).toLocaleString()} نقطة</p>
                   </div>
                   <div className="rounded-xl border border-[#E8B4BC]/15 p-3">
-                    <p className="text-[#171717]/50">صلاحية النقاط</p>
+                    <p className="text-[#666666]">صلاحية النقاط</p>
                     <p className="mt-1 font-black">{Number(rewards?.expiryMonths || 4)} أشهر</p>
                   </div>
                 </div>
@@ -602,7 +602,7 @@ export default function CustomerAccountPage() {
                 <button
                   type="submit"
                   disabled={changingPassword}
-                  className="mt-5 w-full rounded-2xl bg-[#C6A56B] px-5 py-4 text-sm font-black text-white shadow-md hover:bg-[#171717] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
+                  className="mt-5 w-full rounded-2xl bg-[#C6A56B] px-5 py-4 text-sm font-black text-white shadow-md hover:bg-[#404040] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
                 >
                   {changingPassword ? <Loader2 size={18} className="animate-spin" /> : <Lock size={18} />}
                   تغيير كلمة المرور
@@ -613,7 +613,7 @@ export default function CustomerAccountPage() {
                 <h2 className="text-xl font-black flex items-center gap-2 mb-3 text-red-500">
                   <X size={20} /> حذف البيانات
                 </h2>
-                <p className="text-sm leading-7 text-[#171717]/60">
+                <p className="text-sm leading-7 text-[#666666]">
                   عند طلب حذف البيانات سيتم إرسال الطلب للإدارة للمراجعة قبل تنفيذ أي إجراء نهائي على الحساب والطلبات.
                 </p>
                 {profile.dataDeletionRequestedAt ? (

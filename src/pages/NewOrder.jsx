@@ -585,7 +585,7 @@ export default function NewOrder() {
             الأسعار: <span className="bg-slate-100 px-2 rounded">A4 = {settings.a4_price}</span>
             <span className="bg-slate-100 px-2 rounded">A5 = {Number(settings.a5_price) > 0 ? settings.a5_price : 'غير محدد'}</span>
             {isDynamicApplied ?
-              <span className="bg-[#E8B4BC]/15 text-[#171717] px-2 rounded font-bold flex items-center gap-1"><Sparkles size={12} /> 4×6 = {active4x6Price}</span> :
+              <span className="bg-[#E8B4BC]/15 text-[#262626] px-2 rounded font-bold flex items-center gap-1"><Sparkles size={12} /> 4×6 = {active4x6Price}</span> :
               <span className="bg-slate-100 px-2 rounded">4×6 = {settings.photo_4x6_price}</span>
             }
           </p>
@@ -736,7 +736,7 @@ export default function NewOrder() {
                           }}
                           className="flex w-full items-center justify-between gap-3 border-b border-[#C6A56B]/10 px-4 py-3 text-right transition-colors last:border-0 hover:bg-[#C6A56B]/10"
                         >
-                          <span className="min-w-0 truncate text-xs font-black text-[#171717]">
+                          <span className="min-w-0 truncate text-xs font-black text-[#262626]">
                             {owner.name}
                           </span>
                           <span className="shrink-0 rounded-lg bg-[#C6A56B]/10 px-2.5 py-1 font-mono text-sm font-black tracking-wider text-[#9E7D35]" dir="ltr">
@@ -765,12 +765,12 @@ export default function NewOrder() {
               )}
             </div>
             {checkingFriendship && /^05\d{8}$/.test(normalizePhone(phoneWatcher)) && (
-              <p className="mt-3 flex items-center gap-2 text-[11px] text-[#171717]/45">
+              <p className="mt-3 flex items-center gap-2 text-[11px] text-[#666666]">
                 <Loader2 size={12} className="animate-spin" /> جارٍ التحقق من أهلية كود الصداقة...
               </p>
             )}
             {!checkingFriendship && friendshipEligibility?.reason === 'existing_customer' && (
-              <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#C6A56B]/20 bg-[#C6A56B]/5 px-3 py-2.5 text-[11px] font-bold text-[#171717]/70">
+              <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#C6A56B]/20 bg-[#C6A56B]/5 px-3 py-2.5 text-[11px] font-bold text-[#666666]">
                 <Info size={14} className="mt-0.5 shrink-0 text-[#C6A56B]" />
                 <span>
                   هذا الرقم مسجل سابقاً في بيانات العملاء، لذلك لا يظهر حقل كود الصداقة. المكافأة متاحة للعميل الجديد فقط.
@@ -779,7 +779,7 @@ export default function NewOrder() {
             )}
             {!checkingFriendship && friendshipEligibility && !friendshipEligibility.eligible
               && friendshipEligibility.reason !== 'existing_customer' && (
-              <div className="mt-3 flex items-start gap-2 rounded-xl border border-slate-200 bg-[#FAF9F7] px-3 py-2.5 text-[11px] font-bold text-[#171717]/65">
+              <div className="mt-3 flex items-start gap-2 rounded-xl border border-slate-200 bg-[#FAF9F7] px-3 py-2.5 text-[11px] font-bold text-[#666666]">
                 <Info size={14} className="mt-0.5 shrink-0 text-slate-400" />
                 <span>كود الصداقة غير متاح لهذا الرقم وفق شروط البرنامج.</span>
               </div>
@@ -797,26 +797,26 @@ export default function NewOrder() {
             <h3 className="font-bold text-slate-800 mb-6 flex items-center gap-2"><Tag className="text-[#E8B4BC]" /> تفاصيل الصور</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
               <div className="space-y-2">
-                <label className="text-sm font-bold text-[#171717] block text-center flex items-center justify-center gap-2">
+                <label className="text-sm font-bold text-[#262626] block text-center flex items-center justify-center gap-2">
                   عدد 4×6 {isDynamicApplied && <Sparkles size={14} className="text-amber-400 animate-pulse" />}
                 </label>
                 <input type="number" min="0" {...register('photo4x6Qty')}
-                  className={`w-full bg-white border-2 rounded-2xl px-2 py-4 text-center font-black text-3xl shadow-sm outline-none focus:ring-4 placeholder-[#E8B4BC]/30 ${isDynamicApplied ? 'border-[#C6A56B] text-[#C6A56B] focus:ring-[#C6A56B]/20' : 'border-[#E8B4BC] text-[#171717] focus:ring-[#E8B4BC]/20'}`}
+                  className={`w-full bg-white border-2 rounded-2xl px-2 py-4 text-center font-black text-3xl shadow-sm outline-none focus:ring-4 placeholder-[#E8B4BC]/30 ${isDynamicApplied ? 'border-[#C6A56B] text-[#C6A56B] focus:ring-[#C6A56B]/20' : 'border-[#E8B4BC] text-[#262626] focus:ring-[#E8B4BC]/20'}`}
                   placeholder="0" />
                 <div className="text-center text-[10px] text-slate-400 font-medium mt-1">مخزون: {inventory.find(i => i.item_name === 'ورق 4x6')?.quantity || '-'}</div>
               </div>
               <div className="space-y-2">
-                <label htmlFor="a5Qty" className="text-sm font-bold text-[#171717] block text-center">عدد A5</label>
+                <label htmlFor="a5Qty" className="text-sm font-bold text-[#262626] block text-center">عدد A5</label>
                 <input id="a5Qty" type="number" min="0" step="1" {...register('a5Qty', {
                   validate: value => !value || (Number.isInteger(Number(value)) && Number(value) >= 0) || 'أدخل عدداً صحيحاً غير سالب',
                 })}
-                  className="w-full bg-white border-2 border-[#171717]/25 rounded-2xl px-2 py-4 text-center font-black text-3xl text-[#171717] shadow-sm outline-none focus:ring-4 focus:ring-[#C6A56B]/20"
+                  className="w-full bg-white border-2 border-[#262626]/25 rounded-2xl px-2 py-4 text-center font-black text-3xl text-[#262626] shadow-sm outline-none focus:ring-4 focus:ring-[#C6A56B]/20"
                   placeholder="0" />
                 {errors.a5Qty && <p className="text-xs text-red-600">{errors.a5Qty.message}</p>}
                 <div className="text-center text-[10px] text-slate-400 font-medium mt-1">مخزون: {inventory.find(i => i.item_name === 'ورق A5')?.quantity ?? '-'}</div>
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-bold text-[#171717] block text-center">عدد A4</label>
+                <label className="text-sm font-bold text-[#262626] block text-center">عدد A4</label>
                 <input type="number" min="0" {...register('a4Qty')}
                   className="w-full bg-white border-2 border-[#C6A56B] rounded-2xl px-2 py-4 text-center font-black text-3xl text-[#C6A56B] shadow-sm outline-none focus:ring-4 focus:ring-[#C6A56B]/20 placeholder-[#C6A56B]/40"
                   placeholder="0" />
@@ -826,7 +826,7 @@ export default function NewOrder() {
             <div className="space-y-2">
               <label className="text-sm font-bold text-[#C6A56B]">ملاحظات إضافية</label>
               <textarea {...register('notes')} rows="4"
-                className="w-full bg-[#FAF9F7] border-2 border-[#C6A56B]/30 rounded-2xl px-4 py-3 text-sm text-[#171717] placeholder-[#171717]/40 focus:bg-white focus:border-[#C6A56B] focus:ring-4 focus:ring-[#C6A56B]/20 outline-none resize-none transition-all"
+                className="w-full bg-[#FAF9F7] border-2 border-[#C6A56B]/30 rounded-2xl px-4 py-3 text-sm text-[#262626] placeholder-[#262626]/40 focus:bg-white focus:border-[#C6A56B] focus:ring-4 focus:ring-[#C6A56B]/20 outline-none resize-none transition-all"
                 placeholder="اكتب ملاحظاتك هنا..." />
             </div>
           </div>
@@ -834,18 +834,18 @@ export default function NewOrder() {
 
         {/* ملخص الدفع */}
         <div className="xl:col-span-4 space-y-4 min-w-0">
-          <div className="bg-white text-[#171717] rounded-2xl p-6 shadow-lg border border-[#E8B4BC]/20 sticky top-6">
+          <div className="bg-white text-[#262626] rounded-2xl p-6 shadow-lg border border-[#E8B4BC]/20 sticky top-6">
             <h3 className="text-lg font-bold mb-4">ملخص الدفع</h3>
 
             <div className="space-y-3 text-sm">
-              <div className="flex justify-between text-[#171717]/80">
+              <div className="flex justify-between text-[#666666]">
                 <span>صور (A4 + A5 + 4x6)</span>
                 <span>{subtotal.toFixed(2)}</span>
               </div>
 
-              <div className="flex justify-between items-center text-[#171717]/80 pt-2">
+              <div className="flex justify-between items-center text-[#666666] pt-2">
                 <span>تكاليف إضافية</span>
-                <input type="number" min="0" {...register('deliveryFee')} className="w-20 bg-white border border-[#E8B4BC]/30 rounded-lg px-2 py-1 text-right text-[#171717] focus:border-[#E8B4BC] outline-none" />
+                <input type="number" min="0" {...register('deliveryFee')} className="w-20 bg-white border border-[#E8B4BC]/30 rounded-lg px-2 py-1 text-right text-[#262626] focus:border-[#E8B4BC] outline-none" />
               </div>
 
               <div className="flex justify-between items-center text-red-600 pt-2">
@@ -856,13 +856,13 @@ export default function NewOrder() {
               {/* كوبون */}
               <div className="py-2 border-y border-[#E8B4BC]/20 my-2">
                 <div className="flex gap-2 items-center mb-2">
-                  <Tag size={14} className="text-[#E8B4BC]" /> <span className="text-xs text-[#171717]/60">كود خصم</span>
+                  <Tag size={14} className="text-[#E8B4BC]" /> <span className="text-xs text-[#666666]">كود خصم</span>
                 </div>
                 <div className="flex gap-2">
                   <select
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value)}
-                    className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-lg px-3 py-1.5 text-[#171717] text-sm outline-none focus:border-[#E8B4BC] appearance-none"
+                    className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-lg px-3 py-1.5 text-[#262626] text-sm outline-none focus:border-[#E8B4BC] appearance-none"
                   >
                     <option value="">اختر كود الخصم...</option>
                     {activeCoupons.map((coupon) => (
@@ -970,7 +970,7 @@ export default function NewOrder() {
                 </div>
               )}
 
-              <div className="pt-2 border-t border-[#E8B4BC]/20 flex justify-between text-lg font-bold text-[#171717]">
+              <div className="pt-2 border-t border-[#E8B4BC]/20 flex justify-between text-lg font-bold text-[#262626]">
                 <span>قيمة الطلب بعد الخصومات</span><span>{total.toFixed(2)} <RiyalSign /></span>
               </div>
               {pointsDiscountValue > 0 && (
@@ -982,13 +982,13 @@ export default function NewOrder() {
             </div>
 
             <div className="mt-6 pt-4 border-t border-[#E8B4BC]/20">
-              <label className="block text-xs text-[#171717]/60 mb-1">العربون المدفوع</label>
+              <label className="block text-xs text-[#666666] mb-1">العربون المدفوع</label>
               <input type="number" min="0" {...register('deposit')}
-                className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-2.5 text-[#171717] focus:border-[#E8B4BC] font-bold text-lg outline-none" />
+                className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-2.5 text-[#262626] focus:border-[#E8B4BC] font-bold text-lg outline-none" />
             </div>
 
             <div className="mt-4 flex justify-between items-center bg-[#FAF9F7] border border-[#E8B4BC]/20 rounded-xl p-3">
-              <span className="text-sm text-[#171717]/60">المتبقي</span>
+              <span className="text-sm text-[#666666]">المتبقي</span>
               <span className={`text-xl font-bold ${remaining > 0 ? 'text-red-500' : 'text-[#C6A56B]'}`}>{remaining.toFixed(2)}</span>
             </div>
 
@@ -1000,7 +1000,7 @@ export default function NewOrder() {
         </div>
       </form>
 
-      <style>{`.input-field { @apply w-full rounded-xl border border-[#E8B4BC]/30 px-4 py-2.5 text-sm text-[#171717] bg-[#FAF9F7] focus:ring-2 focus:ring-[#E8B4BC]/40 outline-none; }`}</style>
+      <style>{`.input-field { @apply w-full rounded-xl border border-[#E8B4BC]/30 px-4 py-2.5 text-sm text-[#262626] bg-[#FAF9F7] focus:ring-2 focus:ring-[#E8B4BC]/40 outline-none; }`}</style>
     </div>
   );
 }

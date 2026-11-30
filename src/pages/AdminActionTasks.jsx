@@ -81,7 +81,7 @@ const PRIORITY_META = {
   },
   low: {
     label: 'متابعة',
-    tone: 'bg-[#FAF9F7] text-[#171717]/65 border-[#E8B4BC]/15',
+    tone: 'bg-[#FAF9F7] text-[#666666] border-[#E8B4BC]/15',
     rank: 1,
   },
 };
@@ -96,7 +96,7 @@ const ACTION_ICON_MAP = {
 
 function StatCard({ label, value, icon: Icon, tone = 'neutral' }) {
   const tones = {
-    neutral: 'bg-white border-[#E8B4BC]/15 text-[#171717]',
+    neutral: 'bg-white border-[#E8B4BC]/15 text-[#262626]',
     red: 'bg-red-50 border-red-100 text-red-600',
     gold: 'bg-[#C6A56B]/10 border-[#C6A56B]/20 text-[#C6A56B]',
     green: 'bg-emerald-50 border-emerald-100 text-emerald-700',
@@ -148,13 +148,13 @@ function TaskCard({ task, onRetryNotification, retryingTaskId }) {
                 </span>
               )}
             </div>
-            <h2 className="text-base font-black text-[#171717] truncate">{task.title}</h2>
-            <p className="text-sm font-bold text-[#171717]/55 mt-1 leading-6">{task.description}</p>
+            <h2 className="text-base font-black text-[#262626] truncate">{task.title}</h2>
+            <p className="text-sm font-bold text-[#666666] mt-1 leading-6">{task.description}</p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
               {task.meta.map((item) => (
                 <div key={`${task.id}-${item.label}`} className="rounded-2xl bg-[#FAF9F7] border border-[#E8B4BC]/10 px-3 py-2">
-                  <p className="text-[10px] font-black text-[#171717]/40">{item.label}</p>
-                  <p className="text-xs font-black text-[#171717] mt-1 truncate">{item.value}</p>
+                  <p className="text-[10px] font-black text-[#666666]">{item.label}</p>
+                  <p className="text-xs font-black text-[#262626] mt-1 truncate">{item.value}</p>
                 </div>
               ))}
             </div>
@@ -175,7 +175,7 @@ function TaskCard({ task, onRetryNotification, retryingTaskId }) {
           )}
           <Link
             to={task.href}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#171717] px-4 py-3 text-sm font-black text-white shadow-sm hover:bg-[#C6A56B] transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#262626] px-4 py-3 text-sm font-black text-white shadow-sm hover:bg-[#C6A56B] transition-colors"
           >
             {task.actionLabel || 'فتح المعالجة'} <ActionIcon size={15} />
           </Link>
@@ -317,8 +317,8 @@ export default function AdminActionTasks() {
           <div className="inline-flex items-center gap-2 rounded-full bg-red-50 px-3 py-1 text-xs font-black text-red-600 mb-3">
             <ClipboardList size={14} /> مركز التشغيل
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#171717]">مهام تحتاج إجراء</h1>
-          <p className="text-sm text-[#171717]/55 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#262626]">مهام تحتاج إجراء</h1>
+          <p className="text-sm text-[#666666] mt-1">
             مكان واحد لمتابعة الدفع، الاسترجاع، الشحن، الإشعارات الفاشلة، ومخزون المتجر.
           </p>
         </div>
@@ -326,7 +326,7 @@ export default function AdminActionTasks() {
           type="button"
           onClick={fetchTasks}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white border border-[#E8B4BC]/20 px-4 py-3 text-sm font-black text-[#171717] shadow-sm hover:border-[#E8B4BC]/50 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white border border-[#E8B4BC]/20 px-4 py-3 text-sm font-black text-[#262626] shadow-sm hover:border-[#E8B4BC]/50 disabled:opacity-50"
         >
           <RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> تحديث
         </button>
@@ -342,7 +342,7 @@ export default function AdminActionTasks() {
       <div className="rounded-3xl bg-white border border-[#E8B4BC]/15 p-4 shadow-sm">
         <div className="grid gap-3 xl:grid-cols-[1fr_auto]">
           <label className="relative block">
-            <Search size={17} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#171717]/35" />
+            <Search size={17} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#666666]" />
             <input
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
@@ -359,8 +359,8 @@ export default function AdminActionTasks() {
                 onClick={() => setActiveFilter(filter.value)}
                 className={`shrink-0 rounded-2xl px-4 py-3 text-xs font-black border transition-colors ${
                   activeFilter === filter.value
-                    ? 'bg-[#171717] text-white border-[#171717]'
-                    : 'bg-[#FAF9F7] text-[#171717]/65 border-[#E8B4BC]/10 hover:border-[#E8B4BC]/40'
+                    ? 'bg-[#262626] text-white border-[#262626]'
+                    : 'bg-[#FAF9F7] text-[#666666] border-[#E8B4BC]/10 hover:border-[#E8B4BC]/40'
                 }`}
               >
                 {filter.label}
@@ -377,8 +377,8 @@ export default function AdminActionTasks() {
       ) : filteredTasks.length === 0 ? (
         <div className="rounded-3xl bg-white border border-[#E8B4BC]/15 p-10 text-center">
           <AlertTriangle size={38} className="mx-auto text-emerald-400/60 mb-3" />
-          <p className="font-black text-[#171717]">لا توجد مهام مطابقة الآن</p>
-          <p className="text-sm text-[#171717]/45 mt-1">
+          <p className="font-black text-[#262626]">لا توجد مهام مطابقة الآن</p>
+          <p className="text-sm text-[#666666] mt-1">
             الوضع هادئ. جرّب تغيير الفلتر أو تحديث اللوحة بعد قليل.
           </p>
         </div>

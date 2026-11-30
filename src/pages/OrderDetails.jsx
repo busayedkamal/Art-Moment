@@ -1105,7 +1105,7 @@ export default function OrderDetails() {
           <style>
             @page { size: 100mm 150mm; margin: 7mm; }
             * { box-sizing: border-box; }
-            body { margin: 0; color: #171717; font-family: Tajawal, Arial, sans-serif; }
+            body { margin: 0; color: #262626; font-family: Tajawal, Arial, sans-serif; }
             .label { min-height: 136mm; border: 2px solid #E8B4BC; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
             .brand { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E9D7D9; padding-bottom: 12px; }
             .brand img { width: 54px; height: 54px; object-fit: contain; }
@@ -1198,7 +1198,7 @@ export default function OrderDetails() {
           clone.style.width = '556px';
           clone.style.padding = '28px 32px';
           clone.style.backgroundColor = '#ffffff';
-          clone.style.color = '#000000';
+          clone.style.color = '#262626';
         },
       });
 
@@ -1274,7 +1274,7 @@ export default function OrderDetails() {
 
   return (
     <>
-      <div className="text-[#171717]">
+      <div className="text-[#262626]">
         <div className="w-full pb-20 space-y-6 print:hidden">
 
           {/* Header */}
@@ -1284,7 +1284,7 @@ export default function OrderDetails() {
               <div className="min-w-0">
                 {/* اسم العميل */}
                 <div className="flex items-center gap-2 mb-0.5">
-                  <h1 className="text-base sm:text-lg font-black text-[#171717] truncate leading-tight">
+                  <h1 className="text-base sm:text-lg font-black text-[#262626] truncate leading-tight">
                     {order.customer_name || 'عميل'}
                   </h1>
                   {order.status && (
@@ -1302,19 +1302,19 @@ export default function OrderDetails() {
                   )}
                 </div>
                 {/* رقم الطلب */}
-                <p className="text-[10px] sm:text-xs text-[#171717]/45 font-mono tracking-wide">
+                <p className="text-[10px] sm:text-xs text-[#666666] font-mono tracking-wide">
                   # {order.id.slice(0, 8)}
                 </p>
               </div>
             </div>
             <div className="flex gap-1.5 shrink-0">
-              <button onClick={handlePrintLabel} className="bg-[#E8B4BC]/10 text-[#171717] px-2 sm:px-4 py-2 rounded-xl font-bold hover:bg-[#E8B4BC]/15 flex items-center gap-1.5 transition-colors text-sm">
+              <button onClick={handlePrintLabel} className="bg-[#E8B4BC]/10 text-[#262626] px-2 sm:px-4 py-2 rounded-xl font-bold hover:bg-[#E8B4BC]/15 flex items-center gap-1.5 transition-colors text-sm">
                 <StickyNote size={16} /> <span className="hidden sm:inline">ملصق</span>
               </button>
               <button onClick={handleExportPDF} className="btn-secondary flex items-center gap-1.5 px-2 sm:px-4 text-sm">
                 <Download size={16} /> <span className="hidden sm:inline">PDF</span>
               </button>
-              <button onClick={handlePrint} title="طباعة مباشرة" className="bg-[#E8B4BC]/10 text-[#171717] px-2.5 py-2 rounded-xl hover:bg-[#E8B4BC]/20 transition-colors">
+              <button onClick={handlePrint} title="طباعة مباشرة" className="bg-[#E8B4BC]/10 text-[#262626] px-2.5 py-2 rounded-xl hover:bg-[#E8B4BC]/20 transition-colors">
                 <Printer size={16} />
               </button>
               <button onClick={handleDelete} className="p-2.5 bg-red-50 text-red-600 rounded-xl hover:bg-red-100"><Trash2 size={17} /></button>
@@ -1325,7 +1325,7 @@ export default function OrderDetails() {
           <div className="bg-white p-6 rounded-2xl border border-[#E8B4BC]/25 shadow-sm">
             {/* الحالة الحالية */}
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-bold text-sm text-[#171717]/55 flex items-center gap-2">
+              <h3 className="font-bold text-sm text-[#666666] flex items-center gap-2">
                 <AlertCircle size={16} className="text-[#E8B4BC]" /> حالة الطلب
               </h3>
               {(() => {
@@ -1342,7 +1342,7 @@ export default function OrderDetails() {
             {/* أزرار الانتقال المسموحة */}
             {(VALID_TRANSITIONS[order.status] || []).length > 0 && (
               <div className="mb-5">
-                <p className="text-[11px] text-[#171717]/40 mb-3 font-medium">الانتقال إلى:</p>
+                <p className="text-[11px] text-[#666666] mb-3 font-medium">الانتقال إلى:</p>
                 <div className="flex flex-wrap gap-2">
                   {(VALID_TRANSITIONS[order.status] || []).map(nextStatus => {
                     const cfg = STATUS_CONFIG[nextStatus] || { label: nextStatus, btnClass: 'bg-gray-500 text-white' };
@@ -1367,8 +1367,8 @@ export default function OrderDetails() {
                     <div className="mt-4 rounded-xl border border-[#C6A56B]/35 bg-[#FAF9F7] p-4">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
-                          <p className="text-xs font-bold text-[#171717]">تأكيد تغيير حالة الطلب</p>
-                          <p className="mt-1 text-xs text-[#171717]/60">
+                          <p className="text-xs font-bold text-[#262626]">تأكيد تغيير حالة الطلب</p>
+                          <p className="mt-1 text-xs text-[#666666]">
                             من <span className="font-bold">{currentConfig.label}</span> إلى <span className="font-bold text-[#C6A56B]">{nextConfig.label}</span>
                           </p>
                         </div>
@@ -1377,7 +1377,7 @@ export default function OrderDetails() {
                             type="button"
                             onClick={() => setPendingStatus(null)}
                             disabled={isUpdatingStatus}
-                            className="min-h-10 rounded-lg border border-[#E8B4BC]/30 bg-white px-4 text-xs font-bold text-[#171717] disabled:opacity-50"
+                            className="min-h-10 rounded-lg border border-[#E8B4BC]/30 bg-white px-4 text-xs font-bold text-[#262626] disabled:opacity-50"
                           >
                             إلغاء
                           </button>
@@ -1385,7 +1385,7 @@ export default function OrderDetails() {
                             type="button"
                             onClick={() => handleStatusChange(pendingStatus)}
                             disabled={isUpdatingStatus}
-                            className="flex min-h-10 items-center gap-2 rounded-lg bg-[#171717] px-4 text-xs font-bold text-white transition-colors hover:bg-[#C6A56B] disabled:cursor-not-allowed disabled:opacity-60"
+                            className="flex min-h-10 items-center gap-2 rounded-lg bg-[#262626] px-4 text-xs font-bold text-white transition-colors hover:bg-[#C6A56B] disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {isUpdatingStatus ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle size={15} />}
                             {isUpdatingStatus ? 'جاري الحفظ' : 'تأكيد التغيير'}
@@ -1401,7 +1401,7 @@ export default function OrderDetails() {
             {/* سجل التدقيق */}
             {statusHistory.length > 0 && (
               <div className="pt-4 border-t border-[#E8B4BC]/15">
-                <p className="text-[11px] font-bold text-[#171717]/40 mb-3">سجل التغييرات</p>
+                <p className="text-[11px] font-bold text-[#666666] mb-3">سجل التغييرات</p>
                 <div className="space-y-2 max-h-44 overflow-y-auto custom-scrollbar">
                   {statusHistory.map((entry, idx) => {
                     const newCfg = STATUS_CONFIG[entry.new_status] || { label: entry.new_status, textClass: 'text-gray-600' };
@@ -1410,9 +1410,9 @@ export default function OrderDetails() {
                       <div key={entry.id || idx} className="flex items-center gap-2 text-xs">
                         <div className="w-1.5 h-1.5 rounded-full bg-[#E8B4BC] shrink-0" />
                         <span className={`font-bold ${newCfg.textClass}`}>{newCfg.label}</span>
-                        <span className="text-[#171717]/30 text-[10px]">←</span>
+                        <span className="text-[#666666]/70 text-[10px]">←</span>
                         <span className={`${oldCfg.textClass} opacity-60 text-[11px]`}>{oldCfg.label}</span>
-                        <span className="text-[#171717]/35 mr-auto font-mono text-[10px] shrink-0">
+                        <span className="text-[#666666] mr-auto font-mono text-[10px] shrink-0">
                           {new Date(entry.created_at).toLocaleDateString('en-GB')}{' '}
                           {new Date(entry.created_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
                         </span>
@@ -1440,25 +1440,25 @@ export default function OrderDetails() {
 
               <div className="space-y-4 text-sm">
                 <div>
-                  <span className="text-[#171717]/70 text-xs block mb-1">الاسم</span>
-                  <div className="font-bold text-[#171717] text-lg">{order.customer_name}</div>
+                  <span className="text-[#666666] text-xs block mb-1">الاسم</span>
+                  <div className="font-bold text-[#262626] text-lg">{order.customer_name}</div>
                 </div>
 
                 <div>
-                  <span className="text-[#171717]/70 text-xs">الجوال</span>
+                  <span className="text-[#666666] text-xs">الجوال</span>
                   <div className="font-mono dir-ltr text-right">{order.phone}</div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => navigate(`/app/customers/${encodeURIComponent(order.customer_id || normalizePhone(order.phone).replace(/^0/, ''))}`)}
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[#C6A56B] hover:text-[#171717]"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-[#C6A56B] hover:text-[#404040]"
                 >
                   <Pencil size={13} /> تعديل الاسم والجوال من ملف العميل
                 </button>
 
                 <div>
-                  <span className="text-[#171717]/70 text-xs">تاريخ الطلب</span>
+                  <span className="text-[#666666] text-xs">تاريخ الطلب</span>
                   {isEditingCustomer ? (
                     <input
                       type="date"
@@ -1467,7 +1467,7 @@ export default function OrderDetails() {
                       className="w-full border rounded px-2 py-1"
                     />
                   ) : (
-                    <div className="font-mono text-[#171717]">
+                    <div className="font-mono text-[#262626]">
                       {order.created_at ? new Date(order.created_at).toLocaleDateString('en-GB') : '-'}
                     </div>
                   )}
@@ -1518,7 +1518,7 @@ export default function OrderDetails() {
 
               <div className="grid grid-cols-3 gap-3 mb-4">
                 <div className="bg-[#FAF9F7] p-2 rounded text-center">
-                  <span className="text-xs block text-[#171717]/55">4x6</span>
+                  <span className="text-xs block text-[#666666]">4x6</span>
                   {isEditingProduction ? (
                     <input
                       type="number"
@@ -1532,7 +1532,7 @@ export default function OrderDetails() {
                 </div>
 
                 <div className="bg-[#FAF9F7] p-2 rounded text-center">
-                  <label htmlFor="productionA5" className="text-xs block text-[#171717]/55">A5</label>
+                  <label htmlFor="productionA5" className="text-xs block text-[#666666]">A5</label>
                   {isEditingProduction ? (
                     <input id="productionA5" type="number" min="0" step="1"
                       value={productionData.a5_qty}
@@ -1544,7 +1544,7 @@ export default function OrderDetails() {
                 </div>
 
                 <div className="bg-[#FAF9F7] p-2 rounded text-center">
-                  <span className="text-xs block text-[#171717]/55">A4</span>
+                  <span className="text-xs block text-[#666666]">A4</span>
                   {isEditingProduction ? (
                     <input
                       type="number"
@@ -1561,7 +1561,7 @@ export default function OrderDetails() {
               {hasLegacyAlbum && (
                 <div className="bg-orange-50/50 p-3 rounded-xl border border-orange-100 mb-4 flex gap-2 text-center text-sm">
                   <div className="flex-1">
-                    <span className="block text-[10px] text-[#171717]/55">عدد الألبومات (طلب سابق)</span>
+                    <span className="block text-[10px] text-[#666666]">عدد الألبومات (طلب سابق)</span>
                     {isEditingProduction ? (
                       <input
                         type="number"
@@ -1575,7 +1575,7 @@ export default function OrderDetails() {
                   </div>
 
                   <div className="flex-1">
-                    <span className="block text-[10px] text-[#171717]/55">سعر الألبوم</span>
+                    <span className="block text-[10px] text-[#666666]">سعر الألبوم</span>
                     {isEditingProduction ? (
                       <input
                         type="number"
@@ -1604,7 +1604,7 @@ export default function OrderDetails() {
           </div>
 
           {/* ══ بطاقة الحسابات ══════════════════════════════════════════════ */}
-          <div className="bg-white text-[#171717] p-5 sm:p-6 rounded-2xl border border-[#E8B4BC]/25 shadow-[0_12px_35px_rgba(74,74,74,0.08)] w-full flex flex-col mt-6">
+          <div className="bg-white text-[#262626] p-5 sm:p-6 rounded-2xl border border-[#E8B4BC]/25 shadow-[0_12px_35px_rgba(74,74,74,0.08)] w-full flex flex-col mt-6">
 
             {/* ── عنوان البطاقة ── */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E8B4BC]/20 pb-4">
@@ -1613,8 +1613,8 @@ export default function OrderDetails() {
                   <Banknote size={19} />
                 </span>
                 <div>
-                  <h3 className="font-black text-[#393737]">الحسابات</h3>
-                  <p className="mt-0.5 text-[11px] text-[#171717]/55">تفصيل السعر والخصومات والمدفوعات</p>
+                  <h3 className="font-black text-[#262626]">الحسابات</h3>
+                  <p className="mt-0.5 text-[11px] text-[#666666]">تفصيل السعر والخصومات والمدفوعات</p>
                 </div>
               </div>
               <button
@@ -1647,8 +1647,8 @@ export default function OrderDetails() {
                 <div className="mb-4 flex items-start gap-2">
                   <Pencil size={16} className="mt-0.5 shrink-0 text-[#C6A56B]" />
                   <div>
-                    <h4 className="text-sm font-black text-[#393737]">تصحيح مصادر الخصم والدفع</h4>
-                    <p className="mt-1 text-[11px] leading-5 text-[#171717]/60">ضع صفرًا لإزالة المصدر الخاطئ. عند تخفيض النقاط أو الباقة يُعاد الفرق إلى رصيد العميل تلقائيًا.</p>
+                    <h4 className="text-sm font-black text-[#262626]">تصحيح مصادر الخصم والدفع</h4>
+                    <p className="mt-1 text-[11px] leading-5 text-[#666666]">ضع صفرًا لإزالة المصدر الخاطئ. عند تخفيض النقاط أو الباقة يُعاد الفرق إلى رصيد العميل تلقائيًا.</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -1659,23 +1659,23 @@ export default function OrderDetails() {
                     ['pointsUsed', 'مدفوع بالنقاط'],
                   ].map(([key, label]) => (
                     <label key={key} className="block">
-                      <span className="mb-1.5 block text-[11px] font-bold text-[#171717]/70">{label}</span>
+                      <span className="mb-1.5 block text-[11px] font-bold text-[#666666]">{label}</span>
                       <input
                         type="number"
                         min="0"
                         step="0.01"
                         value={financialEdit[key]}
                         onChange={event => setFinancialEdit(prev => ({ ...prev, [key]: event.target.value }))}
-                        className="w-full rounded-xl border border-[#E8B4BC]/30 bg-white px-3 py-2 text-center text-sm font-bold text-[#393737] outline-none transition focus:border-[#C6A56B] focus:ring-2 focus:ring-[#C6A56B]/15"
+                        className="w-full rounded-xl border border-[#E8B4BC]/30 bg-white px-3 py-2 text-center text-sm font-bold text-[#262626] outline-none transition focus:border-[#C6A56B] focus:ring-2 focus:ring-[#C6A56B]/15"
                       />
                     </label>
                   ))}
                   <label className="block">
-                    <span className="mb-1.5 block text-[11px] font-bold text-[#171717]/70">اسم كود الخصم</span>
+                    <span className="mb-1.5 block text-[11px] font-bold text-[#666666]">اسم كود الخصم</span>
                     <select
                       value={financialEdit.couponCode}
                       onChange={event => setFinancialEdit(prev => ({ ...prev, couponCode: event.target.value }))}
-                      className="w-full rounded-xl border border-[#E8B4BC]/30 bg-white px-3 py-2 text-center text-sm font-bold text-[#393737] outline-none transition focus:border-[#C6A56B] focus:ring-2 focus:ring-[#C6A56B]/15"
+                      className="w-full rounded-xl border border-[#E8B4BC]/30 bg-white px-3 py-2 text-center text-sm font-bold text-[#262626] outline-none transition focus:border-[#C6A56B] focus:ring-2 focus:ring-[#C6A56B]/15"
                     >
                       <option value="">بدون كود</option>
                       {financialEdit.couponCode && !activeCoupons.some(coupon => String(coupon.code || '').toUpperCase() === financialEdit.couponCode.toUpperCase()) && (
@@ -1690,10 +1690,10 @@ export default function OrderDetails() {
                   </label>
                 </div>
                 <div className="mt-4 flex justify-end gap-2">
-                  <button type="button" onClick={() => setShowFinancialEditor(false)} className="rounded-xl border border-[#E8B4BC]/25 bg-white px-4 py-2 text-xs font-bold text-[#171717] hover:bg-[#E8B4BC]/10">
+                  <button type="button" onClick={() => setShowFinancialEditor(false)} className="rounded-xl border border-[#E8B4BC]/25 bg-white px-4 py-2 text-xs font-bold text-[#262626] hover:bg-[#E8B4BC]/10">
                     إلغاء
                   </button>
-                  <button type="button" onClick={handleSaveFinancialBreakdown} disabled={savingFinancialEditor} className="inline-flex items-center gap-1.5 rounded-xl bg-[#171717] px-4 py-2 text-xs font-bold text-white hover:bg-[#393737] disabled:opacity-50">
+                  <button type="button" onClick={handleSaveFinancialBreakdown} disabled={savingFinancialEditor} className="inline-flex items-center gap-1.5 rounded-xl bg-[#262626] px-4 py-2 text-xs font-bold text-white hover:bg-[#404040] disabled:opacity-50">
                     <Save size={14} /> {savingFinancialEditor ? 'جارٍ الحفظ...' : 'حفظ التصحيح'}
                   </button>
                 </div>
@@ -1707,13 +1707,13 @@ export default function OrderDetails() {
               <div className="space-y-3 text-sm border-b border-[#E8B4BC]/20 pb-6 lg:border-b-0 lg:pb-0 lg:border-l lg:border-[#E8B4BC]/20 lg:pl-6">
 
                 {/* الإجمالي قبل الخصم */}
-                <div className="flex justify-between rounded-lg bg-[#FAF9F7] px-3 py-2 text-[#171717]/65 text-xs">
+                <div className="flex justify-between rounded-lg bg-[#FAF9F7] px-3 py-2 text-[#666666] text-xs">
                   <span>الإجمالي قبل الخصم والتوصيل</span>
                   <span>{Number(order.subtotal || 0).toFixed(2)}</span>
                 </div>
 
                 {/* التوصيل أو التكاليف الإضافية */}
-                <div className="flex flex-wrap justify-between items-center gap-2 rounded-lg border border-[#E8B4BC]/15 bg-white px-3 py-2 text-[#171717]/75 text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-2 rounded-lg border border-[#E8B4BC]/15 bg-white px-3 py-2 text-[#666666] text-xs">
                   <span className="font-bold">التوصيل أو التكاليف الإضافية</span>
                   {isEditingDelivery ? (
                     <div className="flex items-center gap-2">
@@ -1724,21 +1724,21 @@ export default function OrderDetails() {
                         value={deliveryFee}
                         onChange={e => setDeliveryFee(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && handleSaveDelivery()}
-                        className="w-24 rounded-lg border border-[#E8B4BC]/30 bg-[#FAF9F7] px-2 py-1.5 text-center text-xs font-bold text-[#393737] outline-none focus:border-[#C6A56B]"
+                        className="w-24 rounded-lg border border-[#E8B4BC]/30 bg-[#FAF9F7] px-2 py-1.5 text-center text-xs font-bold text-[#262626] outline-none focus:border-[#C6A56B]"
                       />
-                      <button onClick={handleSaveDelivery} className="inline-flex items-center gap-1 rounded-lg bg-[#171717] px-2.5 py-1.5 font-bold text-white hover:bg-[#393737]">
+                      <button onClick={handleSaveDelivery} className="inline-flex items-center gap-1 rounded-lg bg-[#262626] px-2.5 py-1.5 font-bold text-white hover:bg-[#404040]">
                         <Save size={12} /> حفظ
                       </button>
                     </div>
                   ) : (
-                    <button onClick={() => setIsEditingDelivery(true)} className="inline-flex items-center gap-2 rounded-lg border border-[#E8B4BC]/20 bg-[#FAF9F7] px-3 py-1.5 font-black text-[#393737] hover:border-[#C6A56B]">
+                    <button onClick={() => setIsEditingDelivery(true)} className="inline-flex items-center gap-2 rounded-lg border border-[#E8B4BC]/20 bg-[#FAF9F7] px-3 py-1.5 font-black text-[#262626] hover:border-[#C6A56B]">
                       {Number(deliveryFee || 0).toFixed(2)} <RiyalSign /> <Pencil size={12} className="text-[#C6A56B]" />
                     </button>
                   )}
                 </div>
 
                 {/* خصم إضافي */}
-                <div className="flex justify-between items-center text-[#171717]/75 text-xs px-1">
+                <div className="flex justify-between items-center text-[#666666] text-xs px-1">
                   <span className="flex items-center gap-1"><Tag size={11} /> خصم مباشر</span>
                   <div className="flex gap-1 items-center">
                     <input
@@ -1746,7 +1746,7 @@ export default function OrderDetails() {
                       value={manualDiscount}
                       onChange={e => setManualDiscount(Number(e.target.value))}
                       onKeyDown={e => e.key === 'Enter' && handleSaveDiscount()}
-                      className="w-16 bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-lg text-center text-xs font-bold text-[#393737] focus:border-[#C6A56B] outline-none py-1"
+                      className="w-16 bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-lg text-center text-xs font-bold text-[#262626] focus:border-[#C6A56B] outline-none py-1"
                     />
                     <button onClick={handleSaveDiscount}
                       className="text-[10px] text-[#E8B4BC] bg-[#E8B4BC]/15 hover:bg-[#E8B4BC]/30 px-2 py-0.5 rounded-lg transition-colors">
@@ -1769,7 +1769,7 @@ export default function OrderDetails() {
                         <span className="text-[11px] font-bold text-[#9E7D35] flex items-center gap-1">
                           <Package size={10} /> رصيد الباقات
                         </span>
-                        <span className="text-[10px] text-[#171717]/55">المتاح: {customerPackageBalance.toFixed(2)} <RiyalSign /></span>
+                        <span className="text-[10px] text-[#666666]">المتاح: {customerPackageBalance.toFixed(2)} <RiyalSign /></span>
                       </div>
                     </div>
                     {discountSource === 'package' && Number(packageDiscountInput) > 0 && (
@@ -1785,7 +1785,7 @@ export default function OrderDetails() {
                         type="number" min="0.01" max={customerPackageBalance} step="0.01"
                         value={packageDiscountInput}
                         onChange={e => setPackageDiscountInput(e.target.value)}
-                        className="flex-1 text-center border border-[#C6A56B]/35 rounded-lg px-2 py-1 text-xs font-bold text-[#393737] bg-white outline-none focus:ring-2 ring-[#C6A56B]/20"
+                        className="flex-1 text-center border border-[#C6A56B]/35 rounded-lg px-2 py-1 text-xs font-bold text-[#262626] bg-white outline-none focus:ring-2 ring-[#C6A56B]/20"
                       />
                       <button type="button"
                         onClick={() => setPackageDiscountInput(Math.min(customerPackageBalance, Number(order.subtotal || 0) + Number(deliveryFee || 0)).toFixed(2))}
@@ -1810,7 +1810,7 @@ export default function OrderDetails() {
                         <span className="text-[11px] font-bold text-[#B97882] flex items-center gap-1">
                           <Wallet size={10} /> رصيد النقاط
                         </span>
-                        <span className="text-[10px] text-[#171717]/55">
+                        <span className="text-[10px] text-[#666666]">
                           المتاح: {customerRewardPoints.toLocaleString()} نقطة = {customerPointsBalance.toFixed(2)} <RiyalSign />
                         </span>
                       </div>
@@ -1828,7 +1828,7 @@ export default function OrderDetails() {
                         type="number" min="0" max={rewardRedemptionLimit.maximumPoints} step="1"
                         value={pointsDiscountInput}
                         onChange={e => setPointsDiscountInput(e.target.value.replace(/\D/g, ''))}
-                        className="flex-1 text-center border border-[#E8B4BC]/40 rounded-lg px-2 py-1 text-xs font-bold text-[#393737] bg-white outline-none focus:ring-2 ring-[#E8B4BC]/20"
+                        className="flex-1 text-center border border-[#E8B4BC]/40 rounded-lg px-2 py-1 text-xs font-bold text-[#262626] bg-white outline-none focus:ring-2 ring-[#E8B4BC]/20"
                       />
                       <button type="button"
                         onClick={() => {
@@ -1840,7 +1840,7 @@ export default function OrderDetails() {
                     </div>
                   )}
                   {discountSource === 'wallet' && (
-                    <div className="flex flex-wrap justify-between gap-1 border-t border-[#E8B4BC]/15 bg-white px-3 py-1.5 text-[9px] text-[#171717]/50">
+                    <div className="flex flex-wrap justify-between gap-1 border-t border-[#E8B4BC]/15 bg-white px-3 py-1.5 text-[9px] text-[#666666]">
                       <span>الحد الأدنى {rewardRules.minimumRedemptionPoints.toLocaleString()} نقطة</span>
                       <span>الحد الأعلى {rewardRedemptionLimit.maximumPoints.toLocaleString()} نقطة ({rewardRedemptionLimit.maximumValue.toFixed(2)} ريال)</span>
                     </div>
@@ -1852,7 +1852,7 @@ export default function OrderDetails() {
                   <select
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value)}
-                    className="flex-1 bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-lg px-2 py-1.5 text-[#393737] text-xs outline-none appearance-none focus:border-[#C6A56B]"
+                    className="flex-1 bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-lg px-2 py-1.5 text-[#262626] text-xs outline-none appearance-none focus:border-[#C6A56B]"
                   >
                     <option value="">كود خصم</option>
                     {activeCoupons.map((coupon) => (
@@ -1861,7 +1861,7 @@ export default function OrderDetails() {
                       </option>
                     ))}
                   </select>
-                  <button onClick={applyCoupon} className="bg-[#171717] hover:bg-[#393737] px-3 py-1.5 rounded-lg text-xs text-white">
+                  <button onClick={applyCoupon} className="bg-[#262626] hover:bg-[#404040] px-3 py-1.5 rounded-lg text-xs text-white">
                     تطبيق
                   </button>
                 </div>
@@ -1896,7 +1896,7 @@ export default function OrderDetails() {
                         type="date"
                         value={newPayment.date}
                         onChange={e => setNewPayment({ ...newPayment, date: e.target.value })}
-                        className="w-28 bg-white border border-[#E8B4BC]/25 rounded-lg text-xs px-2 py-1 text-[#393737]"
+                        className="w-28 bg-white border border-[#E8B4BC]/25 rounded-lg text-xs px-2 py-1 text-[#262626]"
                       />
                       <input
                         type="number"
@@ -1906,7 +1906,7 @@ export default function OrderDetails() {
                         placeholder="المبلغ"
                         value={newPayment.amount}
                         onChange={e => setNewPayment({ ...newPayment, amount: e.target.value })}
-                        className="flex-1 bg-white border border-[#E8B4BC]/25 rounded-lg text-xs px-2 py-1 text-[#393737]"
+                        className="flex-1 bg-white border border-[#E8B4BC]/25 rounded-lg text-xs px-2 py-1 text-[#262626]"
                       />
                       <button onClick={handleAddPayment} className="bg-gradient-to-b from-[#E8B4BC] to-[#C6A56B] text-white px-2 rounded text-xs">
                         حفظ
@@ -1916,13 +1916,13 @@ export default function OrderDetails() {
 
                   <div className="space-y-1 max-h-20 overflow-y-auto custom-scrollbar">
                     {payments.length === 0 ? (
-                      <p className="text-[10px] text-[#171717]/70 text-center py-1">لا توجد دفعات مسجلة</p>
+                      <p className="text-[10px] text-[#666666] text-center py-1">لا توجد دفعات مسجلة</p>
                     ) : (
                       payments.map((p) => (
                         <div key={p.id} className="flex justify-between items-center text-xs bg-white border border-[#E8B4BC]/10 px-2 py-1.5 rounded-lg group">
-                          <span className="font-mono text-[#171717]/55 text-[10px]">{new Date(p.payment_date).toLocaleDateString('en-GB')}</span>
+                          <span className="font-mono text-[#666666] text-[10px]">{new Date(p.payment_date).toLocaleDateString('en-GB')}</span>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-[#393737]">{paymentAmountFormatter.format(Number(p.amount || 0))}</span>
+                            <span className="font-bold text-[#262626]">{paymentAmountFormatter.format(Number(p.amount || 0))}</span>
                             <button
                               onClick={() => handleDeletePayment(p.id)}
                               className="text-red-400 opacity-0 group-hover:opacity-100 transition-opacity hover:text-red-300"
@@ -1938,7 +1938,7 @@ export default function OrderDetails() {
                   {financials.pointsUsed > 0.01 ? (
                     <>
                       <div className="flex justify-between border-t border-[#E8B4BC]/15 pt-1.5 mt-1.5">
-                        <span className="text-[10px] text-[#171717]/55">مدفوع نقداً</span>
+                        <span className="text-[10px] text-[#666666]">مدفوع نقداً</span>
                         <span className="font-bold text-[#E8B4BC] text-xs">{financials.cashPaid.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between mt-0.5">
@@ -1946,13 +1946,13 @@ export default function OrderDetails() {
                         <span className="font-bold text-[#B97882] text-xs">{financials.pointsUsed.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between mt-0.5 border-t border-[#E8B4BC]/15 pt-1">
-                        <span className="text-[10px] text-[#171717]/70">إجمالي المدفوع</span>
-                        <span className="font-bold text-[#393737] text-xs">{financials.paidAmount.toFixed(2)}</span>
+                        <span className="text-[10px] text-[#666666]">إجمالي المدفوع</span>
+                        <span className="font-bold text-[#262626] text-xs">{financials.paidAmount.toFixed(2)}</span>
                       </div>
                     </>
                   ) : (
                     <div className="flex justify-between border-t border-[#E8B4BC]/15 pt-1.5 mt-1.5">
-                      <span className="text-[10px] text-[#171717]/55">إجمالي المدفوع</span>
+                      <span className="text-[10px] text-[#666666]">إجمالي المدفوع</span>
                       <span className="font-bold text-[#E8B4BC] text-xs">{financials.cashPaid.toFixed(2)}</span>
                     </div>
                   )}
@@ -1965,7 +1965,7 @@ export default function OrderDetails() {
                       <span className="text-[#9E7D35] text-[11px] font-bold flex items-center gap-1"><Gift size={11} /> نقاط الطلب</span>
                       <span className="text-[#9E7D35] font-bold text-xs">{rewardPreview.points.toLocaleString()} نقطة</span>
                     </div>
-                    <div className="mb-1.5 flex justify-between text-[9px] text-[#171717]/55">
+                    <div className="mb-1.5 flex justify-between text-[9px] text-[#666666]">
                       <span>على مبلغ مؤهل {rewardPreview.eligibleAmount.toFixed(2)} ريال</span>
                       <span>القيمة {rewardPreview.value.toFixed(2)} ريال</span>
                     </div>
@@ -1995,7 +1995,7 @@ export default function OrderDetails() {
                   </div>
 
                   {remaining > 0 && (
-                    <button onClick={markAsFullyPaid} className="flex-1 py-2 bg-[#171717] text-white rounded-xl font-bold text-xs hover:bg-[#393737] transition-colors">
+                    <button onClick={markAsFullyPaid} className="flex-1 py-2 bg-[#262626] text-white rounded-xl font-bold text-xs hover:bg-[#404040] transition-colors">
                       سداد كامل
                     </button>
                   )}
@@ -2020,35 +2020,35 @@ export default function OrderDetails() {
         <ReceiptsPanel customerId={order.customer_id} customerName={order.customer_name} customerPhone={order.phone} orderType="print" orderId={order.id} />
 
         {/* الفاتورة القابلة للطباعة */}
-        <div id="printable-invoice" className="hidden print:block bg-white text-black print-no-extra-space">
+        <div id="printable-invoice" className="hidden print:block bg-white text-[#262626] print-no-extra-space">
           <div className="mx-auto">
-            <div className="no-break flex justify-between items-start border-b-2 border-[#171717]/35 pb-4 mb-4">
+            <div className="no-break flex justify-between items-start border-b-2 border-[#262626]/35 pb-4 mb-4">
               <div>
                 <div className="flex items-center gap-3 mb-1">
                   <img src={logoPng} alt="Art Moment" className="h-12 w-auto object-contain" onError={(e) => (e.currentTarget.style.display = 'none')} />
-                  <h1 className="text-2xl font-black text-[#171717]">Art Moment</h1>
+                  <h1 className="text-2xl font-black text-[#262626]">Art Moment</h1>
                 </div>
-                <p className="text-xs text-[#171717]/70">لحظة فن للطباعة</p>
+                <p className="text-xs text-[#666666]">لحظة فن للطباعة</p>
               </div>
               <div className="text-left">
-                <h2 className="text-base font-bold font-mono text-[#171717]">فاتورة #{order.id.slice(0, 8)}</h2>
-                <p className="text-xs text-[#171717]/70 mt-1">التاريخ: {new Date(order.created_at).toLocaleDateString('en-GB')}</p>
+                <h2 className="text-base font-bold font-mono text-[#262626]">فاتورة #{order.id.slice(0, 8)}</h2>
+                <p className="text-xs text-[#666666] mt-1">التاريخ: {new Date(order.created_at).toLocaleDateString('en-GB')}</p>
               </div>
             </div>
 
             <div className="no-break mb-4">
-              <h3 className="font-bold text-[10px] text-[#171717]/55 mb-1">بيانات العميل</h3>
-              <p className="text-lg font-bold text-[#171717] leading-tight">{order.customer_name}</p>
-              <p className="text-xs text-[#171717] dir-ltr text-right font-mono">{order.phone}</p>
+              <h3 className="font-bold text-[10px] text-[#666666] mb-1">بيانات العميل</h3>
+              <p className="text-lg font-bold text-[#262626] leading-tight">{order.customer_name}</p>
+              <p className="text-xs text-[#262626] dir-ltr text-right font-mono">{order.phone}</p>
             </div>
 
             <table className="w-full mb-4">
               <thead className="bg-[#FAF9F7] border-y border-[#E8B4BC]/25">
                 <tr>
-                  <th className="py-2 px-2 text-right text-xs font-bold text-[#171717]/75">الوصف</th>
-                  <th className="py-2 px-2 text-center text-xs font-bold text-[#171717]/75">الكمية</th>
-                  <th className="py-2 px-2 text-left text-xs font-bold text-[#171717]/75">السعر</th>
-                  <th className="py-2 px-2 text-left text-xs font-bold text-[#171717]/75">الإجمالي</th>
+                  <th className="py-2 px-2 text-right text-xs font-bold text-[#666666]">الوصف</th>
+                  <th className="py-2 px-2 text-center text-xs font-bold text-[#666666]">الكمية</th>
+                  <th className="py-2 px-2 text-left text-xs font-bold text-[#666666]">السعر</th>
+                  <th className="py-2 px-2 text-left text-xs font-bold text-[#666666]">الإجمالي</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E8B4BC]/15">
@@ -2056,7 +2056,7 @@ export default function OrderDetails() {
                   <tr key={item.key}>
                     <td className="py-2 px-2 text-xs font-medium">{item.label}</td>
                     <td className="py-2 px-2 text-center text-xs font-bold">{item.quantity}</td>
-                    <td className="py-2 px-2 text-left text-xs text-[#171717]/70">
+                    <td className="py-2 px-2 text-left text-xs text-[#666666]">
                       {item.unitPrice != null ? item.unitPrice.toFixed(2) : 'غير محفوظ'}
                     </td>
                     <td className="py-2 px-2 text-left text-xs font-bold">
@@ -2078,8 +2078,8 @@ export default function OrderDetails() {
             </div>
 
             <div className="no-break text-center border-t border-[#E8B4BC]/15 pt-4">
-              <p className="text-xs font-bold text-[#171717] mb-1">شكراً لاختياركم لحظة فن ✨</p>
-              <p className="text-[10px] text-[#171717]/55">نسعد بخدمتكم دائماً | تواصل معنا للاستفسار</p>
+              <p className="text-xs font-bold text-[#262626] mb-1">شكراً لاختياركم لحظة فن ✨</p>
+              <p className="text-[10px] text-[#666666]">نسعد بخدمتكم دائماً | تواصل معنا للاستفسار</p>
             </div>
           </div>
         </div>

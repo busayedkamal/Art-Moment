@@ -56,7 +56,7 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-64 h-screen bg-[#171717] text-[#FAF9F7] flex flex-col border-r border-white/10">
+    <aside className="w-64 h-screen bg-[#262626] text-[#FAF9F7] flex flex-col border-r border-white/10">
       <div className="px-6 py-6 border-b border-white/10 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img src={logo} alt="Art Moment" className="w-10 h-10 object-contain brightness-0 invert opacity-90" />
@@ -91,7 +91,7 @@ export default function Sidebar() {
 
         <button
           onClick={() => navigate('/')}
-          className="w-full mt-3 px-4 py-3 rounded-xl text-sm font-black bg-[#E8B4BC] text-white hover:bg-[#C6A56B] transition-colors shadow-md shadow-black/20"
+          className="w-full mt-3 px-4 py-3 rounded-xl text-sm font-black bg-[#E8B4BC] text-white hover:bg-[#C6A56B] transition-colors shadow-md shadow-[#262626]/20"
         >
           الرجوع للموقع
         </button>

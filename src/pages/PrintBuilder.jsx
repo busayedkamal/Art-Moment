@@ -681,10 +681,10 @@ export default function PrintBuilder() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7] font-[Tajawal] text-[#171717]" dir={direction}>
-      <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#FAF9F7]/95 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#FAF9F7] font-[Tajawal] text-[#262626]" dir={direction}>
+      <header className="sticky top-0 z-40 border-b border-[#262626]/[0.06] bg-[#FAF9F7]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between px-4 sm:px-6 lg:px-10">
-          <Link to="/" className="flex items-center gap-2 text-sm font-bold text-black/55 transition hover:text-black">
+          <Link to="/" className="flex items-center gap-2 text-sm font-bold text-[#666666] transition hover:text-[#404040]">
             {direction === 'rtl' ? <ArrowRight size={18} /> : <ArrowLeft size={18} />} {text.back}
           </Link>
           <div className="flex items-center gap-2 font-black"><Images size={20} className="text-[#C6A56B]" /> {text.title}</div>
@@ -693,13 +693,13 @@ export default function PrintBuilder() {
       </header>
 
       <main className="mx-auto max-w-[1500px] px-4 pb-28 pt-8 sm:px-6 sm:pb-8 lg:px-10 lg:py-12">
-        <section className="mb-8 grid gap-8 border-b border-black/[0.07] pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <section className="mb-8 grid gap-8 border-b border-[#262626]/[0.07] pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
             <span className="mb-3 inline-flex items-center gap-2 text-xs font-black text-[#C6A56B]"><Sparkles size={15} /> PRINT BUILDER</span>
             <h1 className="text-4xl font-black sm:text-5xl">{text.title}</h1>
-            <p className="mt-3 max-w-2xl text-base leading-8 text-black/55">{text.lead}</p>
+            <p className="mt-3 max-w-2xl text-base leading-8 text-[#666666]">{text.lead}</p>
           </div>
-          <p className="max-w-md border-s-2 border-[#E8B4BC] ps-4 text-sm leading-7 text-black/55">{text.noAccount}</p>
+          <p className="max-w-md border-s-2 border-[#E8B4BC] ps-4 text-sm leading-7 text-[#666666]">{text.noAccount}</p>
         </section>
 
         <section className="mb-8 grid gap-4 border-s-4 border-emerald-500 bg-emerald-50/70 p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:p-5" aria-labelledby="print-privacy-title">
@@ -719,11 +719,11 @@ export default function PrintBuilder() {
         {restoredDraft && draft && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-[#C6A56B]/35 bg-[#C6A56B]/10 px-4 py-3 text-sm">
             <strong>{optionsText.draftRestored}</strong>
-            <span className="font-bold text-black/55">{optionsText.draftNumber}: {String(draft.id).slice(0, 8)} · {uploadedPhotos.length}/{photos.length} {text.files}</span>
+            <span className="font-bold text-[#666666]">{optionsText.draftNumber}: {String(draft.id).slice(0, 8)} · {uploadedPhotos.length}/{photos.length} {text.files}</span>
           </div>
         )}
 
-        <div className="mb-2 text-xs font-black text-black/55 sm:hidden">{text.step} {step} {text.of} 4 · {steps[step - 1]}</div>
+        <div className="mb-2 text-xs font-black text-[#666666] sm:hidden">{text.step} {step} {text.of} 4 · {steps[step - 1]}</div>
         <div className="mb-8 grid grid-cols-4 gap-2" aria-label={`${text.step} ${step} ${text.of} 4`}>
           {steps.map((label, index) => {
             const number = index + 1;
@@ -731,9 +731,9 @@ export default function PrintBuilder() {
             const complete = number < step;
             return (
               <button key={label} type="button" disabled={number >= step} onClick={() => setStep(number)} className="min-w-0 text-start disabled:cursor-default">
-                <div className={`mb-2 h-1 rounded-full transition-colors ${number <= step ? 'bg-[#171717]' : 'bg-black/10'}`} />
-                <div className={`flex items-center gap-2 text-[10px] font-black sm:text-sm ${active ? 'text-black' : complete ? 'text-[#C6A56B]' : 'text-black/35'}`}>
-                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${number <= step ? 'border-[#171717] bg-[#171717] text-white' : 'border-black/10'}`}>
+                <div className={`mb-2 h-1 rounded-full transition-colors ${number <= step ? 'bg-[#262626]' : 'bg-[#262626]/10'}`} />
+                <div className={`flex items-center gap-2 text-[10px] font-black sm:text-sm ${active ? 'text-[#262626]' : complete ? 'text-[#C6A56B]' : 'text-[#666666]'}`}>
+                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${number <= step ? 'border-[#262626] bg-[#262626] text-white' : 'border-[#262626]/10'}`}>
                     {complete ? <Check size={13} /> : number}
                   </span>
                   <span className="hidden truncate sm:block">{label}</span>
@@ -745,46 +745,46 @@ export default function PrintBuilder() {
 
         {step === 1 && (
           <section className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(22rem,.85fr)]">
-            <div className="border-t-2 border-[#171717] bg-white p-5 sm:p-8">
+            <div className="border-t-2 border-[#262626] bg-white p-5 sm:p-8">
               <div className="mb-6 flex items-center gap-3"><FileImage size={24} /><h2 className="text-xl font-black">{optionsText.orderConfiguration}</h2></div>
               <fieldset>
                 <legend className="mb-3 text-sm font-black">{text.size}</legend>
                 <div className="grid grid-cols-3 gap-2">
                   {['4x6', 'A5', 'A4'].map((size) => {
                     const available = availableVariants.some((variant) => variant.print_size === size);
-                    return <button key={size} type="button" disabled={!available} onClick={() => chooseVariant({ printSize: size })} className={`relative min-h-24 border p-3 text-start transition ${printSize === size ? 'border-[#171717] bg-[#171717] text-white' : 'border-black/10 bg-[#FAF9F7] hover:border-black/35'} disabled:cursor-not-allowed disabled:opacity-60`}><span className="block text-xl font-black">{size}</span><span className="mt-2 block text-[10px] opacity-60">{SIZE_DETAILS[size]}</span>{!available && <span className="mt-1 block text-[9px] font-bold">{optionsText.unavailableNow}</span>}{printSize === size && <CheckCircle2 className="absolute end-3 top-3" size={18} />}</button>;
+                    return <button key={size} type="button" disabled={!available} onClick={() => chooseVariant({ printSize: size })} className={`relative min-h-24 border p-3 text-start transition ${printSize === size ? 'border-[#262626] bg-[#262626] text-white' : 'border-[#262626]/10 bg-[#FAF9F7] hover:border-[#262626]/35'} disabled:cursor-not-allowed disabled:opacity-60`}><span className="block text-xl font-black">{size}</span><span className="mt-2 block text-[10px] opacity-60">{SIZE_DETAILS[size]}</span>{!available && <span className="mt-1 block text-[9px] font-bold">{optionsText.unavailableNow}</span>}{printSize === size && <CheckCircle2 className="absolute end-3 top-3" size={18} />}</button>;
                   })}
                 </div>
               </fieldset>
-              <fieldset className="mt-7 border-t border-black/[0.06] pt-6">
+              <fieldset className="mt-7 border-t border-[#262626]/[0.06] pt-6">
                 <legend className="mb-3 text-sm font-black">{optionsText.material}</legend>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {MATERIALS.map((value) => {
                     const available = availableVariants.some((variant) => variant.print_size === printSize && variant.material === value);
-                    return <button key={value} type="button" disabled={!available} onClick={() => chooseVariant({ material: value })} className={`min-h-14 border px-3 py-2 text-xs font-black ${material === value ? 'border-[#E8B4BC] bg-[#E8B4BC]/15' : 'border-black/10'} disabled:cursor-not-allowed disabled:opacity-60`}>{optionsText[value]}{!available && <span className="mt-1 block text-[8px] font-bold">{optionsText.unavailableNow}</span>}</button>;
+                    return <button key={value} type="button" disabled={!available} onClick={() => chooseVariant({ material: value })} className={`min-h-14 border px-3 py-2 text-xs font-black ${material === value ? 'border-[#E8B4BC] bg-[#E8B4BC]/15' : 'border-[#262626]/10'} disabled:cursor-not-allowed disabled:opacity-60`}>{optionsText[value]}{!available && <span className="mt-1 block text-[8px] font-bold">{optionsText.unavailableNow}</span>}</button>;
                   })}
                 </div>
               </fieldset>
-              {material === 'photo_paper' && <fieldset className="mt-7 border-t border-black/[0.06] pt-6"><legend className="mb-3 text-sm font-black">{optionsText.surface}</legend><div className="grid grid-cols-2 gap-2">{SURFACES.map((value) => { const available = availableVariants.some((variant) => variant.print_size === printSize && variant.material === material && variant.surface === value); return <button key={value} type="button" disabled={!available} onClick={() => chooseVariant({ finish: value })} className={`min-h-14 border px-4 font-black ${finish === value ? 'border-[#E8B4BC] bg-[#E8B4BC]/15' : 'border-black/10'} disabled:opacity-60`}>{value === 'matte' ? text.matte : text.glossy}{!available && <span className="mt-1 block text-[9px]">{optionsText.unavailableNow}</span>}</button>; })}</div></fieldset>}
-              <fieldset className="mt-7 border-t border-black/[0.06] pt-6">
+              {material === 'photo_paper' && <fieldset className="mt-7 border-t border-[#262626]/[0.06] pt-6"><legend className="mb-3 text-sm font-black">{optionsText.surface}</legend><div className="grid grid-cols-2 gap-2">{SURFACES.map((value) => { const available = availableVariants.some((variant) => variant.print_size === printSize && variant.material === material && variant.surface === value); return <button key={value} type="button" disabled={!available} onClick={() => chooseVariant({ finish: value })} className={`min-h-14 border px-4 font-black ${finish === value ? 'border-[#E8B4BC] bg-[#E8B4BC]/15' : 'border-[#262626]/10'} disabled:opacity-60`}>{value === 'matte' ? text.matte : text.glossy}{!available && <span className="mt-1 block text-[9px]">{optionsText.unavailableNow}</span>}</button>; })}</div></fieldset>}
+              <fieldset className="mt-7 border-t border-[#262626]/[0.06] pt-6">
                 <legend className="mb-3 text-sm font-black">{optionsText.borders}</legend>
                 <div className="grid grid-cols-2 gap-3">
-                  {BORDERS.map((value) => { const available = availableVariants.some((variant) => variant.print_size === printSize && variant.material === material && variant.surface === finish && variant.border_style === value); return <button key={value} type="button" disabled={!available} onClick={() => chooseVariant({ borderStyle: value })} className={`border p-3 text-start ${borderStyle === value ? 'border-[#171717]' : 'border-black/10'} disabled:opacity-60`}><span className={`mb-3 block aspect-[3/2] bg-[#ddd] ${value === 'white_border' ? 'border-[8px] border-white shadow-inner' : ''}`} /><strong className="text-xs">{optionsText[value]}</strong>{!available && <span className="mt-1 block text-[9px] font-bold">{optionsText.unavailableNow}</span>}</button>; })}
+                  {BORDERS.map((value) => { const available = availableVariants.some((variant) => variant.print_size === printSize && variant.material === material && variant.surface === finish && variant.border_style === value); return <button key={value} type="button" disabled={!available} onClick={() => chooseVariant({ borderStyle: value })} className={`border p-3 text-start ${borderStyle === value ? 'border-[#262626]' : 'border-[#262626]/10'} disabled:opacity-60`}><span className={`mb-3 block aspect-[3/2] bg-[#ddd] ${value === 'white_border' ? 'border-[8px] border-white shadow-inner' : ''}`} /><strong className="text-xs">{optionsText[value]}</strong>{!available && <span className="mt-1 block text-[9px] font-bold">{optionsText.unavailableNow}</span>}</button>; })}
                 </div>
               </fieldset>
               {variantNotice && <p role="status" className="mt-5 border-s-4 border-amber-500 bg-amber-50 p-3 text-xs font-bold leading-6 text-amber-900">{variantNotice}</p>}
             </div>
             <div className="border-t-2 border-[#E8B4BC] bg-white p-5 sm:p-8">
               <div className="mb-6 flex items-center gap-3"><Crop size={24} className="text-[#C6A56B]" /><h2 className="text-xl font-black">{optionsText.fitMethod}</h2></div>
-              <div className="space-y-3">{[['fill', optionsText.fillTitle, optionsText.fillDescription], ['fit', optionsText.fitTitle, optionsText.fitDescription]].map(([value, label, description]) => <button key={value} type="button" onClick={() => applyFitToAll(value)} className={`w-full border p-4 text-start transition ${fitMode === value ? 'border-[#171717] bg-[#171717] text-white' : 'border-black/10 bg-[#FAF9F7]'}`}><span className="flex items-center justify-between gap-3"><strong>{label}</strong>{fitMode === value && <CheckCircle2 size={18} />}</span><span className="mt-2 block text-xs leading-6 opacity-60">{description}</span></button>)}</div>
+              <div className="space-y-3">{[['fill', optionsText.fillTitle, optionsText.fillDescription], ['fit', optionsText.fitTitle, optionsText.fitDescription]].map(([value, label, description]) => <button key={value} type="button" onClick={() => applyFitToAll(value)} className={`w-full border p-4 text-start transition ${fitMode === value ? 'border-[#262626] bg-[#262626] text-white' : 'border-[#262626]/10 bg-[#FAF9F7]'}`}><span className="flex items-center justify-between gap-3"><strong>{label}</strong>{fitMode === value && <CheckCircle2 size={18} />}</span><span className="mt-2 block text-xs leading-6 opacity-60">{description}</span></button>)}</div>
               <div className="mt-7 border border-[#C6A56B]/30 bg-[#C6A56B]/10 p-4">
-                <p className="text-xs font-bold leading-6 text-black/65">{selectedVariant?.available ? `${printSize} · ${optionsText[material]} · ${finish === 'matte' ? text.matte : finish === 'glossy' ? text.glossy : optionsText.none} · ${optionsText[borderStyle]}` : optionsText.unavailableNow}</p>
+                <p className="text-xs font-bold leading-6 text-[#666666]">{selectedVariant?.available ? `${printSize} · ${optionsText[material]} · ${finish === 'matte' ? text.matte : finish === 'glossy' ? text.glossy : optionsText.none} · ${optionsText[borderStyle]}` : optionsText.unavailableNow}</p>
                 <div className="mt-4 flex items-end justify-between gap-4 border-t border-[#C6A56B]/20 pt-4">
-                  <div><span className="block text-[10px] font-bold text-black/45">{optionsText.livePrice}</span><strong className="mt-1 block text-2xl font-black">{quoteLoading ? '...' : formatMoney(displaySubtotal, language)}</strong></div>
-                  <span className="text-xs font-black text-black/55">{quoteCopies} {optionsText.quoteCopies} · {formatMoney(displayUnitPrice, language)}</span>
+                  <div><span className="block text-[10px] font-bold text-[#666666]">{optionsText.livePrice}</span><strong className="mt-1 block text-2xl font-black">{quoteLoading ? '...' : formatMoney(displaySubtotal, language)}</strong></div>
+                  <span className="text-xs font-black text-[#666666]">{quoteCopies} {optionsText.quoteCopies} · {formatMoney(displayUnitPrice, language)}</span>
                 </div>
               </div>
-              <button type="button" disabled={!selectedVariant?.available || isPreparing || (!selectedVariantId.startsWith('legacy:') && displayUnitPrice <= 0)} onClick={() => { setStep(2); fileInputRef.current?.click(); }} className="mt-8 flex min-h-12 w-full items-center justify-center gap-2 bg-[#171717] px-5 py-4 font-black text-white transition hover:bg-[#333] disabled:opacity-40">{text.continue} {direction === 'rtl' ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}</button>
+              <button type="button" disabled={!selectedVariant?.available || isPreparing || (!selectedVariantId.startsWith('legacy:') && displayUnitPrice <= 0)} onClick={() => { setStep(2); fileInputRef.current?.click(); }} className="mt-8 flex min-h-12 w-full items-center justify-center gap-2 bg-[#262626] px-5 py-4 font-black text-white transition hover:bg-[#404040] disabled:opacity-40">{text.continue} {direction === 'rtl' ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}</button>
             </div>
           </section>
         )}
@@ -796,12 +796,12 @@ export default function PrintBuilder() {
               onDragOver={(event) => event.preventDefault()}
               onDragLeave={() => setIsDragging(false)}
               onDrop={(event) => { event.preventDefault(); setIsDragging(false); addFiles(event.dataTransfer.files); }}
-              className={`border-2 border-dashed p-8 text-center transition sm:p-14 ${isDragging ? 'border-[#E8B4BC] bg-[#E8B4BC]/10' : 'border-black/15 bg-white'}`}
+              className={`border-2 border-dashed p-8 text-center transition sm:p-14 ${isDragging ? 'border-[#E8B4BC] bg-[#E8B4BC]/10' : 'border-[#262626]/15 bg-white'}`}
             >
               <UploadCloud size={42} className="mx-auto mb-4 text-[#C6A56B]" />
               <h2 className="text-xl font-black">{isPreparing ? text.configuring : text.dropTitle}</h2>
-              <p className="mt-2 text-sm text-black/45">{text.dropHint}</p>
-              <button type="button" disabled={isPreparing} onClick={() => fileInputRef.current?.click()} className="mt-5 min-h-12 bg-[#171717] px-7 py-3 text-sm font-black text-white disabled:opacity-50">{text.browse}</button>
+              <p className="mt-2 text-sm text-[#666666]">{text.dropHint}</p>
+              <button type="button" disabled={isPreparing} onClick={() => fileInputRef.current?.click()} className="mt-5 min-h-12 bg-[#262626] px-7 py-3 text-sm font-black text-white disabled:opacity-50">{text.browse}</button>
             </div>
 
             {photos.length > 0 && (
@@ -811,30 +811,30 @@ export default function PrintBuilder() {
                     <span className="bg-white px-3 py-2">{uploadedPhotos.length} {text.files}</span>
                     <span className="bg-white px-3 py-2">{totalCopies} {text.copies}</span>
                   </div>
-                  <button type="button" onClick={() => fileInputRef.current?.click()} className="flex min-h-11 items-center gap-2 border border-black/10 bg-white px-4 py-2 text-xs font-black"><Plus size={15} /> {text.addMore}</button>
+                  <button type="button" onClick={() => fileInputRef.current?.click()} className="flex min-h-11 items-center gap-2 border border-[#262626]/10 bg-white px-4 py-2 text-xs font-black"><Plus size={15} /> {text.addMore}</button>
                 </div>
-                <div className="mb-4 border border-black/[0.07] bg-white p-4">
+                <div className="mb-4 border border-[#262626]/[0.07] bg-white p-4">
                   <div className="flex items-center justify-between gap-3 text-xs font-black"><span>{optionsText.uploadProgress}</span><span>{optionsText.uploadedOf} {uploadedPhotos.length} {text.of} {photos.length} · {uploadPercent}%</span></div>
-                  <div className="mt-3 h-2 overflow-hidden bg-black/5"><div className="h-full bg-[#C6A56B] transition-[width] duration-300" style={{ width: `${uploadPercent}%` }} /></div>
+                  <div className="mt-3 h-2 overflow-hidden bg-[#262626]/5"><div className="h-full bg-[#C6A56B] transition-[width] duration-300" style={{ width: `${uploadPercent}%` }} /></div>
                 </div>
                 <div className="space-y-2">
                   {photos.map((photo) => (
-                    <div key={photo.localId} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3 border border-black/[0.07] bg-white p-3 sm:grid-cols-[4rem_minmax(0,1fr)_9rem_auto]">
-                      <div className="aspect-square overflow-hidden bg-[#FAF9F7]">{photo.preview ? <img src={photo.preview} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="m-auto h-full text-black/15" />}</div>
+                    <div key={photo.localId} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3 border border-[#262626]/[0.07] bg-white p-3 sm:grid-cols-[4rem_minmax(0,1fr)_9rem_auto]">
+                      <div className="aspect-square overflow-hidden bg-[#FAF9F7]">{photo.preview ? <img src={photo.preview} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="m-auto h-full text-[#666666]/35" />}</div>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-black">{photo.name}</p>
-                        <p className="mt-1 text-[11px] text-black/40">{(photo.size / 1024 / 1024).toFixed(1)} MB</p>
-                        <div className="mt-2 h-1 overflow-hidden rounded-full bg-black/5"><div className={`h-full transition-all ${photo.status === 'failed' ? 'bg-red-500' : 'bg-[#C6A56B]'}`} style={{ width: `${photo.progress || 0}%` }} /></div>
+                        <p className="mt-1 text-[11px] text-[#666666]">{(photo.size / 1024 / 1024).toFixed(1)} MB</p>
+                        <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#262626]/5"><div className={`h-full transition-all ${photo.status === 'failed' ? 'bg-red-500' : 'bg-[#C6A56B]'}`} style={{ width: `${photo.progress || 0}%` }} /></div>
                         <div className="mt-2 text-[10px] font-bold sm:hidden">
                           {photo.status === 'uploaded' && <span className="text-emerald-600">{text.uploaded}</span>}
-                          {photo.status === 'queued' && <span className="text-black/45">{optionsText.queued}</span>}
+                          {photo.status === 'queued' && <span className="text-[#666666]">{optionsText.queued}</span>}
                           {['preparing', 'uploading'].includes(photo.status) && <span className="text-[#C6A56B]">{text.uploading}</span>}
                           {photo.status === 'failed' && (photo.file ? <button onClick={() => retryPhoto(photo)} className="text-red-600">{text.retry}</button> : <span className="text-red-600">{text.failed}</span>)}
                         </div>
                       </div>
                       <div className="hidden text-xs font-bold sm:block">
                         {photo.status === 'uploaded' && <span className="flex items-center gap-1 text-emerald-600"><CheckCircle2 size={14} /> {text.uploaded}</span>}
-                        {photo.status === 'queued' && <span className="text-black/45">{optionsText.queued}</span>}
+                        {photo.status === 'queued' && <span className="text-[#666666]">{optionsText.queued}</span>}
                         {['preparing', 'uploading'].includes(photo.status) && <span className="flex items-center gap-1 text-[#C6A56B]"><Loader2 size={14} className="animate-spin" /> {text.uploading}</span>}
                         {photo.status === 'failed' && (photo.file ? <button onClick={() => retryPhoto(photo)} className="flex items-center gap-1 text-red-600">{text.retry}</button> : <span className="text-red-600">{text.failed}</span>)}
                       </div>
@@ -842,7 +842,7 @@ export default function PrintBuilder() {
                     </div>
                   ))}
                 </div>
-                <button type="button" onClick={goToReview} disabled={activeUploads.length > 0} className="mt-6 flex w-full items-center justify-center gap-2 bg-[#171717] px-5 py-4 font-black text-white disabled:cursor-wait disabled:opacity-40">
+                <button type="button" onClick={goToReview} disabled={activeUploads.length > 0} className="mt-6 flex w-full items-center justify-center gap-2 bg-[#262626] px-5 py-4 font-black text-white disabled:cursor-wait disabled:opacity-40">
                   {activeUploads.length ? <Loader2 size={18} className="animate-spin" /> : <Images size={18} />} {text.reviewButton}
                 </button>
               </div>
@@ -852,34 +852,34 @@ export default function PrintBuilder() {
 
         {step === 3 && (
           <section>
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-black/[0.07] py-4">
-              <div><h2 className="text-xl font-black">{text.review}</h2><p className="mt-1 text-xs text-black/45">{text.originals}</p></div>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-[#262626]/[0.07] py-4">
+              <div><h2 className="text-xl font-black">{text.review}</h2><p className="mt-1 text-xs text-[#666666]">{text.originals}</p></div>
               <div className="flex items-center gap-2">
-                <button type="button" onClick={() => applyCopiesToAll(defaultCopies - 1)} className="h-11 w-11 border border-black/10 bg-white"><Minus size={15} className="mx-auto" /></button>
+                <button type="button" onClick={() => applyCopiesToAll(defaultCopies - 1)} className="h-11 w-11 border border-[#262626]/10 bg-white"><Minus size={15} className="mx-auto" /></button>
                 <span className="min-w-12 text-center font-black">{defaultCopies}</span>
-                <button type="button" onClick={() => applyCopiesToAll(defaultCopies + 1)} className="h-11 w-11 border border-black/10 bg-white"><Plus size={15} className="mx-auto" /></button>
+                <button type="button" onClick={() => applyCopiesToAll(defaultCopies + 1)} className="h-11 w-11 border border-[#262626]/10 bg-white"><Plus size={15} className="mx-auto" /></button>
                 <span className="ms-2 text-xs font-black">{text.applyAll}</span>
               </div>
             </div>
-            <div className="mb-5 grid gap-3 border border-black/[0.07] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-              <div><strong className="text-sm">{optionsText.fitMethod}</strong><p className="mt-1 text-xs leading-6 text-black/45">{fitMode === 'fill' ? optionsText.fillDescription : optionsText.fitDescription}</p></div>
-              <div className="grid grid-cols-2 gap-2">{[['fill', optionsText.fillTitle], ['fit', optionsText.fitTitle]].map(([value, label]) => <button key={value} type="button" onClick={() => applyFitToAll(value)} className={`min-h-11 border px-3 text-xs font-black ${fitMode === value ? 'border-[#171717] bg-[#171717] text-white' : 'border-black/10'}`}>{label}</button>)}</div>
+            <div className="mb-5 grid gap-3 border border-[#262626]/[0.07] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+              <div><strong className="text-sm">{optionsText.fitMethod}</strong><p className="mt-1 text-xs leading-6 text-[#666666]">{fitMode === 'fill' ? optionsText.fillDescription : optionsText.fitDescription}</p></div>
+              <div className="grid grid-cols-2 gap-2">{[['fill', optionsText.fillTitle], ['fit', optionsText.fitTitle]].map(([value, label]) => <button key={value} type="button" onClick={() => applyFitToAll(value)} className={`min-h-11 border px-3 text-xs font-black ${fitMode === value ? 'border-[#262626] bg-[#262626] text-white' : 'border-[#262626]/10'}`}>{label}</button>)}</div>
             </div>
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-s-4 border-[#C6A56B] bg-[#C6A56B]/10 p-4">
-              <div><p className="text-xs font-bold text-black/50">{printSize} · {optionsText[material]} · {finish === 'matte' ? text.matte : finish === 'glossy' ? text.glossy : optionsText.none} · {optionsText[borderStyle]}</p><p className="mt-1 text-sm font-black">{totalCopies} {optionsText.quoteCopies}</p></div>
-              <div className="text-end"><span className="text-[10px] font-bold text-black/45">{optionsText.livePrice}</span><strong className="block text-2xl font-black">{quoteLoading ? '...' : formatMoney(displaySubtotal, language)}</strong></div>
+              <div><p className="text-xs font-bold text-[#666666]">{printSize} · {optionsText[material]} · {finish === 'matte' ? text.matte : finish === 'glossy' ? text.glossy : optionsText.none} · {optionsText[borderStyle]}</p><p className="mt-1 text-sm font-black">{totalCopies} {optionsText.quoteCopies}</p></div>
+              <div className="text-end"><span className="text-[10px] font-bold text-[#666666]">{optionsText.livePrice}</span><strong className="block text-2xl font-black">{quoteLoading ? '...' : formatMoney(displaySubtotal, language)}</strong></div>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {uploadedPhotos.map((photo) => (
-                <article key={photo.id} className="overflow-hidden border border-black/[0.08] bg-white">
+                <article key={photo.id} className="overflow-hidden border border-[#262626]/[0.08] bg-white">
                   <div className={`relative aspect-[4/3] overflow-hidden bg-[#eee] ${borderStyle === 'white_border' ? 'p-2' : ''}`}>
-                    {photo.preview ? <img src={photo.preview} alt={photo.name} className={`h-full w-full ${photo.crop?.mode === 'fill' ? 'object-cover' : 'object-contain'}`} style={{ transform: `rotate(${photo.rotation || 0}deg) scale(${photo.crop?.zoom || 1})`, objectPosition: `${photo.crop?.x || 50}% ${photo.crop?.y || 50}%` }} /> : <ImageIcon className="m-auto h-full text-black/15" />}
+                    {photo.preview ? <img src={photo.preview} alt={photo.name} className={`h-full w-full ${photo.crop?.mode === 'fill' ? 'object-cover' : 'object-contain'}`} style={{ transform: `rotate(${photo.rotation || 0}deg) scale(${photo.crop?.zoom || 1})`, objectPosition: `${photo.crop?.x || 50}% ${photo.crop?.y || 50}%` }} /> : <ImageIcon className="m-auto h-full text-[#666666]/35" />}
                   </div>
                   <div className="p-3">
                     <p className="hidden truncate text-xs font-black sm:block" title={photo.name}>{photo.name}</p>
                     <button type="button" onClick={() => setCropPhotoId(photo.id)} className="mb-2 text-[10px] font-black text-[#B97882] sm:hidden">{optionsText.details}</button>
-                    <div className="mt-3 flex items-center justify-between border-y border-black/[0.06] py-2">
-                      <span className="text-[10px] text-black/45">{text.copies}</span>
+                    <div className="mt-3 flex items-center justify-between border-y border-[#262626]/[0.06] py-2">
+                      <span className="text-[10px] text-[#666666]">{text.copies}</span>
                       <div className="flex items-center gap-2">
                         <button onClick={() => updatePhoto(photo.id, { copies: Math.max(1, photo.copies - 1) })}><Minus size={14} /></button>
                         <strong>{photo.copies}</strong>
@@ -895,8 +895,8 @@ export default function PrintBuilder() {
               ))}
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
-              <button type="button" onClick={() => setStep(2)} className="border border-black/10 bg-white px-6 py-3 text-sm font-black">{text.addMore}</button>
-              <button type="button" disabled={pendingPhotoUpdates > 0} onClick={goToSummary} className="flex flex-1 items-center justify-center gap-2 bg-[#171717] px-6 py-3 text-sm font-black text-white disabled:opacity-50">{text.summary} {direction === 'rtl' ? <ArrowLeft size={17} /> : <ArrowRight size={17} />}</button>
+              <button type="button" onClick={() => setStep(2)} className="border border-[#262626]/10 bg-white px-6 py-3 text-sm font-black">{text.addMore}</button>
+              <button type="button" disabled={pendingPhotoUpdates > 0} onClick={goToSummary} className="flex flex-1 items-center justify-center gap-2 bg-[#262626] px-6 py-3 text-sm font-black text-white disabled:opacity-50">{text.summary} {direction === 'rtl' ? <ArrowLeft size={17} /> : <ArrowRight size={17} />}</button>
             </div>
           </section>
         )}
@@ -905,30 +905,30 @@ export default function PrintBuilder() {
           <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
             <div className="bg-white p-5 sm:p-8">
               <h2 className="text-2xl font-black">{text.summary}</h2>
-              <div className="mt-7 grid grid-cols-2 gap-px bg-black/10 sm:grid-cols-4">
+              <div className="mt-7 grid grid-cols-2 gap-px bg-[#262626]/10 sm:grid-cols-4">
                 {[[optionsText.uploadedFiles, uploadedPhotos.length], [optionsText.totalPrints, totalCopies], [text.unitPrice, formatMoney(displayUnitPrice, language)], [optionsText.fitSummary, fitMode === 'fill' ? optionsText.fillTitle : optionsText.fitTitle]].map(([label, value]) => (
-                  <div key={label} className="bg-white p-4"><p className="text-[11px] text-black/45">{label}</p><p className="mt-2 text-xl font-black">{value}</p></div>
+                  <div key={label} className="bg-white p-4"><p className="text-[11px] text-[#666666]">{label}</p><p className="mt-2 text-xl font-black">{value}</p></div>
                 ))}
               </div>
               <div className="mt-8 flex flex-wrap gap-2">
-                <span className="border border-black/10 px-3 py-2 text-xs font-black">{printSize}</span>
-                <span className="border border-black/10 px-3 py-2 text-xs font-black">{optionsText[material]}</span>
-                <span className="border border-black/10 px-3 py-2 text-xs font-black">{finish === 'matte' ? text.matte : finish === 'glossy' ? text.glossy : optionsText.none}</span>
-                <span className="border border-black/10 px-3 py-2 text-xs font-black">{optionsText[borderStyle]}</span>
-                <span className="border border-black/10 px-3 py-2 text-xs font-black">{uploadedPhotos.length} {text.files}</span>
+                <span className="border border-[#262626]/10 px-3 py-2 text-xs font-black">{printSize}</span>
+                <span className="border border-[#262626]/10 px-3 py-2 text-xs font-black">{optionsText[material]}</span>
+                <span className="border border-[#262626]/10 px-3 py-2 text-xs font-black">{finish === 'matte' ? text.matte : finish === 'glossy' ? text.glossy : optionsText.none}</span>
+                <span className="border border-[#262626]/10 px-3 py-2 text-xs font-black">{optionsText[borderStyle]}</span>
+                <span className="border border-[#262626]/10 px-3 py-2 text-xs font-black">{uploadedPhotos.length} {text.files}</span>
               </div>
               <div className="mt-7 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">{uploadedPhotos.map((photo) => <div key={photo.id} className="relative aspect-square overflow-hidden bg-[#FAF9F7]">{photo.preview && <img src={photo.preview} alt="" className={`h-full w-full ${photo.crop?.mode === 'fill' ? 'object-cover' : 'object-contain'}`} />}<span className="absolute bottom-1 end-1 bg-white px-1.5 py-0.5 text-[9px] font-black">×{photo.copies}</span></div>)}</div>
-              <label className="mt-7 flex cursor-pointer items-start gap-3 border border-[#E8B4BC]/35 bg-[#E8B4BC]/10 p-4 text-sm font-bold leading-7"><input type="checkbox" checked={reviewConfirmed} onChange={(event) => setReviewConfirmed(event.target.checked)} className="mt-1 h-5 w-5 accent-[#171717]" /><span>{optionsText.reviewConsent}</span></label>
-              <div className="mt-5 border-s-4 border-[#C6A56B] bg-[#C6A56B]/10 p-4"><strong className="text-sm">{optionsText.recommendedProducts}</strong><p className="mt-1 text-xs leading-6 text-black/55">{optionsText.recommendedHint}</p></div>
+              <label className="mt-7 flex cursor-pointer items-start gap-3 border border-[#E8B4BC]/35 bg-[#E8B4BC]/10 p-4 text-sm font-bold leading-7"><input type="checkbox" checked={reviewConfirmed} onChange={(event) => setReviewConfirmed(event.target.checked)} className="mt-1 h-5 w-5 accent-[#262626]" /><span>{optionsText.reviewConsent}</span></label>
+              <div className="mt-5 border-s-4 border-[#C6A56B] bg-[#C6A56B]/10 p-4"><strong className="text-sm">{optionsText.recommendedProducts}</strong><p className="mt-1 text-xs leading-6 text-[#666666]">{optionsText.recommendedHint}</p></div>
             </div>
-            <aside className="border-t-4 border-[#C6A56B] bg-[#171717] p-6 text-white sm:p-8">
+            <aside className="border-t-4 border-[#C6A56B] bg-[#262626] p-6 text-white sm:p-8">
               <p className="text-sm text-white/50">{text.total}</p>
               <p className="mt-2 text-4xl font-black">{formatMoney(displaySubtotal, language)}</p>
               <div className="mt-6 space-y-3 border-y border-white/10 py-5 text-sm">
                 <div className="flex justify-between"><span className="text-white/50">{text.printCount}</span><strong>{draft?.total_copies || totalCopies}</strong></div>
                 <div className="flex justify-between"><span className="text-white/50">{text.unitPrice}</span><strong>{formatMoney(displayUnitPrice, language)}</strong></div>
               </div>
-              <button type="button" disabled={isSealing || !reviewConfirmed || photos.length !== uploadedPhotos.length} onClick={addToCart} className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 bg-white px-5 py-4 font-black text-[#171717] disabled:opacity-50">
+              <button type="button" disabled={isSealing || !reviewConfirmed || photos.length !== uploadedPhotos.length} onClick={addToCart} className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 bg-white px-5 py-4 font-black text-[#262626] disabled:opacity-50">
                 {isSealing ? <Loader2 size={18} className="animate-spin" /> : <ShoppingCart size={18} />} {text.addCart}
               </button>
               <button type="button" onClick={() => setStep(3)} className="mt-3 w-full px-5 py-3 text-sm font-bold text-white/60 hover:text-white">{text.edit}</button>
@@ -937,29 +937,29 @@ export default function PrintBuilder() {
         )}
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-[#FAF9F7]/95 p-3 shadow-[0_-8px_30px_rgba(0,0,0,.08)] backdrop-blur sm:hidden">
-        {step === 1 && <button type="button" disabled={!selectedVariant?.available || (!selectedVariantId.startsWith('legacy:') && displayUnitPrice <= 0)} onClick={() => { setStep(2); fileInputRef.current?.click(); }} className="min-h-12 w-full bg-[#171717] px-5 font-black text-white disabled:opacity-40">{text.continue} · {formatMoney(displaySubtotal, language)}</button>}
-        {step === 2 && <button type="button" disabled={!photos.length || activeUploads.length > 0 || failedPhotos.length > 0} onClick={goToReview} className="min-h-12 w-full bg-[#171717] px-5 font-black text-white disabled:opacity-40">{text.reviewButton} · {uploadedPhotos.length}/{photos.length}</button>}
-        {step === 3 && <button type="button" disabled={pendingPhotoUpdates > 0} onClick={goToSummary} className="min-h-12 w-full bg-[#171717] px-5 font-black text-white disabled:opacity-50">{text.summary} · {totalCopies} {text.copies}</button>}
-        {step === 4 && <button type="button" disabled={isSealing || !reviewConfirmed} onClick={addToCart} className="flex min-h-12 w-full items-center justify-center gap-2 bg-[#171717] px-5 font-black text-white disabled:opacity-40"><ShoppingCart size={18} /> {text.addCart} · {formatMoney(displaySubtotal, language)}</button>}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#262626]/10 bg-[#FAF9F7]/95 p-3 shadow-[0_-8px_30px_rgba(38,38,38,.08)] backdrop-blur sm:hidden">
+        {step === 1 && <button type="button" disabled={!selectedVariant?.available || (!selectedVariantId.startsWith('legacy:') && displayUnitPrice <= 0)} onClick={() => { setStep(2); fileInputRef.current?.click(); }} className="min-h-12 w-full bg-[#262626] px-5 font-black text-white disabled:opacity-40">{text.continue} · {formatMoney(displaySubtotal, language)}</button>}
+        {step === 2 && <button type="button" disabled={!photos.length || activeUploads.length > 0 || failedPhotos.length > 0} onClick={goToReview} className="min-h-12 w-full bg-[#262626] px-5 font-black text-white disabled:opacity-40">{text.reviewButton} · {uploadedPhotos.length}/{photos.length}</button>}
+        {step === 3 && <button type="button" disabled={pendingPhotoUpdates > 0} onClick={goToSummary} className="min-h-12 w-full bg-[#262626] px-5 font-black text-white disabled:opacity-50">{text.summary} · {totalCopies} {text.copies}</button>}
+        {step === 4 && <button type="button" disabled={isSealing || !reviewConfirmed} onClick={addToCart} className="flex min-h-12 w-full items-center justify-center gap-2 bg-[#262626] px-5 font-black text-white disabled:opacity-40"><ShoppingCart size={18} /> {text.addCart} · {formatMoney(displaySubtotal, language)}</button>}
       </div>
 
       <input ref={fileInputRef} type="file" className="hidden" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple onChange={(event) => { addFiles(event.target.files); event.target.value = ''; }} />
 
       {cropPhoto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4" onMouseDown={(event) => event.target === event.currentTarget && setCropPhotoId(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#262626]/55 p-4" onMouseDown={(event) => event.target === event.currentTarget && setCropPhotoId(null)}>
           <div className="w-full max-w-xl bg-[#FAF9F7] p-5 shadow-2xl sm:p-7">
             <div className="mb-5 flex items-center justify-between"><h3 className="text-xl font-black">{text.cropTitle}</h3><button onClick={() => setCropPhotoId(null)}><X size={22} /></button></div>
-            <div className={`mx-auto overflow-hidden bg-black/5 ${borderStyle === 'white_border' ? 'p-3' : ''} ${printSize === 'A4' ? 'aspect-[210/297] max-h-[45vh]' : printSize === 'A5' ? 'aspect-[148/210] max-h-[45vh]' : 'aspect-[3/2]'}`}>
+            <div className={`mx-auto overflow-hidden bg-[#262626]/5 ${borderStyle === 'white_border' ? 'p-3' : ''} ${printSize === 'A4' ? 'aspect-[210/297] max-h-[45vh]' : printSize === 'A5' ? 'aspect-[148/210] max-h-[45vh]' : 'aspect-[3/2]'}`}>
               <img src={cropPhoto.preview} alt="" className={`h-full w-full ${cropPhoto.crop?.mode === 'fill' ? 'object-cover' : 'object-contain'}`} style={{ transform: `rotate(${cropPhoto.rotation || 0}deg) scale(${cropPhoto.crop?.zoom || 1})`, objectPosition: `${cropPhoto.crop?.x || 50}% ${cropPhoto.crop?.y || 50}%` }} />
             </div>
             <div className="mt-5 grid grid-cols-2 gap-2">
-              {[["fit", text.fit], ["fill", text.fill]].map(([mode, label]) => <button key={mode} onClick={() => updatePhoto(cropPhoto.id, { crop: { ...cropPhoto.crop, mode } })} className={`border px-3 py-3 text-xs font-black ${cropPhoto.crop?.mode === mode ? 'border-[#171717] bg-[#171717] text-white' : 'border-black/10 bg-white'}`}>{label}</button>)}
+              {[["fit", text.fit], ["fill", text.fill]].map(([mode, label]) => <button key={mode} onClick={() => updatePhoto(cropPhoto.id, { crop: { ...cropPhoto.crop, mode } })} className={`border px-3 py-3 text-xs font-black ${cropPhoto.crop?.mode === mode ? 'border-[#262626] bg-[#262626] text-white' : 'border-[#262626]/10 bg-white'}`}>{label}</button>)}
             </div>
             {[['zoom', text.zoom, 1, 3, 0.05], ['x', text.positionX, 0, 100, 1], ['y', text.positionY, 0, 100, 1]].map(([key, label, min, max, stepValue]) => (
-              <label key={key} className="mt-4 block text-xs font-black">{label}<input type="range" min={min} max={max} step={stepValue} value={cropPhoto.crop?.[key] ?? (key === 'zoom' ? 1 : 50)} onChange={(event) => setPhotos((current) => current.map((photo) => photo.id === cropPhoto.id ? { ...photo, crop: { ...photo.crop, [key]: Number(event.target.value) } } : photo))} onMouseUp={() => updatePhoto(cropPhoto.id, { crop: photos.find((photo) => photo.id === cropPhoto.id)?.crop })} onTouchEnd={() => updatePhoto(cropPhoto.id, { crop: photos.find((photo) => photo.id === cropPhoto.id)?.crop })} className="mt-2 w-full accent-[#171717]" /></label>
+              <label key={key} className="mt-4 block text-xs font-black">{label}<input type="range" min={min} max={max} step={stepValue} value={cropPhoto.crop?.[key] ?? (key === 'zoom' ? 1 : 50)} onChange={(event) => setPhotos((current) => current.map((photo) => photo.id === cropPhoto.id ? { ...photo, crop: { ...photo.crop, [key]: Number(event.target.value) } } : photo))} onMouseUp={() => updatePhoto(cropPhoto.id, { crop: photos.find((photo) => photo.id === cropPhoto.id)?.crop })} onTouchEnd={() => updatePhoto(cropPhoto.id, { crop: photos.find((photo) => photo.id === cropPhoto.id)?.crop })} className="mt-2 w-full accent-[#262626]" /></label>
             ))}
-            <button type="button" onClick={() => setCropPhotoId(null)} className="mt-6 w-full bg-[#171717] px-5 py-3 font-black text-white">{text.close}</button>
+            <button type="button" onClick={() => setCropPhotoId(null)} className="mt-6 w-full bg-[#262626] px-5 py-3 font-black text-white">{text.close}</button>
           </div>
         </div>
       )}

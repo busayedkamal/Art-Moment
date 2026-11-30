@@ -20,17 +20,18 @@ export const COLORS = {
   goldDark:   '#8F713C',
 
   // ── الرمادي الفحمي — Charcoal Grey ──────────
-  charcoal:   '#171717',
-  charcoal60: 'rgba(23,23,23,0.60)',
-  charcoal40: 'rgba(23,23,23,0.40)',
-  charcoal15: 'rgba(23,23,23,0.15)',
-  charcoal08: 'rgba(23,23,23,0.08)',
+  charcoal:   '#262626',
+  charcoalHover: '#404040',
+  charcoal60: '#666666',
+  charcoal40: '#666666',
+  charcoal15: 'rgba(38,38,38,0.15)',
+  charcoal08: 'rgba(38,38,38,0.08)',
 
   // ── الأسطح — Surfaces ────────────────────────
   bg:         '#FAF9F7',   // خلفية التطبيق (Off-white)
   card:       '#FFFFFF',   // بطاقات ونوافذ
-  divider:    'rgba(23,23,23,0.12)',
-  overlay:    'rgba(23,23,23,0.40)',
+  divider:    'rgba(38,38,38,0.12)',
+  overlay:    'rgba(38,38,38,0.40)',
 };
 
 /**
@@ -50,8 +51,8 @@ export const CHART_COLORS = {
  * الظلال — Box Shadows
  */
 export const SHADOWS = {
-  card:    '0 2px 12px rgba(23,23,23,0.05)',
-  cardMd:  '0 10px 28px rgba(23,23,23,0.08)',
+  card:    '0 2px 12px rgba(38,38,38,0.05)',
+  cardMd:  '0 10px 28px rgba(38,38,38,0.08)',
   pink:    '0 4px 14px rgba(232,180,188,0.24)',
   gold:    '0 4px 14px rgba(198,165,107,0.24)',
 };

@@ -251,7 +251,7 @@ export default function Reports() {
   }, [storeOrders]);
 
   // ألوان الرسوم البيانية — متوافقة مع هوية لحظة فن
-  const CHART_COLORS = ['#E8B4BC', '#C6A56B', '#171717', '#ef4444', '#C48A92'];
+  const CHART_COLORS = ['#E8B4BC', '#C6A56B', '#262626', '#ef4444', '#C48A92'];
 
   const generateReturnOfferMsg = () => {
     const customersMap = {};
@@ -310,7 +310,7 @@ export default function Reports() {
     return { totalA4, totalA5, total4x6, totalAlbums };
   }, [orders]);
 
-  const PIE_COLORS = ['#E8B4BC', '#C6A56B', '#171717'];
+  const PIE_COLORS = ['#E8B4BC', '#C6A56B', '#262626'];
   const pieData = useMemo(() => [
     { name: 'صور 4x6', value: customerInsights.total4x6 },
     { name: 'صور A4', value: customerInsights.totalA4 },
@@ -383,13 +383,13 @@ export default function Reports() {
               .sort((a, b) => b[1] - a[1])
               .map(([name, amount]) => (
                 <li key={name} className="flex justify-between items-center gap-3 text-sm border-b border-emerald-50 pb-2 last:border-0 last:pb-0">
-                  <span className="text-[#171717]/80 font-medium truncate">{name}</span>
+                  <span className="text-[#666666] font-medium truncate">{name}</span>
                   <span className="font-bold text-emerald-600 whitespace-nowrap">{amount.toLocaleString()} <RiyalSign /></span>
                 </li>
               ))}
           </ul>
         ) : (
-          <p className="text-xs text-[#171717]/40 text-center py-2">لا توجد دفعات مسجلة</p>
+          <p className="text-xs text-[#666666] text-center py-2">لا توجد دفعات مسجلة</p>
         )}
       </section>
 
@@ -403,13 +403,13 @@ export default function Reports() {
               .sort((a, b) => b[1] - a[1])
               .map(([category, amount]) => (
                 <li key={category} className="flex justify-between items-center gap-3 text-sm border-b border-red-50 pb-2 last:border-0 last:pb-0">
-                  <span className="text-[#171717]/80 font-medium truncate">{category}</span>
+                  <span className="text-[#666666] font-medium truncate">{category}</span>
                   <span className="font-bold text-red-500 whitespace-nowrap">{amount.toLocaleString()} <RiyalSign /></span>
                 </li>
               ))}
           </ul>
         ) : (
-          <p className="text-xs text-[#171717]/40 text-center py-2">لا توجد مصروفات مسجلة</p>
+          <p className="text-xs text-[#666666] text-center py-2">لا توجد مصروفات مسجلة</p>
         )}
       </section>
     </div>
@@ -418,22 +418,22 @@ export default function Reports() {
   if (loading) return (
     <div className="flex flex-col items-center justify-center py-32">
       <div className="w-10 h-10 border-4 border-[#E8B4BC]/20 border-t-[#E8B4BC] rounded-full animate-spin mb-4"></div>
-      <p className="text-sm text-[#171717]/50 font-medium">جاري تحليل البيانات...</p>
+      <p className="text-sm text-[#666666] font-medium">جاري تحليل البيانات...</p>
     </div>
   );
 
   return (
-    <div className="w-full space-y-8 pb-20 text-[#171717]">
+    <div className="w-full space-y-8 pb-20 text-[#262626]">
 
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start gap-4 pt-1">
         <div>
-          <h1 className="text-2xl font-black text-[#171717] tracking-tight">التقرير المالي الذكي</h1>
-          <p className="text-sm text-[#171717]/50 mt-0.5">نظرة شاملة على الأداء المالي مع تحليلات ذكية</p>
+          <h1 className="text-2xl font-black text-[#262626] tracking-tight">التقرير المالي الذكي</h1>
+          <p className="text-sm text-[#666666] mt-0.5">نظرة شاملة على الأداء المالي مع تحليلات ذكية</p>
         </div>
         <button
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] text-white rounded-xl hover:bg-[#333] transition-colors shadow-lg shadow-[#171717]/20 text-sm font-bold shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#262626] text-white rounded-xl hover:bg-[#404040] transition-colors shadow-lg shadow-[#262626]/20 text-sm font-bold shrink-0"
         >
           <Download size={16} /> طباعة التقرير
         </button>
@@ -450,8 +450,8 @@ export default function Reports() {
               <TrendingUp size={15}/>
             </div>
           </div>
-          <h3 className="text-xl font-black text-[#171717]">{analytics.totals.totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
-          <span className="mt-1 block text-[9px] leading-tight text-[#171717]/40">طباعة {analytics.totals.printCollected.toFixed(0)} + متجر {analytics.totals.storeCollected.toFixed(0)} + باقات {analytics.totals.packageCollected.toFixed(0)}</span>
+          <h3 className="text-xl font-black text-[#262626]">{analytics.totals.totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
+          <span className="mt-1 block text-[9px] leading-tight text-[#666666]">طباعة {analytics.totals.printCollected.toFixed(0)} + متجر {analytics.totals.storeCollected.toFixed(0)} + باقات {analytics.totals.packageCollected.toFixed(0)}</span>
         </div>
 
         {/* إجمالي المصروفات */}
@@ -463,7 +463,7 @@ export default function Reports() {
             </div>
           </div>
           <h3 className="text-xl font-black text-red-500">{analytics.totals.totalExpenses.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
-          <span className="text-[10px] text-[#171717]/40">إجمالي الصرف المسجل</span>
+          <span className="text-[10px] text-[#666666]">إجمالي الصرف المسجل</span>
         </div>
 
         {/* الصافي المحصل */}
@@ -487,11 +487,11 @@ export default function Reports() {
             </div>
           </div>
           <h3 className="text-xl font-black text-amber-700">{analytics.totals.totalDebt.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
-          <span className="text-[10px] text-[#171717]/40">منها مسلّم {analytics.totals.outstandingDeliveredDebts.toFixed(2)}</span>
+          <span className="text-[10px] text-[#666666]">منها مسلّم {analytics.totals.outstandingDeliveredDebts.toFixed(2)}</span>
         </div>
 
         {/* الصافي المتوقع */}
-        <div className="bg-[#171717] p-4 rounded-xl shadow-sm col-span-1">
+        <div className="bg-[#262626] p-4 rounded-xl shadow-sm col-span-1">
           <div className="flex justify-between items-start mb-2">
             <p className="text-xs text-white/80 font-bold">الصافي المتوقع</p>
             <div className="w-8 h-8 bg-white/15 text-white rounded-lg flex items-center justify-center shrink-0">
@@ -511,21 +511,21 @@ export default function Reports() {
             </div>
           </div>
           <h3 className="text-xl font-black text-[#C6A56B]">{(analytics.totals.packagesTotal || 0).toLocaleString()}</h3>
-          <span className="text-[10px] text-[#171717]/40">مشحون {(analytics.totals.packagesCreditsAdded || 0).toFixed(0)} − مستخدم {(analytics.totals.packagesRedeemed || 0).toFixed(0)}</span>
+          <span className="text-[10px] text-[#666666]">مشحون {(analytics.totals.packagesCreditsAdded || 0).toFixed(0)} − مستخدم {(analytics.totals.packagesRedeemed || 0).toFixed(0)}</span>
         </div>
 
       </div>
 
       {/* --- Store Financials Section --- */}
       <div className="mt-8 mb-4">
-        <h3 className="text-lg font-black text-[#171717] flex items-center gap-2 mb-4">
+        <h3 className="text-lg font-black text-[#262626] flex items-center gap-2 mb-4">
           <ShoppingBag className="text-[#C6A56B]" size={20} /> أداء المتجر (المنتجات الجاهزة)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-white p-5 rounded-2xl border border-[#E8B4BC]/20 shadow-sm flex items-center justify-between">
             <div>
-              <p className="text-xs text-[#171717]/60 font-bold mb-1">مبيعات المتجر</p>
-              <h3 className="text-xl font-black text-[#171717]">{storeStats.sales.toFixed(2)} <span className="text-xs">ر.س</span></h3>
+              <p className="text-xs text-[#666666] font-bold mb-1">مبيعات المتجر</p>
+              <h3 className="text-xl font-black text-[#262626]">{storeStats.sales.toFixed(2)} <span className="text-xs">ر.س</span></h3>
             </div>
             <div className="w-10 h-10 rounded-full bg-[#E8B4BC]/10 flex items-center justify-center text-[#E8B4BC]"><ShoppingBag size={20} /></div>
           </div>
@@ -548,7 +548,7 @@ export default function Reports() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-[#E8B4BC]/15 shadow-sm">
-          <h3 className="font-bold text-[#171717] mb-6">📈 دفعات الطباعة والمصروفات</h3>
+          <h3 className="font-bold text-[#262626] mb-6">📈 دفعات الطباعة والمصروفات</h3>
           <div className="h-72 w-full dir-ltr">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={analytics.monthlyData}>
@@ -575,7 +575,7 @@ export default function Reports() {
           </div>
         </div>
         <div className="bg-white p-6 rounded-2xl border border-[#E8B4BC]/15 shadow-sm">
-          <h3 className="font-bold text-[#171717] mb-2">💸 توزيع المصروفات</h3>
+          <h3 className="font-bold text-[#262626] mb-2">💸 توزيع المصروفات</h3>
           <div style={{ width: '100%', height: 300, direction: 'ltr' }}>
             {analytics.expenseData.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
@@ -592,7 +592,7 @@ export default function Reports() {
                   <Legend verticalAlign="bottom" height={36} iconType="circle"/>
                 </PieChart>
               </ResponsiveContainer>
-            ) : <div className="flex items-center justify-center h-full text-[#171717]/50">لا توجد بيانات</div>}
+            ) : <div className="flex items-center justify-center h-full text-[#666666]">لا توجد بيانات</div>}
           </div>
         </div>
       </div>
@@ -601,7 +601,7 @@ export default function Reports() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white p-6 rounded-2xl border border-[#E8B4BC]/15 shadow-sm overflow-hidden relative">
           <div className="flex justify-between items-center mb-6">
-            <h3 className="font-bold text-[#171717] flex items-center gap-2">
+            <h3 className="font-bold text-[#262626] flex items-center gap-2">
               <Activity size={18} className="text-[#C6A56B]"/> دراسة الجدوى الحية
             </h3>
             <span className="text-[10px] bg-[#E8B4BC]/12 text-[#C6A56B] px-2 py-1 rounded-lg border border-[#E8B4BC]/20">
@@ -613,13 +613,13 @@ export default function Reports() {
             {/* 1. كفاءة التشغيل */}
             <div className="grid grid-cols-2 gap-4">
               <div className="p-3 bg-[#FAF9F7] rounded-xl border border-[#E8B4BC]/10">
-                <p className="text-[10px] text-[#171717]/60 mb-1">متوسط قيمة الطلب (AOV)</p>
-                <p className="text-lg font-bold text-[#171717]/80">
+                <p className="text-[10px] text-[#666666] mb-1">متوسط قيمة الطلب (AOV)</p>
+                <p className="text-lg font-bold text-[#666666]">
                   {analytics.totals.avgOrderValue} <RiyalSign size="0.65em" />
                 </p>
               </div>
               <div className="p-3 bg-[#FAF9F7] rounded-xl border border-[#E8B4BC]/10">
-                <p className="text-[10px] text-[#171717]/60 mb-1">صافي الربح لكل طلب</p>
+                <p className="text-[10px] text-[#666666] mb-1">صافي الربح لكل طلب</p>
                 <p className={`text-lg font-bold ${analytics.totals.netProfit > 0 ? 'text-emerald-600' : 'text-red-500'}`}>
                   {Math.round(analytics.totals.netProfit / (analytics.totals.totalOrders || 1))} <RiyalSign size="0.65em" />
                 </p>
@@ -629,8 +629,8 @@ export default function Reports() {
             {/* 2. مؤشر الاستدامة (نقطة التعادل) */}
             <div>
               <div className="flex justify-between text-xs mb-2">
-                <span className="text-[#171717]/70 font-bold">تغطية المصروفات</span>
-                <span className="text-[#171717]/50">
+                <span className="text-[#666666] font-bold">تغطية المصروفات</span>
+                <span className="text-[#666666]">
                   {Math.round((analytics.totals.totalRevenue / (analytics.totals.totalExpenses || 1)) * 100)}%
                 </span>
               </div>
@@ -642,7 +642,7 @@ export default function Reports() {
                   style={{ width: `${Math.min(100, (analytics.totals.totalRevenue / (analytics.totals.totalExpenses || 1)) * 100)}%` }}
                 ></div>
               </div>
-              <p className="text-[10px] text-[#171717]/50 mt-1.5">
+              <p className="text-[10px] text-[#666666] mt-1.5">
                 {analytics.totals.netProfit >= 0 
                   ? "✅ المشروع يغطي تكاليفه ويحقق أرباحاً." 
                   : "⚠️ الدخل الحالي لا يغطي كامل المصروفات."}
@@ -665,8 +665,8 @@ export default function Reports() {
                   }
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#171717]/80">مؤشر النمو الشهري</p>
-                  <p className="text-[10px] text-[#171717]/50">
+                  <p className="text-xs font-bold text-[#666666]">مؤشر النمو الشهري</p>
+                  <p className="text-[10px] text-[#666666]">
                     {analytics.monthlyData.length > 1 
                       ? `مقارنة بالشهر السابق (${analytics.monthlyData[analytics.monthlyData.length-2].name})`
                       : "لا توجد بيانات كافية للمقارنة"
@@ -682,7 +682,7 @@ export default function Reports() {
 {/* بطاقة محفز النمو وفرص المبيعات (كبديل للمناطق الجغرافية) */}
         <div className="bg-white p-6 rounded-2xl border border-[#E8B4BC]/15 shadow-sm flex flex-col justify-between">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold text-[#171717] flex items-center gap-2">
+            <h3 className="font-bold text-[#262626] flex items-center gap-2">
               <TrendingUp size={18} className="text-[#C6A56B]"/> محفز النمو الشهري
             </h3>
             <span className="text-[10px] bg-[#C6A56B]/10 text-[#C6A56B] px-2 py-1 rounded-lg font-bold">
@@ -712,13 +712,13 @@ export default function Reports() {
                 {/* شريط تقدم الهدف المالي */}
                 <div>
                   <div className="flex justify-between text-xs mb-2">
-                    <span className="text-[#171717]/70 font-bold">تخطي مبيعات الشهر الماضي</span>
+                    <span className="text-[#666666] font-bold">تخطي مبيعات الشهر الماضي</span>
                     <span className="font-bold text-[#C6A56B]">{target.toLocaleString(undefined, {maximumFractionDigits: 0})} <RiyalSign /></span>
                   </div>
                   <div className="w-full bg-[#FAF9F7] rounded-full h-3 mb-2 overflow-hidden border border-[#E8B4BC]/10 relative">
                     <div className="bg-gradient-to-r from-[#E8B4BC] to-[#C6A56B] h-full rounded-full transition-all duration-1000" style={{ width: `${progress}%` }}></div>
                   </div>
-                  <p className="text-[10px] text-[#171717]/60 text-center">
+                  <p className="text-[10px] text-[#666666] text-center">
                     {remaining > 0 
                       ? <span>باقي {remaining.toLocaleString(undefined, {maximumFractionDigits: 0})} <RiyalSign /> لتحطيم الرقم القياسي 💪</span>
                       : '🎉 بطل! لقد حققت هدف النمو بنجاح!'}
@@ -746,7 +746,7 @@ export default function Reports() {
         </div>
       </div>
 
-      <div className="bg-gradient-to-r from-[#171717] to-[#343434] rounded-2xl p-6 text-white shadow-lg flex flex-col md:flex-row justify-between items-center gap-6">
+      <div className="bg-gradient-to-r from-[#262626] to-[#343434] rounded-2xl p-6 text-white shadow-lg flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="flex-1">
           <h3 className="text-lg font-bold flex items-center gap-2 mb-2"><Users className="text-[#C6A56B]"/> استعادة العملاء (Churn)</h3>
           <p className="text-sm text-white/80 mb-4">هؤلاء العملاء لم يطلبوا منذ 3 أشهر. انسخ كود الخصم وأرسله لهم!</p>
@@ -754,7 +754,7 @@ export default function Reports() {
             {analytics.churnedList.length > 0 ? analytics.churnedList.map(c => (
               <div key={c.phone} className="bg-white/10 px-3 py-1.5 rounded-lg text-xs flex items-center gap-2">
                 <span>{c.name}</span>
-                <span className="text-[#171717]/50">|</span>
+                <span className="text-[#666666]">|</span>
                 <span className="font-mono">{format(c.date, 'MM/yy')}</span>
               </div>
             )) : <span className="text-sm text-emerald-400 font-bold">رائع! جميع عملائك نشطون 👏</span>}
@@ -762,7 +762,7 @@ export default function Reports() {
         </div>
         <button 
           onClick={() => { navigator.clipboard.writeText("اشتقنا لك! استخدم كود WELCOMEBACK لخصم 15% على طلبك القادم."); toast.success("تم نسخ الرسالة"); }}
-          className="bg-white text-[#171717] px-6 py-3 rounded-xl font-bold text-sm hover:bg-[#E8B4BC]/10 transition-colors flex items-center gap-2 shadow-lg"
+          className="bg-white text-[#262626] px-6 py-3 rounded-xl font-bold text-sm hover:bg-[#E8B4BC]/10 transition-colors flex items-center gap-2 shadow-lg"
         >
           <Copy size={16}/> نسخ عرض العودة
         </button>
@@ -770,7 +770,7 @@ export default function Reports() {
 
       {/* ✅ جدول التفاصيل الشهرية الديناميكي ✅ */}
       <div className="bg-white rounded-2xl border border-[#E8B4BC]/15 overflow-hidden">
-        <div className="p-4 border-b border-[#E8B4BC]/10 bg-[#FAF9F7]/50"><h3 className="font-bold text-[#171717]/80 text-sm">التفاصيل الشهرية للطباعة</h3></div>
+        <div className="p-4 border-b border-[#E8B4BC]/10 bg-[#FAF9F7]/50"><h3 className="font-bold text-[#666666] text-sm">التفاصيل الشهرية للطباعة</h3></div>
         <div className="divide-y divide-[#E8B4BC]/15">
           {yearlyMonthlyDetails.map((yearGroup) => {
             const isYearExpanded = expandedYear === yearGroup.year;
@@ -788,22 +788,22 @@ export default function Reports() {
                       <ChevronDown size={17} />
                     </span>
                     <span>
-                      <span className="block font-black text-[#171717]">سنة {yearGroup.year}</span>
-                      <span className="block mt-1 text-xs text-[#171717]/45">{yearGroup.months.length} {yearGroup.months.length === 1 ? 'شهر' : 'أشهر'}</span>
+                      <span className="block font-black text-[#262626]">سنة {yearGroup.year}</span>
+                      <span className="block mt-1 text-xs text-[#666666]">{yearGroup.months.length} {yearGroup.months.length === 1 ? 'شهر' : 'أشهر'}</span>
                     </span>
                   </span>
                   <dl className="hidden sm:grid grid-cols-3 gap-8 text-xs">
                     <div>
-                      <dt className="text-[#171717]/40 mb-1">دفعات الطباعة</dt>
+                      <dt className="text-[#666666] mb-1">دفعات الطباعة</dt>
                       <dd className="font-black text-emerald-600">{yearGroup.revenue.toLocaleString()} <RiyalSign /></dd>
                     </div>
                     <div>
-                      <dt className="text-[#171717]/40 mb-1">الصافي</dt>
+                      <dt className="text-[#666666] mb-1">الصافي</dt>
                       <dd className={`font-black ${yearGroup.profit >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>{yearGroup.profit.toLocaleString()} <RiyalSign /></dd>
                     </div>
                     <div>
-                      <dt className="text-[#171717]/40 mb-1">الطلبات</dt>
-                      <dd className="font-black text-[#171717]">{yearGroup.orders}</dd>
+                      <dt className="text-[#666666] mb-1">الطلبات</dt>
+                      <dd className="font-black text-[#262626]">{yearGroup.orders}</dd>
                     </div>
                   </dl>
                 </button>
@@ -824,16 +824,16 @@ export default function Reports() {
                               aria-expanded={isExpanded}
                             >
                               <div className="flex items-center justify-between gap-3 mb-4">
-                                <span className="font-black text-sm text-[#171717]">{monthLabel}</span>
+                                <span className="font-black text-sm text-[#262626]">{monthLabel}</span>
                                 <span className={`w-7 h-7 inline-flex items-center justify-center rounded-lg text-[#E8B4BC] bg-[#E8B4BC]/10 transition-transform ${isExpanded ? 'rotate-180' : ''}`}>
                                   <ChevronDown size={15} />
                                 </span>
                               </div>
                               <dl className="grid grid-cols-2 gap-x-5 gap-y-4 text-xs">
-                                <div><dt className="text-[#171717]/45 mb-1">دفعات الطباعة</dt><dd className="font-black text-emerald-600">{row.revenue.toLocaleString()} <RiyalSign /></dd></div>
-                                <div><dt className="text-[#171717]/45 mb-1">المصروفات</dt><dd className="font-black text-red-500">{row.expenses.toLocaleString()} <RiyalSign /></dd></div>
-                                <div><dt className="text-[#171717]/45 mb-1">الصافي</dt><dd className={`font-black ${(row.profit || 0) >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>{(row.profit || 0).toLocaleString()} <RiyalSign /></dd></div>
-                                <div><dt className="text-[#171717]/45 mb-1">الطلبات</dt><dd className="font-black text-[#171717]">{row.orders}</dd></div>
+                                <div><dt className="text-[#666666] mb-1">دفعات الطباعة</dt><dd className="font-black text-emerald-600">{row.revenue.toLocaleString()} <RiyalSign /></dd></div>
+                                <div><dt className="text-[#666666] mb-1">المصروفات</dt><dd className="font-black text-red-500">{row.expenses.toLocaleString()} <RiyalSign /></dd></div>
+                                <div><dt className="text-[#666666] mb-1">الصافي</dt><dd className={`font-black ${(row.profit || 0) >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>{(row.profit || 0).toLocaleString()} <RiyalSign /></dd></div>
+                                <div><dt className="text-[#666666] mb-1">الطلبات</dt><dd className="font-black text-[#262626]">{row.orders}</dd></div>
                               </dl>
                             </button>
                             {isExpanded && (
@@ -848,7 +848,7 @@ export default function Reports() {
 
                     <div className="hidden md:block overflow-x-auto">
                       <table className="w-full text-right text-sm min-w-[500px]">
-                        <thead className="bg-[#FAF9F7] text-[#171717]/60">
+                        <thead className="bg-[#FAF9F7] text-[#666666]">
                           <tr>
                             <th className="px-6 py-4">الشهر</th>
                             <th className="px-6 py-4">دفعات الطباعة</th>

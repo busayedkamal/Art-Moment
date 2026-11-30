@@ -14,11 +14,11 @@ import { normalizeProductOptions } from '../utils/productOptions';
 const CAT_CONFIG = {
   albums:   { label: 'ألبومات', bg: 'bg-[#E8B4BC]', text: 'text-[#E8B4BC]', icon: Package },
   frames:   { label: 'إطارات', bg: 'bg-[#C6A56B]', text: 'text-[#C6A56B]', icon: Frame },
-  stickers: { label: 'ملصقات', bg: 'bg-[#171717]', text: 'text-[#171717]', icon: StickyNote },
+  stickers: { label: 'ملصقات', bg: 'bg-[#262626]', text: 'text-[#262626]', icon: StickyNote },
 };
 
 const getCatStyle = (cat) =>
-  CAT_CONFIG[cat] || { label: cat, bg: 'bg-[#FAF9F7]', text: 'text-[#171717]', icon: Package };
+  CAT_CONFIG[cat] || { label: cat, bg: 'bg-[#FAF9F7]', text: 'text-[#262626]', icon: Package };
 
 const normalizeFaqs = (value) => (Array.isArray(value) ? value : [])
   .map((item) => ({
@@ -339,18 +339,18 @@ export default function ProductManagement() {
 
   /* ══════════════════════════════════════════════════════════════ */
   return (
-    <div className="min-h-screen bg-[#FAF9F7] font-[Tajawal] text-[#171717]" dir="rtl">
+    <div className="min-h-screen bg-[#FAF9F7] font-[Tajawal] text-[#262626]" dir="rtl">
 
       {/* ── Header ── */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-white p-6 rounded-3xl border border-[#E8B4BC]/20 shadow-sm">
         <div>
-          <h1 className="text-2xl font-black text-[#171717] mb-1">إدارة متجر لحظة فن 🛍️</h1>
+          <h1 className="text-2xl font-black text-[#262626] mb-1">إدارة متجر لحظة فن 🛍️</h1>
           <p className="text-sm font-bold text-[#E8B4BC]">{products.length} منتج مسجّل</p>
         </div>
         <div className="flex items-center gap-3">
           <a
             href="/store" target="_blank" rel="noreferrer"
-            className="flex items-center gap-2 bg-[#FAF9F7] text-[#171717] hover:text-[#E8B4BC] px-5 py-2.5 rounded-xl font-bold transition-colors border border-[#E8B4BC]/20 text-sm"
+            className="flex items-center gap-2 bg-[#FAF9F7] text-[#262626] hover:text-[#E8B4BC] px-5 py-2.5 rounded-xl font-bold transition-colors border border-[#E8B4BC]/20 text-sm"
           >
             عرض المتجر <ExternalLink size={16} />
           </a>
@@ -367,7 +367,7 @@ export default function ProductManagement() {
       <div className="flex overflow-x-auto gap-3 pb-4 mb-6">
         <button
           onClick={() => setCatFilter('all')}
-          className={`px-6 py-2 rounded-full font-bold text-sm transition-all whitespace-nowrap border ${catFilter === 'all' ? 'bg-[#171717] text-white border-[#171717]' : 'bg-white text-[#171717] border-[#E8B4BC]/20 hover:bg-[#FAF9F7]'}`}
+          className={`px-6 py-2 rounded-full font-bold text-sm transition-all whitespace-nowrap border ${catFilter === 'all' ? 'bg-[#262626] text-white border-[#262626]' : 'bg-white text-[#262626] border-[#E8B4BC]/20 hover:bg-[#FAF9F7]'}`}
         >
           الكل ({products.length})
         </button>
@@ -390,10 +390,10 @@ export default function ProductManagement() {
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-20">
           <Loader2 size={32} className="animate-spin text-[#E8B4BC] mb-4" />
-          <p className="font-bold text-[#171717]/70">جاري تحميل المنتجات...</p>
+          <p className="font-bold text-[#666666]">جاري تحميل المنتجات...</p>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 text-[#171717]/40 font-bold">
+        <div className="text-center py-20 text-[#666666] font-bold">
           {products.length === 0 ? 'لا توجد منتجات بعد — ابدأ بإضافة أول منتج' : 'لا توجد منتجات في هذه الفئة'}
         </div>
       ) : (
@@ -428,8 +428,8 @@ export default function ProductManagement() {
 
                 {/* تفاصيل */}
                 <div className="p-5 flex-1 flex flex-col">
-                  <h3 className="font-black text-[#171717] text-base line-clamp-2 leading-snug mb-1">{product.name}</h3>
-                  <p className="text-xs text-[#171717]/60 line-clamp-2 mb-4 flex-1">{product.description || 'لا يوجد وصف'}</p>
+                  <h3 className="font-black text-[#262626] text-base line-clamp-2 leading-snug mb-1">{product.name}</h3>
+                  <p className="text-xs text-[#666666] line-clamp-2 mb-4 flex-1">{product.description || 'لا يوجد وصف'}</p>
 
                   <div className="flex items-end justify-between mb-4">
                     <span className="font-black text-2xl text-[#E8B4BC] leading-none">{product.price} <span className="text-xs">ر.س</span></span>
@@ -441,14 +441,14 @@ export default function ProductManagement() {
                       }`}>
                         {product.stockQuantity === 0 ? 'نفد' : `${product.stockQuantity} قطعة`}
                       </span>
-                      <span className="text-[10px] text-[#171717]/40 font-bold">#{product.sortOrder}</span>
+                      <span className="text-[10px] text-[#666666] font-bold">#{product.sortOrder}</span>
                     </div>
                   </div>
 
                   <div className="flex gap-2 pt-4 border-t border-[#FAF9F7]">
                     <button
                       onClick={() => openEdit(product)}
-                      className="flex-1 bg-[#FAF9F7] hover:bg-[#E8B4BC]/10 text-[#171717] py-2 rounded-xl text-xs font-bold transition-colors flex justify-center items-center gap-1"
+                      className="flex-1 bg-[#FAF9F7] hover:bg-[#E8B4BC]/10 text-[#262626] py-2 rounded-xl text-xs font-bold transition-colors flex justify-center items-center gap-1"
                     >
                       <Edit3 size={14} /> تعديل
                     </button>
@@ -474,12 +474,12 @@ export default function ProductManagement() {
 
       {/* ══ Modal الإضافة/التعديل ══ */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#262626]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl my-auto animate-in zoom-in-95 duration-200">
 
             <div className="p-6 border-b border-[#FAF9F7] flex justify-between items-center bg-[#FAF9F7]/50 rounded-t-3xl">
-              <h2 className="text-xl font-black text-[#171717]">{isEdit ? 'تعديل المنتج' : 'إضافة منتج جديد'}</h2>
-              <button onClick={() => setIsModalOpen(false)} className="p-2 bg-white rounded-full text-[#171717]/50 hover:text-red-500 shadow-sm transition-colors">
+              <h2 className="text-xl font-black text-[#262626]">{isEdit ? 'تعديل المنتج' : 'إضافة منتج جديد'}</h2>
+              <button onClick={() => setIsModalOpen(false)} className="p-2 bg-white rounded-full text-[#666666] hover:text-red-500 shadow-sm transition-colors">
                 <X size={18} />
               </button>
             </div>
@@ -488,43 +488,43 @@ export default function ProductManagement() {
 
               {/* الاسم */}
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1.5">اسم المنتج <span className="text-red-500">*</span></label>
+                <label className="block text-sm font-bold text-[#262626] mb-1.5">اسم المنتج <span className="text-red-500">*</span></label>
                 <input
                   type="text" value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                   placeholder="مثال: ألبوم جلدي أسود"
-                  className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] focus:ring-2 ring-[#E8B4BC]/20 transition-all font-bold text-[#171717]"
+                  className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] focus:ring-2 ring-[#E8B4BC]/20 transition-all font-bold text-[#262626]"
                 />
               </div>
 
               <div dir="ltr">
-                <label className="block text-left text-sm font-bold text-[#171717] mb-1.5">Product name in English</label>
+                <label className="block text-left text-sm font-bold text-[#262626] mb-1.5">Product name in English</label>
                 <input
                   type="text" value={form.nameEn}
                   onChange={e => setForm(f => ({ ...f, nameEn: e.target.value }))}
                   placeholder="Example: Green photo album"
-                  className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] focus:ring-2 ring-[#E8B4BC]/20 transition-all font-bold text-[#171717]"
+                  className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] focus:ring-2 ring-[#E8B4BC]/20 transition-all font-bold text-[#262626]"
                 />
               </div>
 
               {/* الوصف */}
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1.5">الوصف (اختياري)</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1.5">الوصف (اختياري)</label>
                 <textarea
                   rows="2" value={form.description}
                   onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
                   placeholder="وصف مختصر للمنتج..."
-                  className="w-full resize-none bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] focus:ring-2 ring-[#E8B4BC]/20 transition-all text-sm text-[#171717]"
+                  className="w-full resize-none bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] focus:ring-2 ring-[#E8B4BC]/20 transition-all text-sm text-[#262626]"
                 />
               </div>
 
               <div dir="ltr">
-                <label className="block text-left text-sm font-bold text-[#171717] mb-1.5">Description in English (optional)</label>
+                <label className="block text-left text-sm font-bold text-[#262626] mb-1.5">Description in English (optional)</label>
                 <textarea
                   rows="2" value={form.descriptionEn}
                   onChange={e => setForm(f => ({ ...f, descriptionEn: e.target.value }))}
                   placeholder="A short product description..."
-                  className="w-full resize-none bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] focus:ring-2 ring-[#E8B4BC]/20 transition-all text-sm text-[#171717]"
+                  className="w-full resize-none bg-[#FAF9F7] border border-[#E8B4BC]/30 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] focus:ring-2 ring-[#E8B4BC]/20 transition-all text-sm text-[#262626]"
                 />
               </div>
 
@@ -532,8 +532,8 @@ export default function ProductManagement() {
               <div className="rounded-2xl border border-[#C6A56B]/20 bg-[#C6A56B]/5 p-4">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-sm font-black text-[#171717]">خيارات وخصائص المنتج</h3>
-                    <p className="mt-1 text-[10px] font-bold text-[#171717]/50">
+                    <h3 className="text-sm font-black text-[#262626]">خيارات وخصائص المنتج</h3>
+                    <p className="mt-1 text-[10px] font-bold text-[#666666]">
                       مثل المقاس أو اللون أو الخامة. اتركيها فارغة للمنتج الذي لا يحتاج اختياراً.
                     </p>
                   </div>
@@ -559,7 +559,7 @@ export default function ProductManagement() {
                 </div>
 
                 {(form.productOptions || []).length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-[#C6A56B]/25 bg-white/60 px-4 py-5 text-center text-xs font-bold text-[#171717]/45">
+                  <div className="rounded-xl border border-dashed border-[#C6A56B]/25 bg-white/60 px-4 py-5 text-center text-xs font-bold text-[#666666]">
                     لا توجد خصائص لهذا المنتج.
                   </div>
                 ) : (
@@ -568,7 +568,7 @@ export default function ProductManagement() {
                       <div key={option.id || optionIndex} className="rounded-xl border border-[#C6A56B]/15 bg-white p-3">
                         <div className="grid gap-3 sm:grid-cols-2">
                           <div>
-                            <label className="mb-1 block text-[10px] font-black text-[#171717]/55">اسم الخاصية</label>
+                            <label className="mb-1 block text-[10px] font-black text-[#666666]">اسم الخاصية</label>
                             <input
                               value={option.name || ''}
                               onChange={(event) => setForm((current) => ({
@@ -582,7 +582,7 @@ export default function ProductManagement() {
                             />
                           </div>
                           <div dir="ltr">
-                            <label className="mb-1 block text-left text-[10px] font-black text-[#171717]/55">Option name in English</label>
+                            <label className="mb-1 block text-left text-[10px] font-black text-[#666666]">Option name in English</label>
                             <input
                               value={option.nameEn || ''}
                               onChange={(event) => setForm((current) => ({
@@ -596,7 +596,7 @@ export default function ProductManagement() {
                             />
                           </div>
                           <div>
-                            <label className="mb-1 block text-[10px] font-black text-[#171717]/55">القيم المتاحة</label>
+                            <label className="mb-1 block text-[10px] font-black text-[#666666]">القيم المتاحة</label>
                             <input
                               defaultValue={(option.values || []).map((value) => value.label || value.value).join('، ')}
                               onBlur={(event) => {
@@ -629,7 +629,7 @@ export default function ProductManagement() {
                             />
                           </div>
                           <div dir="ltr">
-                            <label className="mb-1 block text-left text-[10px] font-black text-[#171717]/55">Values in English (same order)</label>
+                            <label className="mb-1 block text-left text-[10px] font-black text-[#666666]">Values in English (same order)</label>
                             <input
                               defaultValue={(option.values || []).map((value) => value.labelEn || '').join(', ')}
                               onBlur={(event) => {
@@ -654,7 +654,7 @@ export default function ProductManagement() {
                             />
                           </div>
                           <div className="flex items-end gap-2">
-                            <label className="flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[#FAF9F7] px-3 text-[10px] font-black text-[#171717]/65">
+                            <label className="flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[#FAF9F7] px-3 text-[10px] font-black text-[#666666]">
                               <input
                                 type="checkbox"
                                 checked={option.required !== false}
@@ -681,7 +681,7 @@ export default function ProductManagement() {
                             </button>
                           </div>
                           <div className="sm:col-span-2">
-                            <p className="mb-2 text-[10px] font-black text-[#171717]/55">توفر قيم الخاصية</p>
+                            <p className="mb-2 text-[10px] font-black text-[#666666]">توفر قيم الخاصية</p>
                             <div className="flex flex-wrap gap-2">
                               {(option.values || []).map((value, valueIndex) => {
                                 const available = value.available !== false;
@@ -725,10 +725,10 @@ export default function ProductManagement() {
               </div>
 
               <div dir="ltr" className="rounded-2xl border border-[#C6A56B]/20 bg-[#C6A56B]/5 p-4">
-                <label className="block text-left text-sm font-black text-[#171717]">
+                <label className="block text-left text-sm font-black text-[#262626]">
                   Specifications in English
                 </label>
-                <p className="mb-3 mt-1 text-left text-[10px] font-bold text-[#171717]/50">
+                <p className="mb-3 mt-1 text-left text-[10px] font-bold text-[#666666]">
                   Enter one specification per line using: label: value.
                 </p>
                 <textarea
@@ -754,10 +754,10 @@ export default function ProductManagement() {
               </div>
 
               <div className="rounded-2xl border border-[#E8B4BC]/20 bg-[#E8B4BC]/5 p-4">
-                <label className="block text-sm font-black text-[#171717]">
+                <label className="block text-sm font-black text-[#262626]">
                   مواصفات تظهر في صفحة المنتج
                 </label>
-                <p className="mb-3 mt-1 text-[10px] font-bold text-[#171717]/50">
+                <p className="mb-3 mt-1 text-[10px] font-bold text-[#666666]">
                   اكتب كل مواصفة في سطر بصيغة: اسم المواصفة: القيمة.
                 </p>
                 <textarea
@@ -782,59 +782,59 @@ export default function ProductManagement() {
                 />
               </div>
 
-              <div className="rounded-2xl border border-[#171717]/10 bg-[#FAF9F7] p-4">
-                <h3 className="text-sm font-black text-[#171717]">معلومات تساعد العميل على اتخاذ القرار</h3>
-                <p className="mb-4 mt-1 text-[10px] font-bold text-[#171717]/50">
+              <div className="rounded-2xl border border-[#262626]/10 bg-[#FAF9F7] p-4">
+                <h3 className="text-sm font-black text-[#262626]">معلومات تساعد العميل على اتخاذ القرار</h3>
+                <p className="mb-4 mt-1 text-[10px] font-bold text-[#666666]">
                   تظهر في صفحة المنتج، واترك أي حقل فارغاً إذا لم يكن مناسباً لهذا المنتج.
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <label className="text-xs font-black text-[#171717]/65">
+                  <label className="text-xs font-black text-[#666666]">
                     محتويات العبوة
-                    <textarea rows="3" value={form.packageContents} onChange={(event) => setForm((current) => ({ ...current, packageContents: event.target.value }))} placeholder="ألبوم واحد، غلاف حماية..." className="mt-1 w-full resize-y rounded-xl border border-black/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
+                    <textarea rows="3" value={form.packageContents} onChange={(event) => setForm((current) => ({ ...current, packageContents: event.target.value }))} placeholder="ألبوم واحد، غلاف حماية..." className="mt-1 w-full resize-y rounded-xl border border-[#262626]/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
                   </label>
-                  <label className="text-xs font-black text-[#171717]/65" dir="ltr">
+                  <label className="text-xs font-black text-[#666666]" dir="ltr">
                     Package contents
-                    <textarea rows="3" value={form.packageContentsEn} onChange={(event) => setForm((current) => ({ ...current, packageContentsEn: event.target.value }))} placeholder="One album, protective cover..." className="mt-1 w-full resize-y rounded-xl border border-black/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
+                    <textarea rows="3" value={form.packageContentsEn} onChange={(event) => setForm((current) => ({ ...current, packageContentsEn: event.target.value }))} placeholder="One album, protective cover..." className="mt-1 w-full resize-y rounded-xl border border-[#262626]/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
                   </label>
-                  <label className="text-xs font-black text-[#171717]/65">
+                  <label className="text-xs font-black text-[#666666]">
                     وقت التجهيز أو الشحن
-                    <input value={form.preparationTime} onChange={(event) => setForm((current) => ({ ...current, preparationTime: event.target.value }))} placeholder="يجهز خلال 2-3 أيام عمل" className="mt-1 w-full rounded-xl border border-black/10 bg-white px-3 py-3 text-sm font-bold outline-none focus:border-[#C6A56B]" />
+                    <input value={form.preparationTime} onChange={(event) => setForm((current) => ({ ...current, preparationTime: event.target.value }))} placeholder="يجهز خلال 2-3 أيام عمل" className="mt-1 w-full rounded-xl border border-[#262626]/10 bg-white px-3 py-3 text-sm font-bold outline-none focus:border-[#C6A56B]" />
                   </label>
-                  <label className="text-xs font-black text-[#171717]/65" dir="ltr">
+                  <label className="text-xs font-black text-[#666666]" dir="ltr">
                     Preparation or dispatch time
-                    <input value={form.preparationTimeEn} onChange={(event) => setForm((current) => ({ ...current, preparationTimeEn: event.target.value }))} placeholder="Ready in 2-3 business days" className="mt-1 w-full rounded-xl border border-black/10 bg-white px-3 py-3 text-sm font-bold outline-none focus:border-[#C6A56B]" />
+                    <input value={form.preparationTimeEn} onChange={(event) => setForm((current) => ({ ...current, preparationTimeEn: event.target.value }))} placeholder="Ready in 2-3 business days" className="mt-1 w-full rounded-xl border border-[#262626]/10 bg-white px-3 py-3 text-sm font-bold outline-none focus:border-[#C6A56B]" />
                   </label>
-                  <label className="text-xs font-black text-[#171717]/65">
+                  <label className="text-xs font-black text-[#666666]">
                     سياسة الاسترجاع الخاصة بالمنتج
-                    <textarea rows="3" value={form.returnPolicy} onChange={(event) => setForm((current) => ({ ...current, returnPolicy: event.target.value }))} placeholder="يقبل الاسترجاع خلال 7 أيام إذا كان غير مستخدم..." className="mt-1 w-full resize-y rounded-xl border border-black/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
+                    <textarea rows="3" value={form.returnPolicy} onChange={(event) => setForm((current) => ({ ...current, returnPolicy: event.target.value }))} placeholder="يقبل الاسترجاع خلال 7 أيام إذا كان غير مستخدم..." className="mt-1 w-full resize-y rounded-xl border border-[#262626]/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
                   </label>
-                  <label className="text-xs font-black text-[#171717]/65" dir="ltr">
+                  <label className="text-xs font-black text-[#666666]" dir="ltr">
                     Product return policy
-                    <textarea rows="3" value={form.returnPolicyEn} onChange={(event) => setForm((current) => ({ ...current, returnPolicyEn: event.target.value }))} placeholder="Returnable within 7 days if unused..." className="mt-1 w-full resize-y rounded-xl border border-black/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
+                    <textarea rows="3" value={form.returnPolicyEn} onChange={(event) => setForm((current) => ({ ...current, returnPolicyEn: event.target.value }))} placeholder="Returnable within 7 days if unused..." className="mt-1 w-full resize-y rounded-xl border border-[#262626]/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
                   </label>
                 </div>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <label className="text-xs font-black text-[#171717]/65">
+                  <label className="text-xs font-black text-[#666666]">
                     الأسئلة المتكررة
-                    <span className="mt-1 block text-[9px] font-bold text-[#171717]/40">سؤال | إجابة، سؤال واحد في كل سطر</span>
-                    <textarea key={`faqs-${form.id || 'new'}`} rows="4" defaultValue={faqsToText(form.productFaqs)} onBlur={(event) => setForm((current) => ({ ...current, productFaqs: textToFaqs(event.target.value) }))} placeholder={'هل يشمل التغليف؟ | نعم، يشمل تغليف الحماية.'} className="mt-1 w-full resize-y rounded-xl border border-black/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
+                    <span className="mt-1 block text-[9px] font-bold text-[#666666]">سؤال | إجابة، سؤال واحد في كل سطر</span>
+                    <textarea key={`faqs-${form.id || 'new'}`} rows="4" defaultValue={faqsToText(form.productFaqs)} onBlur={(event) => setForm((current) => ({ ...current, productFaqs: textToFaqs(event.target.value) }))} placeholder={'هل يشمل التغليف؟ | نعم، يشمل تغليف الحماية.'} className="mt-1 w-full resize-y rounded-xl border border-[#262626]/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
                   </label>
-                  <label className="text-xs font-black text-[#171717]/65" dir="ltr">
+                  <label className="text-xs font-black text-[#666666]" dir="ltr">
                     FAQs in English
-                    <span className="mt-1 block text-[9px] font-bold text-[#171717]/40">Question | Answer, one per line</span>
-                    <textarea key={`faqs-en-${form.id || 'new'}`} rows="4" defaultValue={faqsToText(form.productFaqsEn)} onBlur={(event) => setForm((current) => ({ ...current, productFaqsEn: textToFaqs(event.target.value) }))} placeholder={'Is packaging included? | Yes, protective packaging is included.'} className="mt-1 w-full resize-y rounded-xl border border-black/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
+                    <span className="mt-1 block text-[9px] font-bold text-[#666666]">Question | Answer, one per line</span>
+                    <textarea key={`faqs-en-${form.id || 'new'}`} rows="4" defaultValue={faqsToText(form.productFaqsEn)} onBlur={(event) => setForm((current) => ({ ...current, productFaqsEn: textToFaqs(event.target.value) }))} placeholder={'Is packaging included? | Yes, protective packaging is included.'} className="mt-1 w-full resize-y rounded-xl border border-[#262626]/10 bg-white px-3 py-2 text-sm font-bold leading-6 outline-none focus:border-[#C6A56B]" />
                   </label>
                 </div>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <label className="text-xs font-black text-[#171717]/65">
+                  <label className="text-xs font-black text-[#666666]">
                     صور إضافية للمعرض
-                    <span className="mt-1 block text-[9px] font-bold text-[#171717]/40">رابط صورة واحد في كل سطر</span>
-                    <textarea key={`gallery-${form.id || 'new'}`} rows="4" defaultValue={(form.galleryImages || []).join('\n')} onBlur={(event) => setForm((current) => ({ ...current, galleryImages: event.target.value.split(/\r?\n/).map((value) => value.trim()).filter(Boolean) }))} placeholder="https://..." dir="ltr" className="mt-1 w-full resize-y rounded-xl border border-black/10 bg-white px-3 py-2 text-left text-xs font-bold leading-6 outline-none focus:border-[#C6A56B]" />
+                    <span className="mt-1 block text-[9px] font-bold text-[#666666]">رابط صورة واحد في كل سطر</span>
+                    <textarea key={`gallery-${form.id || 'new'}`} rows="4" defaultValue={(form.galleryImages || []).join('\n')} onBlur={(event) => setForm((current) => ({ ...current, galleryImages: event.target.value.split(/\r?\n/).map((value) => value.trim()).filter(Boolean) }))} placeholder="https://..." dir="ltr" className="mt-1 w-full resize-y rounded-xl border border-[#262626]/10 bg-white px-3 py-2 text-left text-xs font-bold leading-6 outline-none focus:border-[#C6A56B]" />
                   </label>
-                  <label className="text-xs font-black text-[#171717]/65">
+                  <label className="text-xs font-black text-[#666666]">
                     رمز عائلة المنتج
-                    <span className="mt-1 block text-[9px] font-bold text-[#171717]/40">يجمع المتغيرات المرتبطة في بيانات Google</span>
-                    <input value={form.productGroupCode} onChange={(event) => setForm((current) => ({ ...current, productGroupCode: event.target.value }))} placeholder="ALBUM-GREEN-200" dir="ltr" className="mt-1 w-full rounded-xl border border-black/10 bg-white px-3 py-3 text-left text-sm font-bold outline-none focus:border-[#C6A56B]" />
+                    <span className="mt-1 block text-[9px] font-bold text-[#666666]">يجمع المتغيرات المرتبطة في بيانات Google</span>
+                    <input value={form.productGroupCode} onChange={(event) => setForm((current) => ({ ...current, productGroupCode: event.target.value }))} placeholder="ALBUM-GREEN-200" dir="ltr" className="mt-1 w-full rounded-xl border border-[#262626]/10 bg-white px-3 py-3 text-left text-sm font-bold outline-none focus:border-[#C6A56B]" />
                   </label>
                 </div>
               </div>
@@ -842,7 +842,7 @@ export default function ProductManagement() {
               {/* السعر + الفئة */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-[#171717] mb-1.5">السعر (ر.س) <span className="text-red-500">*</span></label>
+                  <label className="block text-sm font-bold text-[#262626] mb-1.5">السعر (ر.س) <span className="text-red-500">*</span></label>
                   <input
                     type="number" min="0" step="0.5" dir="ltr" value={form.price}
                     onChange={e => setForm(f => ({ ...f, price: e.target.value }))}
@@ -851,7 +851,7 @@ export default function ProductManagement() {
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-[#171717]/60 block mb-2">الفئة <span className="text-red-500">*</span></label>
+                  <label className="text-[10px] font-bold text-[#666666] block mb-2">الفئة <span className="text-red-500">*</span></label>
                   <div className="space-y-2">
                     <select
                       value={dynamicCategories.includes(form.category) ? form.category : '__NEW__'}
@@ -886,7 +886,7 @@ export default function ProductManagement() {
 
               {/* الصورة الرئيسية */}
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1.5">الصورة الرئيسية</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1.5">الصورة الرئيسية</label>
                 <input type="file" accept="image/*" ref={fileRef} className="hidden" onChange={e => handleImageUpload(e, 'main')} />
                 <div
                   onClick={() => !form.image && fileRef.current.click()}
@@ -898,13 +898,13 @@ export default function ProductManagement() {
                     <>
                       <img src={form.image} alt="معاينة" className="h-full w-full object-contain p-2" />
                       <button onClick={e => { e.stopPropagation(); setForm(f => ({ ...f, image: null })); }} className="absolute bottom-2 left-2 bg-red-500 text-white px-2 py-1 rounded-lg text-xs font-bold hover:bg-red-600 shadow-md">إزالة</button>
-                      <button onClick={e => { e.stopPropagation(); fileRef.current.click(); }} className="absolute bottom-2 right-2 bg-[#171717] text-white px-2 py-1 rounded-lg text-xs font-bold hover:bg-[#E8B4BC] shadow-md">تغيير</button>
+                      <button onClick={e => { e.stopPropagation(); fileRef.current.click(); }} className="absolute bottom-2 right-2 bg-[#262626] text-white px-2 py-1 rounded-lg text-xs font-bold hover:bg-[#E8B4BC] shadow-md">تغيير</button>
                     </>
                   ) : (
                     <div className="text-center">
                       <UploadCloud size={32} className="mx-auto text-[#E8B4BC]/50 mb-2" />
-                      <p className="text-sm font-bold text-[#171717]/70">اضغطي لرفع صورة</p>
-                      <p className="text-[10px] text-[#171717]/40 mt-1">يتم ضغط الصورة تلقائياً</p>
+                      <p className="text-sm font-bold text-[#666666]">اضغطي لرفع صورة</p>
+                      <p className="text-[10px] text-[#666666] mt-1">يتم ضغط الصورة تلقائياً</p>
                     </div>
                   )}
                 </div>
@@ -912,7 +912,7 @@ export default function ProductManagement() {
 
               {/* صورة Hover */}
               <div>
-                <label className="block text-sm font-bold text-[#171717] mb-1.5">صورة Hover (اختياري)</label>
+                <label className="block text-sm font-bold text-[#262626] mb-1.5">صورة Hover (اختياري)</label>
                 <input type="file" accept="image/*" ref={hoverRef} className="hidden" onChange={e => handleImageUpload(e, 'hover')} />
                 <div
                   onClick={() => !form.hoverImage && hoverRef.current.click()}
@@ -928,7 +928,7 @@ export default function ProductManagement() {
                   ) : (
                     <div className="text-center">
                       <ImageIcon size={28} className="mx-auto text-[#C6A56B]/50 mb-2" />
-                      <p className="text-sm font-bold text-[#171717]/60">صورة بديلة عند تمرير الماوس</p>
+                      <p className="text-sm font-bold text-[#666666]">صورة بديلة عند تمرير الماوس</p>
                     </div>
                   )}
                 </div>
@@ -937,7 +937,7 @@ export default function ProductManagement() {
               {/* الترتيب + الكمية + المخزون + الأكثر مبيعاً */}
               <div className="grid grid-cols-4 gap-4 border-t border-[#FAF9F7] pt-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] mb-1.5">ترتيب العرض</label>
+                  <label className="block text-xs font-bold text-[#262626] mb-1.5">ترتيب العرض</label>
                   <input
                     type="number" min="0" dir="ltr" value={form.sortOrder}
                     onChange={e => setForm(f => ({ ...f, sortOrder: e.target.value }))}
@@ -945,7 +945,7 @@ export default function ProductManagement() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] mb-1.5">الكمية المتوفرة <span className="text-red-500">*</span></label>
+                  <label className="block text-xs font-bold text-[#262626] mb-1.5">الكمية المتوفرة <span className="text-red-500">*</span></label>
                   <input
                     type="number" min="0" dir="ltr" value={form.stockQuantity}
                     onChange={e => setForm(f => ({ ...f, stockQuantity: parseInt(e.target.value) || 0 }))}
@@ -953,7 +953,7 @@ export default function ProductManagement() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] mb-1.5">حالة المخزون</label>
+                  <label className="block text-xs font-bold text-[#262626] mb-1.5">حالة المخزون</label>
                   <div
                     onClick={() => setForm(f => ({ ...f, inStock: !f.inStock }))}
                     className={`cursor-pointer w-full h-[42px] rounded-xl flex items-center px-2 gap-2 transition-colors ${form.inStock ? 'bg-emerald-100' : 'bg-gray-100'}`}
@@ -967,7 +967,7 @@ export default function ProductManagement() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#171717] mb-1.5">الأكثر مبيعاً</label>
+                  <label className="block text-xs font-bold text-[#262626] mb-1.5">الأكثر مبيعاً</label>
                   <div
                     onClick={handleToggleBestSeller}
                     className={`cursor-pointer w-full h-[42px] rounded-xl flex items-center px-2 gap-2 transition-colors ${form.isBestSeller ? 'bg-amber-100' : 'bg-gray-100'}`}
@@ -984,7 +984,7 @@ export default function ProductManagement() {
             </div>
 
             <div className="p-6 border-t border-[#FAF9F7] flex gap-3 bg-[#FAF9F7]/30 rounded-b-3xl">
-              <button onClick={() => setIsModalOpen(false)} className="px-6 py-3 rounded-xl font-bold text-[#171717]/60 hover:bg-[#171717]/5 transition-colors">
+              <button onClick={() => setIsModalOpen(false)} className="px-6 py-3 rounded-xl font-bold text-[#666666] hover:bg-[#404040]/5 transition-colors">
                 إلغاء
               </button>
               <button
@@ -1002,15 +1002,15 @@ export default function ProductManagement() {
 
       {/* ══ Modal تأكيد الحذف ══ */}
       {isDeleteModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#262626]/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center animate-in zoom-in-95 duration-200">
             <div className="text-5xl mb-4">🗑️</div>
-            <h3 className="text-xl font-black text-[#171717] mb-2">حذف المنتج</h3>
-            <p className="text-sm text-[#171717]/70 mb-6 leading-relaxed">
+            <h3 className="text-xl font-black text-[#262626] mb-2">حذف المنتج</h3>
+            <p className="text-sm text-[#666666] mb-6 leading-relaxed">
               سيتم حذف <strong className="text-red-500">"{deleteTarget?.name}"</strong> نهائياً. هذا الإجراء لا يمكن التراجع عنه.
             </p>
             <div className="flex gap-3">
-              <button onClick={() => setIsDeleteModal(false)} className="flex-1 py-3 rounded-xl font-bold text-[#171717] bg-[#FAF9F7] hover:bg-gray-200 transition-colors">
+              <button onClick={() => setIsDeleteModal(false)} className="flex-1 py-3 rounded-xl font-bold text-[#262626] bg-[#FAF9F7] hover:bg-gray-200 transition-colors">
                 إلغاء
               </button>
               <button

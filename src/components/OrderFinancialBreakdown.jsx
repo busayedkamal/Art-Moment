@@ -4,8 +4,8 @@ import RiyalSign from './RiyalSign';
 
 const THEMES = {
   light: {
-    root: 'text-[#171717]',
-    muted: 'text-[#171717]/60',
+    root: 'text-[#262626]',
+    muted: 'text-[#666666]',
     row: 'border-[#E8B4BC]/20',
     discount: 'text-[#9E7D35] bg-[#C6A56B]/10 border border-[#C6A56B]/20',
     payment: 'text-[#B97882] bg-[#E8B4BC]/12 border border-[#E8B4BC]/20',
@@ -20,12 +20,12 @@ const THEMES = {
     final: 'border-white/15',
   },
   print: {
-    root: 'text-[#171717]',
-    muted: 'text-[#171717]/60',
+    root: 'text-[#262626]',
+    muted: 'text-[#666666]',
     row: 'border-[#E8B4BC]/15',
     discount: 'text-emerald-700',
     payment: 'text-violet-700',
-    final: 'border-[#171717]/30',
+    final: 'border-[#262626]/30',
   },
 };
 
