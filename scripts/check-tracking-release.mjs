@@ -27,7 +27,7 @@ const [
   read('src/pages/CustomerOrdersPage.jsx'),
   read('supabase/functions/track-order/index.ts'),
   read('supabase/functions/store-checkout/index.ts'),
-  read('supabase/migrations/202608210001_secure_order_tracking.sql'),
+  read('supabase/migrations/20260821000101_secure_order_tracking.sql'),
 ]);
 
 check('Track HTML title', trackHtml.includes('<title>تتبع طلبك | لحظة فن</title>'));
