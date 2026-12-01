@@ -155,7 +155,7 @@ export default function NewOrder() {
           setPreviousCustomers(mergedCustomers);
 
           const customerNameById = new Map(
-            (customerDirectory || []).map((customer) => [customer.id, customer.name || 'عميلة مسجلة'])
+            (customerDirectory || []).map((customer) => [customer.id, customer.name || 'عميل مسجل'])
           );
           const customerNameByPhone = new Map();
 
@@ -177,7 +177,7 @@ export default function NewOrder() {
 
             const name = customerNameById.get(walletRow.customer_id)
               || customerNameByPhone.get(normalizePhone(walletRow.phone))
-              || 'عميلة مسجلة';
+              || 'عميل مسجل';
             ownersByCode.set(code, { code, name });
           });
 

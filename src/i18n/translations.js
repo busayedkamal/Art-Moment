@@ -766,7 +766,7 @@ export const UI_TRANSLATIONS = {
   'تحقق': 'Verify',
   'جارٍ التحقق من أهلية كود الصداقة...': 'Checking friendship code eligibility...',
   'عميل جديد مؤهل. استخدمي كوبون WELCOME لخصم 5%.': 'Eligible new customer. Use WELCOME for a 5% discount.',
-  'عميلة مسجلة': 'Registered customer',
+  'عميل مسجل': 'Registered customer',
   'صاحبة الكود:': 'Code owner:',
   'كود الصداقة غير موجود.': 'Friendship code was not found.',
   'كود الصداقة متاح للعملاء الجدد فقط.': 'Friendship codes are available to new customers only.',
