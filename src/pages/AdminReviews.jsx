@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BadgeCheck, Ban, Check, ChevronDown, ExternalLink, Eye, EyeOff, ImagePlus, Link2, Loader2, MessageCircleReply, MessageSquareText, Pencil, Plus, RefreshCw, Search, ShieldAlert, X } from 'lucide-react';
+import { BadgeCheck, Ban, BellRing, Check, ChevronDown, ExternalLink, Eye, EyeOff, ImagePlus, Link2, Loader2, MessageCircleReply, MessageSquareText, Pencil, Plus, RefreshCw, Search, ShieldAlert, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { supabase } from '../lib/supabase';
@@ -174,6 +174,10 @@ function ReviewRow({ review, onReload }) {
   const [reply, setReply] = useState(review.review_replies?.[0]?.reply_text || '');
   const [busy, setBusy] = useState(false);
   const status = STATUS_META[review.status] || STATUS_META.pending;
+  const notificationContact = String(review.submitted_contact || '').trim();
+  const contactHref = notificationContact
+    ? notificationContact.includes('@') ? `mailto:${notificationContact}` : `tel:${notificationContact.replace(/\s/g, '')}`
+    : '';
 
   const update = async (values, success) => {
     setBusy(true);
@@ -195,6 +199,7 @@ function ReviewRow({ review, onReload }) {
   const toggleMedia = async (media) => { const { error } = await supabase.from('review_media').update({ is_visible: !media.is_visible }).eq('id', media.id); if (error) return toast.error('تعذر تحديث المرفق'); toast.success(media.is_visible ? 'تم إخفاء المرفق' : 'تم إظهار المرفق'); onReload(); };
 
   return <article id={`review-${review.id}`} className="scroll-mt-24 rounded-lg border bg-white p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex flex-wrap items-center gap-2"><h3 className="font-black">{review.reviewer_name}</h3>{review.is_verified && <BadgeCheck size={17} className="text-emerald-600" />}<span className={`rounded-md border px-2 py-1 text-[10px] font-black ${status.className}`}>{status.label}</span><span className="rounded-md bg-[#FAF9F7] px-2 py-1 text-[10px] font-bold text-[#666666]">{REVIEW_SOURCES[review.source]}</span></div><p className="mt-1 text-xs text-[#666666]">{review.city || 'بدون مدينة'} · {new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(review.created_at))}</p></div>{review.rating ? <StarRating value={review.rating} size={16} /> : <span className="text-xs text-[#666666]">بدون تقييم</span>}</div>
+    {(review.notify_on_publish || notificationContact) && <div className="mt-4 flex items-center gap-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-sky-900"><BellRing size={19} className="shrink-0" /><div className="min-w-0"><p className="text-xs font-black">طلب إبلاغه عند نشر التقييم</p>{contactHref ? <a href={contactHref} dir="ltr" className="mt-1 block truncate text-sm font-bold underline decoration-sky-300 underline-offset-2">{notificationContact}</a> : <p className="mt-1 text-xs text-sky-700">لم تُسجّل وسيلة تواصل.</p>}</div></div>}
     <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_260px]"><div><div className="rounded-lg bg-[#FAF9F7] p-3"><p className="mb-2 text-[10px] font-black text-[#666666]">النص الأصلي المحفوظ</p><div className="review-content text-sm leading-7 text-[#666666]" dangerouslySetInnerHTML={{ __html: review.original_content || '<p>مراجعة مصورة</p>' }} /></div>{editing ? <div className="mt-3"><ReviewEditor value={publishedContent} onChange={setPublishedContent} /><div className="mt-2 flex gap-2"><button onClick={saveContent} disabled={busy} className="h-9 rounded-md bg-[#262626] px-4 text-xs font-black text-white">حفظ النص</button><button onClick={() => { setEditing(false); setPublishedContent(review.published_content || ''); }} className="h-9 rounded-md border px-4 text-xs font-bold">إلغاء</button></div></div> : <div className="mt-3 rounded-lg border p-3"><div className="flex justify-between"><p className="text-[10px] font-black text-[#666666]">النص المنشور</p><button onClick={() => setEditing(true)} className="text-[#666666] hover:text-[#262626]" title="تعديل النص المنشور"><Pencil size={15} /></button></div><div className="review-content mt-2 text-sm leading-7" dangerouslySetInnerHTML={{ __html: review.published_content || '<p>مراجعة مصورة</p>' }} /></div>}</div>
       <div><textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={4} placeholder="رد الإدارة على المراجعة" className="w-full rounded-lg border p-3 text-sm outline-none focus:border-[#C6A56B]" /><button onClick={saveReply} disabled={busy} className="mt-2 inline-flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-bold"><MessageCircleReply size={15} /> حفظ الرد</button>{review.rejection_reason && <p className="mt-3 rounded-md bg-red-50 p-2 text-xs text-red-700">سبب الرفض: {review.rejection_reason}</p>}</div></div>
     {review.review_media?.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{review.review_media.map((media) => <div key={media.id} className={`relative size-24 overflow-hidden rounded-md border ${media.is_visible ? '' : 'opacity-45'}`}>{media.media_type === 'video' ? <video src={media.url} className="h-full w-full object-cover" controls /> : <img src={media.url} alt="مرفق المراجعة" className="h-full w-full object-cover" />}<button onClick={() => toggleMedia(media)} className="absolute left-1 top-1 grid size-7 place-items-center rounded-full bg-white shadow" title={media.is_visible ? 'إخفاء المرفق' : 'إظهار المرفق'}>{media.is_visible ? <EyeOff size={14} /> : <Eye size={14} />}</button></div>)}</div>}
@@ -231,7 +236,7 @@ export default function AdminReviews() {
   const filtered = useMemo(() => reviews.filter((review) => {
     if (status !== 'all' && review.status !== status) return false;
     if (source !== 'all' && review.source !== source) return false;
-    const haystack = `${review.reviewer_name} ${review.city || ''} ${plainReviewText(review.original_content)} ${review.print_order_id || ''} ${review.store_order_id || ''}`.toLowerCase();
+    const haystack = `${review.reviewer_name} ${review.city || ''} ${review.submitted_contact || ''} ${plainReviewText(review.original_content)} ${review.print_order_id || ''} ${review.store_order_id || ''}`.toLowerCase();
     return haystack.includes(search.trim().toLowerCase());
   }), [reviews, search, source, status]);
   const counts = reviews.reduce((acc, review) => ({ ...acc, [review.status]: (acc[review.status] || 0) + 1 }), {});
