@@ -15,9 +15,9 @@ const ERROR_MESSAGES = {
   invalid_order: 'رقم الطلب أو نوعه غير صحيح.',
   invalid_customer: 'تعذر العثور على ملف العميل.',
   customer_has_no_completed_order: 'لا يوجد طلب مكتمل لهذا العميل حتى الآن.',
-  order_not_completed: 'يمكن إنشاء رابط تقييم موثّق بعد اكتمال الطلب فقط.',
+  order_not_completed: 'يمكن إنشاء رابط تقييم موثوق بعد اكتمال الطلب فقط.',
   order_customer_missing: 'الطلب غير مرتبط بملف عميل.',
-  verified_review_already_exists: 'سبق تسجيل مراجعة موثّقة لهذا الطلب.',
+  verified_review_already_exists: 'سبق تسجيل مراجعة موثوقة لهذا الطلب.',
 };
 
 async function extractFunctionError(error) {

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Camera, CheckCircle2, ChevronDown, House, ImagePlus, Loader2, MessageSquarePlus, Share2, ShoppingBag, SlidersHorizontal, Upload, Video, X } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -139,11 +139,24 @@ export default function ReviewsPage() {
   }, [filters]);
 
   useEffect(() => { load(1); }, [load]);
+  useEffect(() => {
+    if (!loading && window.location.hash.startsWith('#review-')) {
+      window.requestAnimationFrame(() => document.querySelector(window.location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }, [loading, reviews]);
   const hasMore = reviews.length < total;
   const share = async () => {
     const data = { title: 'تقييمات عملاء لحظة فن', text: 'شاهد تجارب عملاء لحظة فن', url: window.location.href.split('?')[0] };
     if (navigator.share) return navigator.share(data).catch(() => {});
     await navigator.clipboard.writeText(data.url); toast.success('تم نسخ رابط الصفحة');
+  };
+  const shareReview = async (review) => {
+    const url = `${window.location.origin}/reviews#review-${review.public_id}`;
+    const text = `تجربة ${review.reviewer_name} مع لحظة فن تستحق القراءة. اطّلع على التقييم وشارك الصفحة مع من يهمه الأمر.\n\n${url}`;
+    const data = { title: 'تقييم عميل لحظة فن', text, url };
+    if (navigator.share) return navigator.share(data).catch(() => {});
+    await navigator.clipboard.writeText(text);
+    toast.success('تم نسخ رسالة التقييم ورابطه');
   };
   const report = async (review) => {
     const reason = window.prompt('ما سبب الإبلاغ عن هذه المراجعة؟');
@@ -158,7 +171,7 @@ export default function ReviewsPage() {
       <main>
         <section className="border-b border-[#262626]/10 bg-white">
           <div className="art-shell grid gap-8 py-10 lg:grid-cols-[1fr_360px] lg:items-center lg:py-14">
-            <div><p className="text-xs font-black text-[#C6A56B]">تجارب موثّقة وآراء حقيقية</p><h1 className="mt-2 text-3xl font-black sm:text-5xl">تقييمات عملاء لحظة فن</h1><p className="mt-3 max-w-2xl text-sm leading-7 text-[#666666]">اقرأ تجارب العملاء مع الطباعة والمنتجات، وشاركنا تجربتك لتساعد الآخرين على الاختيار.</p><div className="mt-6 flex flex-wrap gap-2"><a href="#share-review" className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#262626] px-5 text-sm font-black text-white hover:bg-[#404040]"><MessageSquarePlus size={17} /> اكتب تقييمك</a><button onClick={share} className="inline-flex h-11 items-center gap-2 rounded-lg border bg-white px-5 text-sm font-bold"><Share2 size={17} /> مشاركة الصفحة</button><Link to="/store" className="inline-flex h-11 items-center gap-2 rounded-lg border bg-white px-5 text-sm font-bold"><ShoppingBag size={17} /> تصفح المتجر</Link><Link to="/" className="flex min-h-12 items-center justify-center gap-2 border border-[#262626]/10 bg-white px-6 py-3 text-sm font-black text-[#666666] transition-colors hover:border-[#C6A56B] hover:text-[#404040] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]"><House size={18} /> الصفحة الرئيسية</Link></div></div>
+            <div><p className="text-xs font-black text-[#C6A56B]">تجارب موثوقة وآراء حقيقية</p><h1 className="mt-2 text-3xl font-black sm:text-5xl">تقييمات عملاء لحظة فن</h1><p className="mt-3 max-w-2xl text-sm leading-7 text-[#666666]">اقرأ تجارب العملاء مع الطباعة والمنتجات، وشاركنا تجربتك لتساعد الآخرين على الاختيار.</p><div className="mt-6 flex flex-wrap gap-2"><a href="#share-review" className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#262626] px-5 text-sm font-black text-white hover:bg-[#404040]"><MessageSquarePlus size={17} /> اكتب تقييمك</a><button onClick={share} className="inline-flex h-11 items-center gap-2 rounded-lg border bg-white px-5 text-sm font-bold"><Share2 size={17} /> مشاركة الصفحة</button><Link to="/store" className="inline-flex h-11 items-center gap-2 rounded-lg border bg-white px-5 text-sm font-bold"><ShoppingBag size={17} /> تصفح المتجر</Link><Link to="/" className="flex min-h-12 items-center justify-center gap-2 border border-[#262626]/10 bg-white px-6 py-3 text-sm font-black text-[#666666] transition-colors hover:border-[#C6A56B] hover:text-[#404040] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]"><House size={18} /> الصفحة الرئيسية</Link></div></div>
             <div className="rounded-lg border bg-[#FAF9F7] p-5"><div className="flex items-end gap-3"><strong className="text-5xl font-black">{Number(summary.average || 0).toFixed(1)}</strong><div className="pb-1"><StarRating value={Math.round(summary.average || 0)} size={17} label={false} /><p className="mt-1 text-xs text-[#666666]">من {ratedCount} تقييم بالنجوم</p></div></div><div className="mt-4 space-y-2">{[5,4,3,2,1].map((star) => <div key={star} className="grid grid-cols-[28px_1fr_32px] items-center gap-2 text-xs"><span>{star} ★</span><span className="h-1.5 overflow-hidden rounded-full bg-[#262626]/10"><span className="block h-full rounded-full bg-[#C6A56B]" style={{ width: `${ratedCount ? ((summary.distribution?.[star] || 0) / ratedCount) * 100 : 0}%` }} /></span><span className="text-[#666666]">{summary.distribution?.[star] || 0}</span></div>)}</div></div>
           </div>
         </section>
@@ -168,10 +181,10 @@ export default function ReviewsPage() {
             <select value={filters.rating} onChange={(e) => setFilters((v) => ({...v, rating: e.target.value}))} className="h-11 rounded-lg border bg-white px-3 text-sm"><option value="">كل التقييمات</option>{[5,4,3,2,1].map((v) => <option key={v} value={v}>{v} نجوم</option>)}</select>
             <select value={filters.source} onChange={(e) => setFilters((v) => ({...v, source: e.target.value}))} className="h-11 rounded-lg border bg-white px-3 text-sm"><option value="">كل المصادر</option>{Object.entries(REVIEW_SOURCES).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select>
             <select value={filters.sort} onChange={(e) => setFilters((v) => ({...v, sort: e.target.value}))} className="h-11 rounded-lg border bg-white px-3 text-sm"><option value="newest">الأحدث</option><option value="oldest">الأقدم</option><option value="highest">الأعلى تقييمًا</option><option value="lowest">الأقل تقييمًا</option></select>
-            <label className="flex h-11 items-center gap-2 rounded-lg border px-3 text-sm"><input type="checkbox" checked={filters.verifiedOnly} onChange={(e) => setFilters((v) => ({...v, verifiedOnly: e.target.checked}))} className="accent-[#262626]" /> موثّقة فقط</label>
+            <label className="flex h-11 items-center gap-2 rounded-lg border px-3 text-sm"><input type="checkbox" checked={filters.verifiedOnly} onChange={(e) => setFilters((v) => ({...v, verifiedOnly: e.target.checked}))} className="accent-[#262626]" /> موثوقة فقط</label>
             <label className="flex h-11 items-center gap-2 rounded-lg border px-3 text-sm"><input type="checkbox" checked={filters.withMedia} onChange={(e) => setFilters((v) => ({...v, withMedia: e.target.checked}))} className="accent-[#262626]" /> تحتوي وسائط</label>
           </div>
-          {loading ? <div className="grid min-h-56 place-items-center"><Loader2 className="animate-spin text-[#C6A56B]" size={28} /></div> : reviews.length === 0 ? <div className="rounded-lg border bg-white py-16 text-center"><Camera className="mx-auto text-[#E8B4BC]" /><p className="mt-3 font-bold">لا توجد مراجعات مطابقة.</p></div> : <><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{reviews.map((review) => <ReviewCard key={review.public_id} review={review} onMedia={setLightbox} onReport={report} />)}</div>{hasMore && <div className="mt-7 text-center"><button onClick={() => load(page + 1, true)} disabled={loadingMore} className="inline-flex h-11 items-center gap-2 rounded-lg border bg-white px-6 text-sm font-bold hover:border-[#C6A56B]">{loadingMore ? <Loader2 size={17} className="animate-spin" /> : <ChevronDown size={17} />} تحميل المزيد</button></div>}</>}
+          {loading ? <div className="grid min-h-56 place-items-center"><Loader2 className="animate-spin text-[#C6A56B]" size={28} /></div> : reviews.length === 0 ? <div className="rounded-lg border bg-white py-16 text-center"><Camera className="mx-auto text-[#E8B4BC]" /><p className="mt-3 font-bold">لا توجد مراجعات مطابقة.</p></div> : <><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{reviews.map((review) => <ReviewCard key={review.public_id} review={review} onMedia={setLightbox} onShare={shareReview} onReport={report} />)}</div>{hasMore && <div className="mt-7 text-center"><button onClick={() => load(page + 1, true)} disabled={loadingMore} className="inline-flex h-11 items-center gap-2 rounded-lg border bg-white px-6 text-sm font-bold hover:border-[#C6A56B]">{loadingMore ? <Loader2 size={17} className="animate-spin" /> : <ChevronDown size={17} />} تحميل المزيد</button></div>}</>}
         </section>
         <section id="share-review" className="border-y border-[#262626]/10 bg-white scroll-mt-24"><div className="art-shell grid gap-8 py-10 lg:grid-cols-[.7fr_1.3fr] lg:py-14"><div><p className="text-xs font-black text-[#C6A56B]">رأيك يهمنا</p><h2 className="mt-2 text-2xl font-black sm:text-3xl">شارك تجربتك</h2><p className="mt-3 text-sm leading-7 text-[#666666]">تُراجع جميع المشاركات قبل النشر. لن نظهر رقم الجوال أو البريد الإلكتروني ضمن التقييم.</p>{invitationToken && <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-bold text-emerald-700">تم فتح نموذج التقييم المرتبط بطلبك المكتمل.</div>}</div><ReviewForm invitationToken={invitationToken} /></div></section>
       </main>
