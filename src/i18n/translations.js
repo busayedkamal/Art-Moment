@@ -294,7 +294,7 @@ export const UI_TRANSLATIONS = {
 
   // Admin shell and shared management terms
   'لوحة التحكم': 'Admin dashboard',
-  'لوحة القيادة': 'Dashboard',
+  'لوحة التحكم': 'Dashboard',
   'مهام تحتاج إجراء': 'Tasks requiring action',
   'الطلبات': 'Orders',
   'العملاء': 'Customers',

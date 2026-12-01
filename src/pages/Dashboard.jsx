@@ -234,7 +234,7 @@ export default function Dashboard() {
       {/* ── Header ── */}
       <div className="flex items-center justify-between pt-2">
         <div>
-          <h1 className="text-2xl font-black text-[#262626] tracking-tight">لوحة القيادة</h1>
+          <h1 className="text-2xl font-black text-[#262626] tracking-tight">لوحة التحكم</h1>
           <p className="text-sm text-[#666666] mt-0.5">{stats.totalOrders} طلب إجمالاً · {stats.newOrders} جديد</p>
         </div>
         <div className="text-3xl select-none">🚀</div>
