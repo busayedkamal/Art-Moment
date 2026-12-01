@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { Link } from 'react-router-dom';
 import { 
-  ShoppingBag, Loader2, TrendingDown, Activity,
+  ShoppingBag, Loader2, Activity,
   TrendingUp, ChevronRight, Calendar, MessageCircle, Wallet
 } from 'lucide-react';
 import {
@@ -75,16 +75,12 @@ export default function Dashboard() {
         // 3b. جلب طلبات المتجر لدمجها في الإجماليات
         const { data: storeOrders } = await supabase
           .from('store_orders')
-          .select('total_amount, amount_paid, points_used_amount');
+          .select('total_amount');
 
-        let storeSalesAmount = 0, storePaidAmount = 0, storeDebtAmount = 0;
+        let storeSalesAmount = 0;
         (storeOrders || []).forEach(order => {
           const total = Number(order.total_amount || 0);
-          const paid  = Number(order.amount_paid  || 0);
-          const pointsPaid = Number(order.points_used_amount || 0);
           storeSalesAmount += total;
-          storePaidAmount  += paid;
-          storeDebtAmount  += Math.max(0, total - paid - pointsPaid);
         });
 
         // 4. جلب معاملات الباقات لحساب رصيد الباقات بشكل منفصل
@@ -100,20 +96,6 @@ export default function Dashboard() {
         const totalOrders = orders.length;
         const totalRevenue = orders.reduce((acc, order) => acc + (order.total_amount || 0), 0);
 
-        // ✅ النقد الفعلي = deposit مسقوف بـ (total - wallet_used)
-        // يمنع احتساب مبالغ النقاط ضمن الإيرادات النقدية في حال سُجّل الدفع قبل تطبيق النقاط
-        const totalCashReceived = orders.reduce((acc, order) => {
-          const dep    = Number(order.deposit     || 0);
-          const wallet = Number(order.wallet_used || 0);
-          const total  = Number(order.total_amount|| 0);
-          // أقصى نقد ممكن = total − wallet (ما تبقى بعد حسم النقاط)
-          const realCash = Math.min(dep, Math.max(0, total - wallet));
-          return acc + realCash;
-        }, 0);
-        // ✅ المديونيات الفعلية: المتبقي الإيجابي فقط (لا نطرح الحالات السالبة "الدفع الزائد")
-        const totalDebt = orders
-          .filter(o => ((o.total_amount || 0) - (o.deposit || 0) - Number(o.wallet_used || 0)) > 0.5)
-          .reduce((sum, o) => sum + ((o.total_amount || 0) - (o.deposit || 0) - Number(o.wallet_used || 0)), 0);
         const totalExpenses = expenses.reduce((acc, exp) => acc + (exp.amount || 0), 0);
 
         // رصيد واحد لكل جوال، مع تجاهل المحافظ الإدارية والمحافظ القديمة المكررة.
@@ -241,67 +223,39 @@ export default function Dashboard() {
       </div>
 
       {/* ── KPI Cards ── */}
-      <div className="grid grid-cols-2 min-[430px]:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 2xl:gap-4">
-        {/* الدخل المحصل */}
-        <div className="min-h-[104px] bg-white rounded-xl border border-emerald-100 shadow-sm p-3 sm:p-4 flex flex-col justify-between gap-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-emerald-700">الدخل المحصّل</span>
-            <div className="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
-              <TrendingUp size={14} className="text-emerald-600"/>
-            </div>
-          </div>
-          <div>
-            <p className="text-xl sm:text-2xl font-black leading-none text-[#262626] break-words">{formatMoney(stats.totalCashReceived)}</p>
-            <span className="mt-1.5 block text-[10px] leading-tight text-[#666666]">دفعات + متجر + باقات</span>
-          </div>
-        </div>
-
-        {/* المصروفات */}
-        <div className="min-h-[104px] bg-white rounded-xl border border-red-100 shadow-sm p-3 sm:p-4 flex flex-col justify-between gap-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-red-500">المصروفات</span>
-            <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center shrink-0">
-              <TrendingDown size={14} className="text-red-400"/>
-            </div>
-          </div>
-          <div>
-            <p className="text-xl sm:text-2xl font-black leading-none text-red-500 break-words">{formatMoney(stats.totalExpenses)}</p>
-            <span className="mt-1.5 block text-[10px] leading-tight text-red-400/70">إجمالي الصرف المسجل</span>
-          </div>
-        </div>
-
+      <div className="grid grid-cols-3 gap-2 sm:gap-3 2xl:gap-4">
         {/* الصافي المحصل */}
-        <div className={`min-h-[104px] rounded-xl shadow-md p-3 sm:p-4 flex flex-col justify-between gap-2 ${collectedNet >= 0 ? 'bg-emerald-600 shadow-emerald-500/15' : 'bg-red-600 shadow-red-500/15'}`}>
+        <div className={`min-h-[96px] rounded-xl shadow-md p-2.5 sm:min-h-[104px] sm:p-4 flex flex-col justify-between gap-2 ${collectedNet >= 0 ? 'bg-emerald-600 shadow-emerald-500/15' : 'bg-red-600 shadow-red-500/15'}`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-white/80">الصافي المحصّل</span>
-            <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
-              <Activity size={14} className="text-white"/>
+            <span className="text-[10px] sm:text-[11px] font-bold leading-tight text-white/80">الصافي المحصّل</span>
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/20 sm:h-7 sm:w-7 sm:rounded-lg">
+              <Activity size={13} className="text-white"/>
             </div>
           </div>
           <div>
-            <p className="text-xl sm:text-2xl font-black leading-none text-white break-words">{formatMoney(collectedNet)}</p>
-            <span className="mt-1.5 block text-[10px] leading-tight text-white/70">الدخل − المصروفات</span>
+            <p className="break-words text-lg font-black leading-none text-white sm:text-2xl">{formatMoney(collectedNet)}</p>
+            <span className="mt-1.5 block text-[9px] leading-tight text-white/70 sm:text-[10px]">الدخل − المصروفات</span>
           </div>
         </div>
 
         {/* المبالغ المتبقية */}
-        <div className="min-h-[104px] bg-white rounded-xl border border-amber-200 shadow-sm p-3 sm:p-4 flex flex-col justify-between gap-2">
+        <div className="min-h-[96px] bg-white rounded-xl border border-amber-200 shadow-sm p-2.5 sm:min-h-[104px] sm:p-4 flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold leading-tight text-amber-700">المبالغ المتبقية</span>
-            <div className="w-7 h-7 bg-amber-50 rounded-lg flex items-center justify-center shrink-0 text-amber-600"><Wallet size={14}/></div>
+            <span className="text-[10px] sm:text-[11px] font-bold leading-tight text-amber-700">المبالغ المتبقية</span>
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-amber-50 text-amber-600 sm:h-7 sm:w-7 sm:rounded-lg"><Wallet size={13}/></div>
           </div>
-          <p className="text-xl sm:text-2xl font-black leading-none text-amber-700">{formatMoney(stats.totalDebt)}</p>
-          <span className="text-[10px] leading-tight text-[#666666]">منها مسلّم {formatMoney(stats.deliveredDebt)}</span>
+          <p className="break-words text-lg font-black leading-none text-amber-700 sm:text-2xl">{formatMoney(stats.totalDebt)}</p>
+          <span className="text-[9px] leading-tight text-[#666666] sm:text-[10px]">منها مسلّم {formatMoney(stats.deliveredDebt)}</span>
         </div>
 
         {/* الصافي المتوقع */}
-        <div className="min-h-[104px] bg-[#262626] rounded-xl shadow-md p-3 sm:p-4 flex flex-col justify-between gap-2 text-white">
+        <div className="min-h-[96px] bg-[#262626] rounded-xl shadow-md p-2.5 sm:min-h-[104px] sm:p-4 flex flex-col justify-between gap-2 text-white">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold leading-tight text-white/80">الصافي المتوقع</span>
-            <div className="w-7 h-7 bg-white/10 rounded-lg flex items-center justify-center shrink-0"><TrendingUp size={14}/></div>
+            <span className="text-[10px] sm:text-[11px] font-bold leading-tight text-white/80">الصافي المتوقع</span>
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/10 sm:h-7 sm:w-7 sm:rounded-lg"><TrendingUp size={13}/></div>
           </div>
-          <p className="text-xl sm:text-2xl font-black leading-none">{formatMoney(expectedNet)}</p>
-          <span className="text-[10px] leading-tight text-white/55">الصافي + المتبقي</span>
+          <p className="break-words text-lg font-black leading-none sm:text-2xl">{formatMoney(expectedNet)}</p>
+          <span className="text-[9px] leading-tight text-white/55 sm:text-[10px]">الصافي + المتبقي</span>
         </div>
       </div>
 
