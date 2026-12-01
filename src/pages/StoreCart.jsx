@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Trash2, Plus, Minus, ShoppingBag, AlertCircle, Image as ImageIcon, CheckCircle, Loader2, Wallet, TicketPercent, X, MapPin, LogIn, UserPlus, ShieldCheck, Pencil, Files, Package, ChevronLeft, Printer, BookOpen, Frame, Sparkles, House } from 'lucide-react';
+import { ArrowRight, Trash2, Plus, Minus, ShoppingBag, AlertCircle, Image as ImageIcon, CheckCircle, Loader2, Wallet, TicketPercent, X, MapPin, LogIn, UserPlus, ShieldCheck, Pencil, Files, Package, ChevronLeft, Printer, BookOpen, Frame, Sparkles } from 'lucide-react';
 import toast from 'react-hot-toast';
 import CustomerAuthModal from '../components/CustomerAuthModal';
 import PublicHeader from '../components/PublicHeader';
@@ -796,15 +796,12 @@ export default function StoreCart() {
             </section>
           )}
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <Link to="/print" onClick={() => trackStoreEvent('empty_cart_print_click')} className="flex min-h-14 items-center justify-center gap-2 bg-[#262626] px-6 py-4 font-black text-white shadow-sm transition-colors hover:bg-[#B97882] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
-              <Printer size={20} /> {isArabic ? 'اطبع صورك الآن' : 'Print your photos'}
+          <div className="mt-8 grid grid-cols-2 gap-2 sm:gap-3">
+            <Link to="/print" onClick={() => trackStoreEvent('empty_cart_print_click')} className="flex min-h-14 min-w-0 items-center justify-center gap-1.5 bg-[#262626] px-2 py-3 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#B97882] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B] sm:gap-2 sm:px-6 sm:py-4 sm:text-base">
+              <Printer size={19} className="shrink-0" /> <span>{isArabic ? 'اطبع صورك الآن' : 'Print your photos'}</span>
             </Link>
-            <Link to="/store" onClick={() => trackStoreEvent('empty_cart_store_click')} className="flex min-h-14 items-center justify-center gap-2 border border-[#262626] bg-transparent px-6 py-4 font-black text-[#262626] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B]">
-              <ShoppingBag size={20} /> {isArabic ? 'تصفح المتجر' : 'Browse the store'}
-            </Link>
-            <Link to="/" onClick={() => trackStoreEvent('empty_cart_home_click')} className="flex min-h-12 items-center justify-center gap-2 border border-[#262626]/10 bg-white px-6 py-3 text-sm font-black text-[#666666] transition-colors hover:border-[#C6A56B] hover:text-[#404040] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B] sm:col-span-2">
-              <House size={18} /> {isArabic ? 'الصفحة الرئيسية' : 'Home page'}
+            <Link to="/store" onClick={() => trackStoreEvent('empty_cart_store_click')} className="flex min-h-14 min-w-0 items-center justify-center gap-1.5 border border-[#262626] bg-transparent px-2 py-3 text-sm font-black text-[#262626] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A56B] sm:gap-2 sm:px-6 sm:py-4 sm:text-base">
+              <ShoppingBag size={19} className="shrink-0" /> <span>{isArabic ? 'تصفح المتجر' : 'Browse the store'}</span>
             </Link>
           </div>
 
