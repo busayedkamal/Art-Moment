@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BadgeCheck, Ban, BellRing, Check, ChevronDown, ExternalLink, Eye, EyeOff, ImagePlus, Link2, Loader2, MessageCircleReply, MessageSquareText, Pencil, Plus, RefreshCw, Search, ShieldAlert, X } from 'lucide-react';
+import { BadgeCheck, Ban, BellRing, Check, ChevronDown, ExternalLink, Eye, EyeOff, ImagePlus, Link2, Loader2, Mail, MessageCircle, MessageCircleReply, MessageSquareText, Pencil, Plus, RefreshCw, Search, Send, ShieldAlert, Smartphone, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { supabase } from '../lib/supabase';
@@ -22,6 +22,8 @@ function VerifiedInviteModal({ onClose }) {
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [shareMessage, setShareMessage] = useState('');
+  const [shareUrl, setShareUrl] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -73,9 +75,19 @@ function VerifiedInviteModal({ onClose }) {
     try {
       const result = await invokeReview({ action: 'create_invitation', customerId: selected.id });
       const message = `أهلًا ${selected.name}،\n\nيسعدنا في لحظة فن معرفة رأيك في تجربتك معنا. تقييمك يساعدنا على تحسين خدماتنا، ويساعد الآخرين على اتخاذ قرارهم بثقة.\n\nشاركنا تقييمك من خلال الرابط التالي:\n${result.url}\n\nشكرًا لثقتك بلحظة فن.`;
-      await navigator.clipboard.writeText(message);
-      toast.success('تم إنشاء الرابط ونسخ الرسالة الجاهزة');
-      onClose();
+      setShareMessage(message);
+      setShareUrl(result.url);
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'دعوة لتقييم تجربتك مع لحظة فن', text: message, url: result.url });
+          toast.success('تم فتح مشاركة الرسالة');
+          onClose();
+          return;
+        } catch (shareError) {
+          if (shareError?.name !== 'AbortError') console.error('Share dialog error:', shareError);
+        }
+      }
+      toast.success('تم إنشاء الرابط؛ اختر منصة النشر');
     } catch (error) {
       toast.error(error.message);
     } finally {
@@ -83,11 +95,18 @@ function VerifiedInviteModal({ onClose }) {
     }
   };
 
+  const normalizedSharePhone = (() => {
+    const phone = normalizeCustomerPhone(selected?.phone);
+    return phone.startsWith('0') ? `966${phone.slice(1)}` : phone;
+  })();
+  const encodedMessage = encodeURIComponent(shareMessage);
+
   return <div className="fixed inset-0 z-[100] grid place-items-center bg-black/55 p-3" onMouseDown={(event) => event.target === event.currentTarget && onClose()}><section className="w-full max-w-lg rounded-lg bg-white p-4 shadow-2xl sm:p-6" dir="rtl"><div className="flex items-start justify-between gap-3"><div><h2 className="text-xl font-black">إنشاء رابط تقييم موثوق</h2><p className="mt-1 text-xs leading-6 text-[#666666]">ابحث بالاسم أو رقم الاشتراك أو رقم الجوال، ثم اختر العميل الصحيح.</p></div><button type="button" onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-md border" title="إغلاق"><X size={17} /></button></div>
     <label className="relative mt-5 block"><Search size={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666]" /><input autoFocus value={query} onChange={(event) => { setQuery(event.target.value); setSelected(null); }} placeholder="الاسم أو رقم الاشتراك أو رقم الجوال" className="h-12 w-full rounded-lg border pr-10 pl-3 outline-none focus:border-[#C6A56B]" /></label>
     <div className="mt-2 max-h-64 space-y-2 overflow-y-auto">{loading ? <div className="grid h-24 place-items-center"><Loader2 className="animate-spin text-[#C6A56B]" /></div> : query.trim() && matches.length === 0 ? <p className="rounded-lg bg-[#FAF9F7] p-4 text-center text-sm text-[#666666]">لا يوجد عميل مطابق.</p> : matches.map((customer) => <button type="button" key={customer.id} onClick={() => setSelected(customer)} className={`flex w-full items-center justify-between gap-3 rounded-lg border p-3 text-right ${selected?.id === customer.id ? 'border-[#C6A56B] bg-[#C6A56B]/10' : 'bg-white hover:bg-[#FAF9F7]'}`}><div className="min-w-0"><strong className="block truncate text-sm">{customer.name}</strong><span className="mt-1 block text-xs text-[#666666]" dir="ltr">{customer.phone || 'بدون رقم جوال'}</span></div><span className="shrink-0 rounded-md bg-[#FAF9F7] px-2 py-1 text-xs font-black">{customer.subscriptionCode || 'بدون اشتراك'}</span></button>)}</div>
     {selected && <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><BadgeCheck size={18} className="shrink-0" /><span>سيُنشأ الرابط للعميل <strong>{selected.name}</strong></span></div>}
-    <div className="mt-5 grid grid-cols-2 gap-2"><button type="button" onClick={onClose} className="h-11 rounded-lg border text-sm font-bold">إلغاء</button><button type="button" onClick={create} disabled={!selected || saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#262626] text-sm font-black text-white hover:bg-[#404040] disabled:opacity-40">{saving ? <Loader2 size={17} className="animate-spin" /> : <Link2 size={17} />} إنشاء ونسخ الرسالة</button></div></section></div>;
+    {shareMessage && <div className="mt-4 rounded-lg border bg-[#FAF9F7] p-3"><p className="mb-3 text-xs font-black text-[#666666]">اختر منصة النشر</p><div className="grid grid-cols-2 gap-2"><a href={`https://wa.me/${normalizedSharePhone}?text=${encodedMessage}`} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 text-xs font-black text-emerald-700"><MessageCircle size={17} /> واتساب</a><a href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareMessage.replace(shareUrl, '').trim())}`} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-sky-200 bg-sky-50 text-xs font-black text-sky-700"><Send size={17} /> تيليجرام</a><a href={`sms:${normalizedSharePhone}?body=${encodedMessage}`} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border bg-white text-xs font-black text-[#262626]"><Smartphone size={17} /> رسالة نصية</a><a href={`mailto:?subject=${encodeURIComponent('دعوة لتقييم تجربتك مع لحظة فن')}&body=${encodedMessage}`} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border bg-white text-xs font-black text-[#262626]"><Mail size={17} /> البريد</a></div></div>}
+    <div className="mt-5 grid grid-cols-2 gap-2"><button type="button" onClick={onClose} className="h-11 rounded-lg border text-sm font-bold">إلغاء</button><button type="button" onClick={create} disabled={!selected || saving || Boolean(shareMessage)} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#262626] px-2 text-sm font-black text-white hover:bg-[#404040] disabled:opacity-40">{saving ? <Loader2 size={17} className="animate-spin" /> : <Link2 size={17} />} إنشاء ونشر الرسالة</button></div></section></div>;
 }
 
 async function signReviewMedia(rows) {

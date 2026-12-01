@@ -50,7 +50,7 @@ const VALID_TRANSITIONS = {
   cancelled:            ['confirmed'],
   returned:             [],
   // حالات النظام القديم
-  new:      ['printing', 'done', 'delivered', 'confirmed', 'processing'],
+  new:      ['printing', 'done', 'delivered'],
   printing: ['done', 'delivered'],
   done:     ['delivered'],
 };
