@@ -14,6 +14,80 @@ const STATUS_META = {
   hidden: { label: 'مخفي', className: 'bg-[#FAF9F7] text-[#666666] border-[#262626]/15' },
 };
 
+const normalizeCustomerPhone = (value) => String(value || '').replace(/\D/g, '').replace(/^00966/, '0').replace(/^966/, '0');
+
+function VerifiedInviteModal({ onClose }) {
+  const [customers, setCustomers] = useState([]);
+  const [query, setQuery] = useState('');
+  const [selected, setSelected] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const [customerResult, walletResult] = await Promise.all([
+          supabase.from('customers').select('id, name, phone').order('name', { ascending: true }),
+          supabase.from('wallets').select('customer_id, phone, subscription_code').not('subscription_code', 'is', null),
+        ]);
+        if (customerResult.error) throw customerResult.error;
+        if (walletResult.error) throw walletResult.error;
+        const walletsByCustomer = new Map();
+        const walletsByPhone = new Map();
+        (walletResult.data || []).forEach((wallet) => {
+          if (wallet.customer_id) walletsByCustomer.set(wallet.customer_id, wallet);
+          const phone = normalizeCustomerPhone(wallet.phone);
+          if (phone) walletsByPhone.set(phone, wallet);
+        });
+        const rows = (customerResult.data || []).map((customer) => {
+          const wallet = walletsByCustomer.get(customer.id) || walletsByPhone.get(normalizeCustomerPhone(customer.phone));
+          return { ...customer, subscriptionCode: wallet?.subscription_code || '' };
+        });
+        if (active) setCustomers(rows);
+      } catch (error) {
+        console.error(error);
+        toast.error('تعذر تحميل بيانات العملاء');
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
+  }, []);
+
+  const matches = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    if (!term) return [];
+    const digits = normalizeCustomerPhone(term);
+    return customers.filter((customer) => {
+      const phone = normalizeCustomerPhone(customer.phone);
+      const subscription = String(customer.subscriptionCode || '').toLowerCase();
+      return (digits && phone.includes(digits)) || subscription.includes(term);
+    }).slice(0, 8);
+  }, [customers, query]);
+
+  const create = async () => {
+    if (!selected) return toast.error('اختر العميل من القائمة أولًا.');
+    setSaving(true);
+    try {
+      const result = await invokeReview({ action: 'create_invitation', customerId: selected.id });
+      await navigator.clipboard.writeText(result.url);
+      toast.success('تم إنشاء رابط التقييم ونسخه');
+      onClose();
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return <div className="fixed inset-0 z-[100] grid place-items-center bg-black/55 p-3" onMouseDown={(event) => event.target === event.currentTarget && onClose()}><section className="w-full max-w-lg rounded-lg bg-white p-4 shadow-2xl sm:p-6" dir="rtl"><div className="flex items-start justify-between gap-3"><div><h2 className="text-xl font-black">إنشاء رابط تقييم موثّق</h2><p className="mt-1 text-xs leading-6 text-[#666666]">ابحث برقم الاشتراك أو رقم الجوال، ثم اختر العميل الصحيح.</p></div><button type="button" onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-md border" title="إغلاق"><X size={17} /></button></div>
+    <label className="relative mt-5 block"><Search size={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666]" /><input autoFocus value={query} onChange={(event) => { setQuery(event.target.value); setSelected(null); }} inputMode="numeric" placeholder="رقم الاشتراك أو رقم الجوال" className="h-12 w-full rounded-lg border pr-10 pl-3 outline-none focus:border-[#C6A56B]" /></label>
+    <div className="mt-2 max-h-64 space-y-2 overflow-y-auto">{loading ? <div className="grid h-24 place-items-center"><Loader2 className="animate-spin text-[#C6A56B]" /></div> : query.trim() && matches.length === 0 ? <p className="rounded-lg bg-[#FAF9F7] p-4 text-center text-sm text-[#666666]">لا يوجد عميل مطابق.</p> : matches.map((customer) => <button type="button" key={customer.id} onClick={() => setSelected(customer)} className={`flex w-full items-center justify-between gap-3 rounded-lg border p-3 text-right ${selected?.id === customer.id ? 'border-[#C6A56B] bg-[#C6A56B]/10' : 'bg-white hover:bg-[#FAF9F7]'}`}><div className="min-w-0"><strong className="block truncate text-sm">{customer.name}</strong><span className="mt-1 block text-xs text-[#666666]" dir="ltr">{customer.phone || 'بدون رقم جوال'}</span></div><span className="shrink-0 rounded-md bg-[#FAF9F7] px-2 py-1 text-xs font-black">{customer.subscriptionCode || 'بدون اشتراك'}</span></button>)}</div>
+    {selected && <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><BadgeCheck size={18} className="shrink-0" /><span>سيُنشأ الرابط للعميل <strong>{selected.name}</strong></span></div>}
+    <div className="mt-5 grid grid-cols-2 gap-2"><button type="button" onClick={onClose} className="h-11 rounded-lg border text-sm font-bold">إلغاء</button><button type="button" onClick={create} disabled={!selected || saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#262626] text-sm font-black text-white hover:bg-[#404040] disabled:opacity-40">{saving ? <Loader2 size={17} className="animate-spin" /> : <Link2 size={17} />} إنشاء ونسخ الرابط</button></div></section></div>;
+}
+
 async function signReviewMedia(rows) {
   const media = rows.flatMap((row) => row.review_media || []);
   const { data, error } = media.length
@@ -134,7 +208,7 @@ export default function AdminReviews() {
   const [source, setSource] = useState('all');
   const [search, setSearch] = useState('');
   const [showManual, setShowManual] = useState(false);
-  const [creatingInvite, setCreatingInvite] = useState(false);
+  const [showInvite, setShowInvite] = useState(false);
   const [reportsOpen, setReportsOpen] = useState(true);
   const [busyReportId, setBusyReportId] = useState(null);
 
@@ -189,30 +263,12 @@ export default function AdminReviews() {
     }
   };
 
-  const createInvite = async () => {
-    const orderType = window.prompt('اكتب نوع الطلب: print للطباعة أو store للمتجر');
-    if (!orderType) return;
-    const normalizedType = orderType.trim().toLowerCase();
-    if (!['print', 'store'].includes(normalizedType)) return toast.error('اكتب print أو store.');
-    const orderId = window.prompt('اكتب رقم الطلب كاملًا:');
-    if (!orderId?.trim()) return;
-    setCreatingInvite(true);
-    try {
-      const result = await invokeReview({ action: 'create_invitation', orderType: normalizedType, orderId: orderId.trim() });
-      await navigator.clipboard.writeText(result.url);
-      toast.success('تم إنشاء رابط التقييم ونسخه');
-    } catch (error) {
-      toast.error(error.message);
-    } finally {
-      setCreatingInvite(false);
-    }
-  };
-
-  return <div className="space-y-5 pb-16 text-[#262626]" dir="rtl"><div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="flex items-center gap-2 text-2xl font-black"><MessageSquareText className="text-[#C6A56B]" /> تقييمات العملاء</h1><p className="mt-1 text-sm text-[#666666]">مراجعة المشاركات والرد عليها قبل ظهورها للزوار</p></div><div className="grid w-full grid-cols-[44px_repeat(3,minmax(0,1fr))] gap-1.5 sm:flex sm:w-auto sm:gap-2"><button onClick={load} className="grid size-11 place-items-center rounded-lg border bg-white" title="تحديث"><RefreshCw size={18} /></button><Link to="/reviews" className="inline-flex h-11 min-w-0 items-center justify-center gap-1 rounded-lg border bg-white px-1.5 text-[10px] font-bold sm:gap-2 sm:px-4 sm:text-sm"><ExternalLink size={16} className="shrink-0" /><span className="sm:hidden">التقييمات</span><span className="hidden sm:inline">تقييمات العملاء</span></Link><button onClick={createInvite} disabled={creatingInvite} className="inline-flex h-11 min-w-0 items-center justify-center gap-1 rounded-lg border bg-white px-1.5 text-[10px] font-bold disabled:opacity-50 sm:gap-2 sm:px-4 sm:text-sm">{creatingInvite ? <Loader2 size={16} className="shrink-0 animate-spin" /> : <Link2 size={16} className="shrink-0" />}<span className="sm:hidden">رابط موثّق</span><span className="hidden sm:inline">رابط تقييم موثّق</span></button><button onClick={() => setShowManual(true)} className="inline-flex h-11 min-w-0 items-center justify-center gap-1 rounded-lg bg-[#262626] px-1.5 text-[10px] font-black text-white hover:bg-[#404040] sm:gap-2 sm:px-4 sm:text-sm"><Plus size={16} className="shrink-0" /><span className="sm:hidden">إضافة خارجية</span><span className="hidden sm:inline">إضافة مراجعة خارجية</span></button></div></div>
+  return <div className="space-y-5 pb-16 text-[#262626]" dir="rtl"><div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="flex items-center gap-2 text-2xl font-black"><MessageSquareText className="text-[#C6A56B]" /> تقييمات العملاء</h1><p className="mt-1 text-sm text-[#666666]">مراجعة المشاركات والرد عليها قبل ظهورها للزوار</p></div><div className="grid w-full grid-cols-[44px_repeat(3,minmax(0,1fr))] gap-1.5 sm:flex sm:w-auto sm:gap-2"><button onClick={load} className="grid size-11 place-items-center rounded-lg border bg-white" title="تحديث"><RefreshCw size={18} /></button><Link to="/reviews" className="inline-flex h-11 min-w-0 items-center justify-center gap-1 rounded-lg border bg-white px-1.5 text-[10px] font-bold sm:gap-2 sm:px-4 sm:text-sm"><ExternalLink size={16} className="shrink-0" /><span className="sm:hidden">التقييمات</span><span className="hidden sm:inline">تقييمات العملاء</span></Link><button onClick={() => setShowInvite(true)} className="inline-flex h-11 min-w-0 items-center justify-center gap-1 rounded-lg border bg-white px-1.5 text-[10px] font-bold sm:gap-2 sm:px-4 sm:text-sm"><Link2 size={16} className="shrink-0" /><span className="sm:hidden">رابط موثّق</span><span className="hidden sm:inline">رابط تقييم موثّق</span></button><button onClick={() => setShowManual(true)} className="inline-flex h-11 min-w-0 items-center justify-center gap-1 rounded-lg bg-[#262626] px-1.5 text-[10px] font-black text-white hover:bg-[#404040] sm:gap-2 sm:px-4 sm:text-sm"><Plus size={16} className="shrink-0" /><span className="sm:hidden">إضافة خارجية</span><span className="hidden sm:inline">إضافة مراجعة خارجية</span></button></div></div>
     <div className="grid grid-cols-4 gap-2">{[['pending','بانتظار المراجعة'],['published','منشورة'],['hidden','مخفية'],['rejected','مرفوضة']].map(([key,label]) => <button key={key} onClick={() => setStatus(key)} className={`min-w-0 rounded-lg border p-3 text-right ${status === key ? 'border-[#C6A56B] bg-[#C6A56B]/10' : 'bg-white'}`}><span className="block truncate text-[10px] text-[#666666] sm:text-xs">{label}</span><strong className="mt-1 block text-lg">{counts[key] || 0}</strong></button>)}</div>
     {reports.length > 0 && <section className="overflow-hidden rounded-lg border border-red-200 bg-red-50"><button type="button" onClick={() => setReportsOpen((open) => !open)} className="flex w-full items-center gap-3 p-4 text-right text-sm text-red-700" aria-expanded={reportsOpen}><ShieldAlert size={20} className="shrink-0" /><strong className="flex-1">{reports.length === 1 ? 'بلاغ محتوى مفتوح يحتاج المراجعة' : `${reports.length} بلاغات محتوى مفتوحة تحتاج المراجعة`}</strong><ChevronDown size={18} className={`shrink-0 transition-transform ${reportsOpen ? 'rotate-180' : ''}`} /></button>{reportsOpen && <div className="space-y-2 border-t border-red-200 p-3 sm:p-4">{reports.map((report) => { const linkedReview = reviews.find((item) => item.id === report.review_id); return <article key={report.id} className="rounded-lg border border-red-100 bg-white p-3 sm:p-4"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="font-black text-[#262626]">{report.reason || 'بلاغ محتوى'}</p><p className="mt-1 text-[11px] text-[#666666]">{new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(report.created_at))}</p></div>{linkedReview && <span className="rounded-md bg-[#FAF9F7] px-2 py-1 text-[10px] font-bold text-[#666666]">المراجعة: {linkedReview.reviewer_name}</span>}</div>{report.details && <p className="mt-3 rounded-md bg-red-50 p-3 text-sm leading-6 text-red-800">{report.details}</p>}{linkedReview && <p className="mt-3 line-clamp-2 text-xs leading-6 text-[#666666]">{plainReviewText(linkedReview.published_content || linkedReview.original_content)}</p>}{report.reporter_contact && <p className="mt-2 text-[11px] text-[#666666]">وسيلة تواصل المبلّغ: <span dir="ltr">{report.reporter_contact}</span></p>}<div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={() => showReportedReview(report)} className="inline-flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-bold"><Eye size={15} /> عرض المراجعة</button><button type="button" onClick={() => closeReport(report, 'resolved')} disabled={busyReportId === report.id} className="inline-flex h-9 items-center gap-2 rounded-md bg-emerald-600 px-3 text-xs font-black text-white disabled:opacity-50"><Check size={15} /> تمت المعالجة</button><button type="button" onClick={() => closeReport(report, 'dismissed')} disabled={busyReportId === report.id} className="inline-flex h-9 items-center gap-2 rounded-md border border-red-200 px-3 text-xs font-bold text-red-700 disabled:opacity-50"><X size={15} /> رفض البلاغ</button></div></article>; })}</div>}</section>}
     <div className="grid gap-2 rounded-lg border bg-white p-3 sm:grid-cols-[1fr_180px_180px]"><label className="relative"><Search size={17} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666]" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="ابحث بالعميل أو النص أو الطلب" className="h-11 w-full rounded-lg border pr-10 pl-3" /></label><select value={status} onChange={(e) => setStatus(e.target.value)} className="h-11 rounded-lg border bg-white px-3"><option value="all">كل الحالات</option>{Object.entries(STATUS_META).map(([value,meta]) => <option key={value} value={value}>{meta.label}</option>)}</select><select value={source} onChange={(e) => setSource(e.target.value)} className="h-11 rounded-lg border bg-white px-3"><option value="all">كل المصادر</option>{Object.entries(REVIEW_SOURCES).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></div>
     {loading ? <div className="grid min-h-64 place-items-center"><Loader2 className="animate-spin text-[#C6A56B]" /></div> : filtered.length === 0 ? <div className="rounded-lg border bg-white py-16 text-center text-sm font-bold text-[#666666]">لا توجد مراجعات مطابقة.</div> : <div className="space-y-3">{filtered.map((review) => <ReviewRow key={review.id} review={review} onReload={load} />)}</div>}
     {showManual && <ManualReviewModal onClose={() => setShowManual(false)} onCreated={load} />}
+    {showInvite && <VerifiedInviteModal onClose={() => setShowInvite(false)} />}
   </div>;
 }

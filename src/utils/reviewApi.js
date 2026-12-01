@@ -13,7 +13,9 @@ const ERROR_MESSAGES = {
   rate_limit_exceeded: 'تم بلوغ الحد اليومي للمحاولات. حاول لاحقًا.',
   not_authorized: 'انتهت جلسة الإدارة أو لا تملك صلاحية تنفيذ هذا الإجراء.',
   invalid_order: 'رقم الطلب أو نوعه غير صحيح.',
-  order_not_completed: 'يمكن إنشاء رابط تقييم موثّق بعد اكتمال الطلب وسداده فقط.',
+  invalid_customer: 'تعذر العثور على ملف العميل.',
+  customer_has_no_completed_order: 'لا يوجد طلب مكتمل لهذا العميل حتى الآن.',
+  order_not_completed: 'يمكن إنشاء رابط تقييم موثّق بعد اكتمال الطلب فقط.',
   order_customer_missing: 'الطلب غير مرتبط بملف عميل.',
   verified_review_already_exists: 'سبق تسجيل مراجعة موثّقة لهذا الطلب.',
 };

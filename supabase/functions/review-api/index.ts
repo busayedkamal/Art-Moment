@@ -71,50 +71,61 @@ async function resolveInvitation(token: string) {
 async function isCompletedOrder(printOrderId: string, storeOrderId: string) {
   const service = getServiceClient();
   if (printOrderId) {
-    const { data } = await service.from('orders').select('id, status, payment_status').eq('id', printOrderId).maybeSingle();
-    return Boolean(data && data.status === 'delivered' && data.payment_status === 'paid');
+    const { data } = await service.from('orders').select('id, status').eq('id', printOrderId).maybeSingle();
+    return Boolean(data && data.status === 'delivered');
   }
   if (storeOrderId) {
-    const { data } = await service.from('store_orders').select('id, status, payment_status').eq('id', storeOrderId).maybeSingle();
-    return Boolean(data && data.status === 'delivered' && ['paid', 'partial_refund'].includes(data.payment_status));
+    const { data } = await service.from('store_orders').select('id, status').eq('id', storeOrderId).maybeSingle();
+    return Boolean(data && data.status === 'delivered');
   }
   return false;
 }
 
 async function createInvitation(body: any) {
   const service = getServiceClient();
-  const orderType = clean(body.orderType, 20);
-  const orderId = clean(body.orderId, 100);
-  if (!['print', 'store'].includes(orderType) || !orderId) throw new Error('invalid_order');
+  const customerId = clean(body.customerId, 80);
+  if (!customerId) throw new Error('invalid_customer');
 
-  const table = orderType === 'print' ? 'orders' : 'store_orders';
-  const { data: order, error } = await service
-    .from(table)
-    .select('id, customer_id, status, payment_status')
-    .eq('id', orderId)
-    .maybeSingle();
-  if (error) throw error;
-
-  const completed = orderType === 'print'
-    ? order?.status === 'delivered' && order?.payment_status === 'paid'
-    : order?.status === 'delivered' && ['paid', 'partial_refund'].includes(order?.payment_status);
-  if (!order || !completed) throw new Error('order_not_completed');
-  if (!order.customer_id) throw new Error('order_customer_missing');
-
-  const linkedColumn = orderType === 'print' ? 'print_order_id' : 'store_order_id';
-  const { data: existing } = await service
-    .from('reviews')
+  const { data: customer, error: customerError } = await service
+    .from('customers')
     .select('id')
-    .eq(linkedColumn, order.id)
-    .eq('is_verified', true)
+    .eq('id', customerId)
     .maybeSingle();
-  if (existing) throw new Error('verified_review_already_exists');
+  if (customerError) throw customerError;
+  if (!customer) throw new Error('invalid_customer');
+
+  const [printResult, storeResult] = await Promise.all([
+    service.from('orders').select('id, created_at').eq('customer_id', customerId).eq('status', 'delivered').order('created_at', { ascending: false }).limit(50),
+    service.from('store_orders').select('id, created_at').eq('customer_id', customerId).eq('status', 'delivered').order('created_at', { ascending: false }).limit(50),
+  ]);
+  if (printResult.error) throw printResult.error;
+  if (storeResult.error) throw storeResult.error;
+
+  const candidates = [
+    ...(printResult.data || []).map((order: any) => ({ ...order, orderType: 'print' })),
+    ...(storeResult.data || []).map((order: any) => ({ ...order, orderType: 'store' })),
+  ].sort((a: any, b: any) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
+  if (!candidates.length) throw new Error('customer_has_no_completed_order');
+
+  const printIds = candidates.filter((order: any) => order.orderType === 'print').map((order: any) => order.id);
+  const storeIds = candidates.filter((order: any) => order.orderType === 'store').map((order: any) => order.id);
+  const reviewQueries = [];
+  if (printIds.length) reviewQueries.push(service.from('reviews').select('print_order_id, store_order_id').eq('is_verified', true).in('print_order_id', printIds));
+  if (storeIds.length) reviewQueries.push(service.from('reviews').select('print_order_id, store_order_id').eq('is_verified', true).in('store_order_id', storeIds));
+  const reviewResults = await Promise.all(reviewQueries);
+  const usedOrders = new Set<string>();
+  for (const result of reviewResults) {
+    if (result.error) throw result.error;
+    for (const review of result.data || []) usedOrders.add(review.print_order_id || review.store_order_id);
+  }
+  const order = candidates.find((candidate: any) => !usedOrders.has(candidate.id));
+  if (!order) throw new Error('verified_review_already_exists');
 
   const token = `${crypto.randomUUID()}${crypto.randomUUID().replaceAll('-', '')}`;
   const invitation = {
-    customer_id: order.customer_id,
-    print_order_id: orderType === 'print' ? order.id : null,
-    store_order_id: orderType === 'store' ? order.id : null,
+    customer_id: customerId,
+    print_order_id: order.orderType === 'print' ? order.id : null,
+    store_order_id: order.orderType === 'store' ? order.id : null,
     token_hash: await sha256(token),
     expires_at: new Date(Date.now() + 30 * 86400000).toISOString(),
   };
@@ -126,6 +137,8 @@ async function createInvitation(body: any) {
     success: true,
     url: `${siteUrl}/reviews?review_token=${encodeURIComponent(token)}`,
     expiresAt: invitation.expires_at,
+    orderType: order.orderType,
+    orderId: order.id,
   };
 }
 
