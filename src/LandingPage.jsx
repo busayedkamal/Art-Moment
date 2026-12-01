@@ -143,7 +143,7 @@ const LANDING_COPY = {
     faqEyebrow: 'قبل أن تطبع', faqTitle: 'أسئلة تتكرر كثيراً',
     browseStore: 'تصفح المتجر', noProducts: 'لا توجد منتجات مختارة حالياً', addToCart: 'إضافة إلى السلة', unavailable: 'غير متوفر', inCart: 'في السلة',
     footerText: 'نوثق أجمل لحظاتك بجودة تليق بها، من طباعة الصور إلى الألبومات والإطارات المختارة بعناية.',
-    verifiedAt: 'موثق في', businessCenter: 'المركز السعودي للأعمال', importantLinks: 'روابط مهمة',
+    importantLinks: 'روابط مهمة',
     returnsPolicy: 'سياسة الاسترجاع والاستبدال', terms: 'الشروط والأحكام', officialAccounts: 'حساباتنا الرسمية', shoppingCart: 'سلة التسوق',
     contactUs: 'تواصل معنا', rights: 'جميع الحقوق محفوظة لمتجر لحظة فن',
   },
@@ -166,7 +166,7 @@ const LANDING_COPY = {
     faqEyebrow: 'Before you print', faqTitle: 'Frequently asked questions',
     browseStore: 'Browse the Store', noProducts: 'No featured products right now', addToCart: 'Add to Cart', unavailable: 'Out of Stock', inCart: 'In cart',
     footerText: 'We preserve your favorite moments with thoughtful photo printing, albums, and frames made to last.',
-    verifiedAt: 'Verified by', businessCenter: 'Saudi Business Center', importantLinks: 'Important Links',
+    importantLinks: 'Important Links',
     returnsPolicy: 'Returns and Exchanges', terms: 'Terms and Conditions', officialAccounts: 'Official Accounts', shoppingCart: 'Shopping Cart',
     contactUs: 'Contact Us', rights: 'All rights reserved to Art Moment',
   },
@@ -724,13 +724,6 @@ export default function LandingPage() {
               <h2 className="text-xl font-black text-[#262626]">{language === 'en' ? 'Art Moment' : 'لحظة فن'}</h2>
             </div>
             <p className="text-sm text-[#666666] leading-relaxed mb-6">{copy.footerText}</p>
-            <div className="flex items-center gap-2 bg-[#FAF9F7] w-max px-4 py-2 rounded-xl border border-[#E8B4BC]/20">
-              <ShieldCheck size={18} className="text-emerald-500" />
-              <div className="text-start">
-                <p className="text-[10px] text-[#666666] font-bold">{copy.verifiedAt}</p>
-                <p className="text-xs font-black text-[#262626]">{copy.businessCenter}</p>
-              </div>
-            </div>
           </div>
 
           <div>
