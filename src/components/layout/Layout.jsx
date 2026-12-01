@@ -64,7 +64,7 @@ export default function Layout() {
   }, [isStoreSectionActive]);
 
   const navItems = [
-    { path: '/app/dashboard', label: 'الرئيسية',   icon: <LayoutDashboard size={20} /> },
+    { path: '/app/dashboard', label: 'لوحة التحكم', icon: <LayoutDashboard size={20} /> },
     { path: '/app/orders',    label: 'الطلبات',    icon: <ShoppingCart size={20} /> },
     { path: '/app/customers', label: 'العملاء',    icon: <Users size={20} /> },
     { path: '/app/reviews',   label: 'تقييمات العملاء', icon: <Star size={20} />, badge: pendingReviews },

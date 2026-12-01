@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BadgeCheck, Ban, Check, Eye, EyeOff, ImagePlus, Link2, Loader2, MessageCircleReply, MessageSquareText, Pencil, Plus, RefreshCw, Search, ShieldAlert, X } from 'lucide-react';
+import { BadgeCheck, Ban, Check, ChevronDown, Eye, EyeOff, ImagePlus, Link2, Loader2, MessageCircleReply, MessageSquareText, Pencil, Plus, RefreshCw, Search, ShieldAlert, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { supabase } from '../lib/supabase';
 import ReviewEditor from '../components/reviews/ReviewEditor';
@@ -117,7 +117,7 @@ function ReviewRow({ review, onReload }) {
   };
   const toggleMedia = async (media) => { const { error } = await supabase.from('review_media').update({ is_visible: !media.is_visible }).eq('id', media.id); if (error) return toast.error('تعذر تحديث المرفق'); toast.success(media.is_visible ? 'تم إخفاء المرفق' : 'تم إظهار المرفق'); onReload(); };
 
-  return <article className="rounded-lg border bg-white p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex flex-wrap items-center gap-2"><h3 className="font-black">{review.reviewer_name}</h3>{review.is_verified && <BadgeCheck size={17} className="text-emerald-600" />}<span className={`rounded-md border px-2 py-1 text-[10px] font-black ${status.className}`}>{status.label}</span><span className="rounded-md bg-[#FAF9F7] px-2 py-1 text-[10px] font-bold text-[#666666]">{REVIEW_SOURCES[review.source]}</span></div><p className="mt-1 text-xs text-[#666666]">{review.city || 'بدون مدينة'} · {new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(review.created_at))}</p></div>{review.rating ? <StarRating value={review.rating} size={16} /> : <span className="text-xs text-[#666666]">بدون تقييم</span>}</div>
+  return <article id={`review-${review.id}`} className="scroll-mt-24 rounded-lg border bg-white p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex flex-wrap items-center gap-2"><h3 className="font-black">{review.reviewer_name}</h3>{review.is_verified && <BadgeCheck size={17} className="text-emerald-600" />}<span className={`rounded-md border px-2 py-1 text-[10px] font-black ${status.className}`}>{status.label}</span><span className="rounded-md bg-[#FAF9F7] px-2 py-1 text-[10px] font-bold text-[#666666]">{REVIEW_SOURCES[review.source]}</span></div><p className="mt-1 text-xs text-[#666666]">{review.city || 'بدون مدينة'} · {new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(review.created_at))}</p></div>{review.rating ? <StarRating value={review.rating} size={16} /> : <span className="text-xs text-[#666666]">بدون تقييم</span>}</div>
     <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_260px]"><div><div className="rounded-lg bg-[#FAF9F7] p-3"><p className="mb-2 text-[10px] font-black text-[#666666]">النص الأصلي المحفوظ</p><div className="review-content text-sm leading-7 text-[#666666]" dangerouslySetInnerHTML={{ __html: review.original_content || '<p>مراجعة مصورة</p>' }} /></div>{editing ? <div className="mt-3"><ReviewEditor value={publishedContent} onChange={setPublishedContent} /><div className="mt-2 flex gap-2"><button onClick={saveContent} disabled={busy} className="h-9 rounded-md bg-[#262626] px-4 text-xs font-black text-white">حفظ النص</button><button onClick={() => { setEditing(false); setPublishedContent(review.published_content || ''); }} className="h-9 rounded-md border px-4 text-xs font-bold">إلغاء</button></div></div> : <div className="mt-3 rounded-lg border p-3"><div className="flex justify-between"><p className="text-[10px] font-black text-[#666666]">النص المنشور</p><button onClick={() => setEditing(true)} className="text-[#666666] hover:text-[#262626]" title="تعديل النص المنشور"><Pencil size={15} /></button></div><div className="review-content mt-2 text-sm leading-7" dangerouslySetInnerHTML={{ __html: review.published_content || '<p>مراجعة مصورة</p>' }} /></div>}</div>
       <div><textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={4} placeholder="رد الإدارة على المراجعة" className="w-full rounded-lg border p-3 text-sm outline-none focus:border-[#C6A56B]" /><button onClick={saveReply} disabled={busy} className="mt-2 inline-flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-bold"><MessageCircleReply size={15} /> حفظ الرد</button>{review.rejection_reason && <p className="mt-3 rounded-md bg-red-50 p-2 text-xs text-red-700">سبب الرفض: {review.rejection_reason}</p>}</div></div>
     {review.review_media?.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{review.review_media.map((media) => <div key={media.id} className={`relative size-24 overflow-hidden rounded-md border ${media.is_visible ? '' : 'opacity-45'}`}>{media.media_type === 'video' ? <video src={media.url} className="h-full w-full object-cover" controls /> : <img src={media.url} alt="مرفق المراجعة" className="h-full w-full object-cover" />}<button onClick={() => toggleMedia(media)} className="absolute left-1 top-1 grid size-7 place-items-center rounded-full bg-white shadow" title={media.is_visible ? 'إخفاء المرفق' : 'إظهار المرفق'}>{media.is_visible ? <EyeOff size={14} /> : <Eye size={14} />}</button></div>)}</div>}
@@ -134,13 +134,15 @@ export default function AdminReviews() {
   const [search, setSearch] = useState('');
   const [showManual, setShowManual] = useState(false);
   const [creatingInvite, setCreatingInvite] = useState(false);
+  const [reportsOpen, setReportsOpen] = useState(true);
+  const [busyReportId, setBusyReportId] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
       const [{ data, error }, { data: reportRows, error: reportsError }] = await Promise.all([
         supabase.from('reviews').select('*, review_media(*), review_replies(*)').order('created_at', { ascending: false }),
-        supabase.from('review_reports').select('id, review_id, reason, details, status, created_at').eq('status', 'open').order('created_at', { ascending: false }),
+        supabase.from('review_reports').select('id, review_id, reason, details, reporter_contact, status, created_at').eq('status', 'open').order('created_at', { ascending: false }),
       ]);
       if (error) throw error; if (reportsError) throw reportsError;
       setReviews(await signReviewMedia(data || [])); setReports(reportRows || []);
@@ -156,6 +158,35 @@ export default function AdminReviews() {
     return haystack.includes(search.trim().toLowerCase());
   }), [reviews, search, source, status]);
   const counts = reviews.reduce((acc, review) => ({ ...acc, [review.status]: (acc[review.status] || 0) + 1 }), {});
+
+  const showReportedReview = (report) => {
+    const review = reviews.find((item) => item.id === report.review_id);
+    if (!review) return toast.error('تعذر العثور على المراجعة المرتبطة');
+    setStatus('all');
+    setSource('all');
+    setSearch(review.reviewer_name);
+    window.requestAnimationFrame(() => {
+      document.getElementById(`review-${review.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  const closeReport = async (report, nextStatus) => {
+    setBusyReportId(report.id);
+    try {
+      const { error } = await supabase
+        .from('review_reports')
+        .update({ status: nextStatus, resolved_at: new Date().toISOString() })
+        .eq('id', report.id);
+      if (error) throw error;
+      toast.success(nextStatus === 'resolved' ? 'تم إغلاق البلاغ بعد المعالجة' : 'تم رفض البلاغ');
+      await load();
+    } catch (error) {
+      console.error(error);
+      toast.error('تعذر تحديث حالة البلاغ');
+    } finally {
+      setBusyReportId(null);
+    }
+  };
 
   const createInvite = async () => {
     const orderType = window.prompt('اكتب نوع الطلب: print للطباعة أو store للمتجر');
@@ -178,7 +209,7 @@ export default function AdminReviews() {
 
   return <div className="space-y-5 pb-16 text-[#262626]" dir="rtl"><div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="flex items-center gap-2 text-2xl font-black"><MessageSquareText className="text-[#C6A56B]" /> تقييمات العملاء</h1><p className="mt-1 text-sm text-[#666666]">مراجعة المشاركات والرد عليها قبل ظهورها للزوار</p></div><div className="flex flex-wrap gap-2"><button onClick={load} className="grid size-11 place-items-center rounded-lg border bg-white" title="تحديث"><RefreshCw size={18} /></button><button onClick={createInvite} disabled={creatingInvite} className="inline-flex h-11 items-center gap-2 rounded-lg border bg-white px-4 text-sm font-bold disabled:opacity-50">{creatingInvite ? <Loader2 size={17} className="animate-spin" /> : <Link2 size={17} />} رابط تقييم موثّق</button><button onClick={() => setShowManual(true)} className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#262626] px-4 text-sm font-black text-white hover:bg-[#404040]"><Plus size={18} /> إضافة مراجعة خارجية</button></div></div>
     <div className="grid grid-cols-4 gap-2">{[['pending','بانتظار المراجعة'],['published','منشورة'],['hidden','مخفية'],['rejected','مرفوضة']].map(([key,label]) => <button key={key} onClick={() => setStatus(key)} className={`min-w-0 rounded-lg border p-3 text-right ${status === key ? 'border-[#C6A56B] bg-[#C6A56B]/10' : 'bg-white'}`}><span className="block truncate text-[10px] text-[#666666] sm:text-xs">{label}</span><strong className="mt-1 block text-lg">{counts[key] || 0}</strong></button>)}</div>
-    {reports.length > 0 && <div className="flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"><ShieldAlert size={20} /><strong>{reports.length} بلاغات محتوى مفتوحة تحتاج المراجعة</strong></div>}
+    {reports.length > 0 && <section className="overflow-hidden rounded-lg border border-red-200 bg-red-50"><button type="button" onClick={() => setReportsOpen((open) => !open)} className="flex w-full items-center gap-3 p-4 text-right text-sm text-red-700" aria-expanded={reportsOpen}><ShieldAlert size={20} className="shrink-0" /><strong className="flex-1">{reports.length === 1 ? 'بلاغ محتوى مفتوح يحتاج المراجعة' : `${reports.length} بلاغات محتوى مفتوحة تحتاج المراجعة`}</strong><ChevronDown size={18} className={`shrink-0 transition-transform ${reportsOpen ? 'rotate-180' : ''}`} /></button>{reportsOpen && <div className="space-y-2 border-t border-red-200 p-3 sm:p-4">{reports.map((report) => { const linkedReview = reviews.find((item) => item.id === report.review_id); return <article key={report.id} className="rounded-lg border border-red-100 bg-white p-3 sm:p-4"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="font-black text-[#262626]">{report.reason || 'بلاغ محتوى'}</p><p className="mt-1 text-[11px] text-[#666666]">{new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(report.created_at))}</p></div>{linkedReview && <span className="rounded-md bg-[#FAF9F7] px-2 py-1 text-[10px] font-bold text-[#666666]">المراجعة: {linkedReview.reviewer_name}</span>}</div>{report.details && <p className="mt-3 rounded-md bg-red-50 p-3 text-sm leading-6 text-red-800">{report.details}</p>}{linkedReview && <p className="mt-3 line-clamp-2 text-xs leading-6 text-[#666666]">{plainReviewText(linkedReview.published_content || linkedReview.original_content)}</p>}{report.reporter_contact && <p className="mt-2 text-[11px] text-[#666666]">وسيلة تواصل المبلّغ: <span dir="ltr">{report.reporter_contact}</span></p>}<div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={() => showReportedReview(report)} className="inline-flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-bold"><Eye size={15} /> عرض المراجعة</button><button type="button" onClick={() => closeReport(report, 'resolved')} disabled={busyReportId === report.id} className="inline-flex h-9 items-center gap-2 rounded-md bg-emerald-600 px-3 text-xs font-black text-white disabled:opacity-50"><Check size={15} /> تمت المعالجة</button><button type="button" onClick={() => closeReport(report, 'dismissed')} disabled={busyReportId === report.id} className="inline-flex h-9 items-center gap-2 rounded-md border border-red-200 px-3 text-xs font-bold text-red-700 disabled:opacity-50"><X size={15} /> رفض البلاغ</button></div></article>; })}</div>}</section>}
     <div className="grid gap-2 rounded-lg border bg-white p-3 sm:grid-cols-[1fr_180px_180px]"><label className="relative"><Search size={17} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666]" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="ابحث بالعميل أو النص أو الطلب" className="h-11 w-full rounded-lg border pr-10 pl-3" /></label><select value={status} onChange={(e) => setStatus(e.target.value)} className="h-11 rounded-lg border bg-white px-3"><option value="all">كل الحالات</option>{Object.entries(STATUS_META).map(([value,meta]) => <option key={value} value={value}>{meta.label}</option>)}</select><select value={source} onChange={(e) => setSource(e.target.value)} className="h-11 rounded-lg border bg-white px-3"><option value="all">كل المصادر</option>{Object.entries(REVIEW_SOURCES).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></div>
     {loading ? <div className="grid min-h-64 place-items-center"><Loader2 className="animate-spin text-[#C6A56B]" /></div> : filtered.length === 0 ? <div className="rounded-lg border bg-white py-16 text-center text-sm font-bold text-[#666666]">لا توجد مراجعات مطابقة.</div> : <div className="space-y-3">{filtered.map((review) => <ReviewRow key={review.id} review={review} onReload={load} />)}</div>}
     {showManual && <ManualReviewModal onClose={() => setShowManual(false)} onCreated={load} />}

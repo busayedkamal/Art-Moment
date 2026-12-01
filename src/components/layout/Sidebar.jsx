@@ -79,7 +79,7 @@ export default function Sidebar() {
       </div>
 
       <nav className="flex-1 px-4 py-6 space-y-2">
-        <NavItem to="/app" label="الرئيسية" icon={LayoutGrid} />
+        <NavItem to="/app" label="لوحة التحكم" icon={LayoutGrid} />
         <NavItem to="/app/tasks" label="مهام تحتاج إجراء" icon={ClipboardList} />
         <NavItem to="/app/orders" label="الطلبات" icon={ShoppingCart} />
         <NavItem to="/app/customers" label="العملاء" icon={Users} />
