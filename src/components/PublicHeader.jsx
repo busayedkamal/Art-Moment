@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
+  ArrowLeft,
+  ArrowRight,
+  House,
   LogIn,
   Download,
   Menu,
@@ -31,6 +34,8 @@ const copy = {
     admin: 'دخول الإدارة',
     menu: 'فتح القائمة',
     close: 'إغلاق القائمة',
+    back: 'رجوع',
+    home: 'الرئيسية',
   },
   en: {
     print: 'Print Photos',
@@ -47,6 +52,8 @@ const copy = {
     admin: 'Admin Login',
     menu: 'Open menu',
     close: 'Close menu',
+    back: 'Back',
+    home: 'Home',
   },
 };
 
@@ -62,6 +69,7 @@ export default function PublicHeader({
   const { language, direction } = useLanguage();
   const { session: adminSession } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const text = copy[language] || copy.ar;
   const [menuOpen, setMenuOpen] = useState(false);
   const isStore = location.pathname === '/store' || location.pathname.startsWith('/store/');
@@ -85,9 +93,19 @@ export default function PublicHeader({
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
-        <Link to="/" className="mx-auto flex min-w-0 items-center justify-center gap-2 lg:mx-0 lg:justify-start" aria-label="Art Moment">
-          <img src={logo} alt="" width="44" height="44" className="h-10 w-10 object-contain" />
-          <span className="hidden text-lg font-black text-[#262626] sm:block">
+        {location.pathname === '/' ? (
+          <Link to="/" className="mx-auto inline-flex h-11 items-center justify-center gap-1.5 px-3 text-xs font-black text-[#666666] lg:hidden">
+            <House size={16} /> {text.home}
+          </Link>
+        ) : (
+          <button type="button" onClick={() => location.key === 'default' ? navigate('/') : navigate(-1)} className="mx-auto inline-flex h-11 items-center justify-center gap-1.5 px-3 text-xs font-black text-[#666666] lg:hidden" aria-label={text.back}>
+            {direction === 'rtl' ? <ArrowRight size={16} /> : <ArrowLeft size={16} />} {text.back}
+          </button>
+        )}
+
+        <Link to="/" className="flex min-w-0 items-center justify-center gap-2 justify-self-center lg:mx-0 lg:justify-start" aria-label="Art Moment">
+          <img src={logo} alt="" width="40" height="40" className="h-9 w-9 shrink-0 object-contain lg:h-10 lg:w-10" />
+          <span className="hidden text-lg font-black text-[#262626] lg:block">
             {language === 'en' ? 'Art Moment' : 'لحظة فن'}
           </span>
         </Link>
@@ -113,7 +131,7 @@ export default function PublicHeader({
           </Link>
         </nav>
 
-        <div className="flex items-center justify-end gap-2">
+        <div className="hidden items-center justify-end gap-2 lg:flex">
           <Link
             to="/store?focus=search"
             className="hidden h-11 w-11 items-center justify-center border border-[#262626]/10 bg-white text-[#262626] transition-colors hover:border-[#C6A56B] md:flex"

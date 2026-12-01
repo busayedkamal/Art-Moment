@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Trash2, Plus, Minus, ShoppingBag, AlertCircle, Image as ImageIcon, CheckCircle, Loader2, Wallet, TicketPercent, X, MapPin, LogIn, UserPlus, ShieldCheck, Pencil, Files, Package, ChevronLeft, Printer, BookOpen, Frame, Sparkles, House } from 'lucide-react';
 import toast from 'react-hot-toast';
 import CustomerAuthModal from '../components/CustomerAuthModal';
+import PublicHeader from '../components/PublicHeader';
 import { supabase } from '../lib/supabase';
 import {
   getCustomerSession,
@@ -752,8 +753,9 @@ export default function StoreCart() {
     };
 
     return (
-      <div className="art-page min-h-screen px-4 pb-20 pt-14 font-[Tajawal] text-[#262626] sm:pt-20" dir={direction}>
-        <main className="mx-auto w-full max-w-[700px]">
+      <div className="art-page min-h-screen font-[Tajawal] text-[#262626]" dir={direction}>
+        <PublicHeader />
+        <main className="mx-auto w-full max-w-[700px] px-4 pb-20 pt-10 sm:pt-14">
           <section className="text-center" aria-labelledby="empty-cart-title">
             <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-[#E8B4BC]/35 bg-white text-[#E8B4BC] shadow-sm">
               <ShoppingBag size={34} strokeWidth={1.8} />
@@ -837,14 +839,7 @@ export default function StoreCart() {
 
   return (
     <div className="art-page min-h-screen font-[Tajawal] text-[#262626] pb-24" dir="rtl">
-      {/* Header */}
-      <header className="art-nav art-nav-scrolled sticky top-0 z-40 px-4 h-16 flex items-center justify-between">
-        <Link to="/store" className="flex items-center gap-2 text-[#666666] hover:text-[#E8B4BC] text-sm font-bold transition-colors">
-          <ArrowRight size={18} /> متابعة التسوق
-        </Link>
-        <h1 className="text-lg font-black">سلة التسوق</h1>
-        <span className="bg-[#E8B4BC] text-white text-xs font-bold px-2 py-0.5 rounded-full">{cart.length}</span>
-      </header>
+      <PublicHeader cartCount={cart.length} />
 
       <main className="art-shell py-8 grid lg:grid-cols-[minmax(0,1.25fr)_minmax(22rem,0.75fr)] gap-5 lg:gap-8">
 

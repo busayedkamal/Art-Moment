@@ -21,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import PublicHeader from '../components/PublicHeader';
 import { useLanguage } from '../contexts/LanguageContext';
 import { supabase } from '../lib/supabase';
 
@@ -682,15 +683,7 @@ export default function PrintBuilder() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F7] font-[Tajawal] text-[#262626]" dir={direction}>
-      <header className="sticky top-0 z-40 border-b border-[#262626]/[0.06] bg-[#FAF9F7]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between px-4 sm:px-6 lg:px-10">
-          <Link to="/" className="flex items-center gap-2 text-sm font-bold text-[#666666] transition hover:text-[#404040]">
-            {direction === 'rtl' ? <ArrowRight size={18} /> : <ArrowLeft size={18} />} {text.back}
-          </Link>
-          <div className="flex items-center gap-2 font-black"><Images size={20} className="text-[#C6A56B]" /> {text.title}</div>
-          <div className="hidden items-center gap-2 text-xs font-bold text-emerald-700 sm:flex"><ShieldCheck size={17} /> {text.privacy}</div>
-        </div>
-      </header>
+      <PublicHeader />
 
       <main className="mx-auto max-w-[1500px] px-4 pb-28 pt-8 sm:px-6 sm:pb-8 lg:px-10 lg:py-12">
         <section className="mb-8 grid gap-8 border-b border-[#262626]/[0.07] pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
