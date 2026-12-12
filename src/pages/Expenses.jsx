@@ -185,7 +185,7 @@ export default function Expenses() {
   );
 
   return (
-    <div className="w-full space-y-8 pb-10 text-[#262626]">
+    <div className="w-full space-y-4 pb-10 text-[#262626] md:space-y-8">
 
       <div className="flex items-center gap-3 pt-1">
         <div className="p-3 bg-[#262626] text-white rounded-xl shadow-lg shadow-[#262626]/20">
@@ -198,46 +198,46 @@ export default function Expenses() {
       </div>
 
       {/* --- البطاقات التحليلية الجديدة --- */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-3 gap-2 md:gap-6">
         
         {/* 1. إجمالي المصروفات (طوال الوقت) */}
-        <div className="bg-red-50 p-6 rounded-2xl border border-red-100 shadow-sm relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-2 h-full bg-red-400"></div>
-          <div className="flex justify-between items-start mb-4">
-            <div className="p-3 bg-red-100 rounded-xl text-red-600"><TrendingDown size={24}/></div>
-            <span className="text-xs font-bold bg-red-200 text-red-800 px-2 py-1 rounded-lg">طوال الوقت</span>
+        <div className="relative min-h-28 overflow-hidden rounded-lg border border-red-100 bg-red-50 p-2.5 shadow-sm md:min-h-0 md:p-6">
+          <div className="absolute right-0 top-0 h-full w-1 bg-red-400 md:w-2"></div>
+          <div className="mb-2 flex items-start justify-between md:mb-4">
+            <div className="rounded-md bg-red-100 p-1.5 text-red-600 md:rounded-xl md:p-3"><TrendingDown size={15} className="md:hidden"/><TrendingDown size={24} className="hidden md:block"/></div>
+            <span className="hidden rounded-lg bg-red-200 px-2 py-1 text-xs font-bold text-red-800 sm:inline">طوال الوقت</span>
           </div>
-          <p className="text-red-900/70 text-sm mb-1 font-bold">إجمالي المصروفات التراكمي</p>
-          <h3 className="text-3xl font-black text-red-600">{stats.total.toLocaleString()} <RiyalSign size="0.7em" /></h3>
+          <p className="mb-1 text-[9px] font-bold leading-4 text-red-900/70 md:text-sm">إجمالي المصروفات</p>
+          <h3 className="break-words text-base font-black text-red-600 sm:text-xl md:text-3xl">{stats.total.toLocaleString()} <RiyalSign size="0.7em" /></h3>
         </div>
 
         {/* 2. مصروفات الشهر الحالي */}
-        <div className="bg-white p-6 rounded-2xl border border-[#E8B4BC]/20 shadow-sm">
-          <div className="flex justify-between items-start mb-4">
-            <div className="p-3 bg-amber-50 rounded-xl text-amber-600"><Calendar size={24}/></div>
-            <span className="text-xs font-bold bg-[#FAF9F7] text-[#262626] px-2 py-1 rounded-lg">الشهر الحالي</span>
+        <div className="min-h-28 rounded-lg border border-[#E8B4BC]/20 bg-white p-2.5 shadow-sm md:min-h-0 md:p-6">
+          <div className="mb-2 flex items-start justify-between md:mb-4">
+            <div className="rounded-md bg-amber-50 p-1.5 text-amber-600 md:rounded-xl md:p-3"><Calendar size={15} className="md:hidden"/><Calendar size={24} className="hidden md:block"/></div>
+            <span className="hidden rounded-lg bg-[#FAF9F7] px-2 py-1 text-xs font-bold text-[#262626] sm:inline">الشهر الحالي</span>
           </div>
-          <p className="text-[#666666] text-sm mb-1 font-bold">ما تم صرفه هذا الشهر</p>
-          <h3 className="text-3xl font-black text-[#262626]">{stats.currentMonth.toLocaleString()} <RiyalSign size="0.7em" /></h3>
+          <p className="mb-1 text-[9px] font-bold leading-4 text-[#666666] md:text-sm">مصروفات الشهر</p>
+          <h3 className="break-words text-base font-black text-[#262626] sm:text-xl md:text-3xl">{stats.currentMonth.toLocaleString()} <RiyalSign size="0.7em" /></h3>
         </div>
 
         {/* 3. أعلى بند مكلف */}
-        <div className="bg-[#262626] p-6 rounded-2xl border border-[#262626] shadow-sm text-white relative overflow-hidden">
-          <div className="absolute -left-6 -bottom-6 opacity-10"><PieChart size={120}/></div>
-          <div className="flex justify-between items-start mb-4 relative z-10">
-            <div className="p-3 bg-white/10 rounded-xl text-[#C6A56B]"><PieChart size={24}/></div>
-            <span className="text-xs font-bold bg-[#C6A56B]/20 text-[#C6A56B] border border-[#C6A56B]/30 px-2 py-1 rounded-lg">تنبيه تكاليف</span>
+        <div className="relative min-h-28 overflow-hidden rounded-lg border border-[#262626] bg-[#262626] p-2.5 text-white shadow-sm md:min-h-0 md:p-6">
+          <div className="absolute -bottom-6 -left-6 hidden opacity-10 md:block"><PieChart size={120}/></div>
+          <div className="relative z-10 mb-2 flex items-start justify-between md:mb-4">
+            <div className="rounded-md bg-white/10 p-1.5 text-[#C6A56B] md:rounded-xl md:p-3"><PieChart size={15} className="md:hidden"/><PieChart size={24} className="hidden md:block"/></div>
+            <span className="hidden rounded-lg border border-[#C6A56B]/30 bg-[#C6A56B]/20 px-2 py-1 text-xs font-bold text-[#C6A56B] sm:inline">تنبيه تكاليف</span>
           </div>
-          <p className="text-white/70 text-sm mb-1 font-bold">أكثر بند يستنزف الميزانية</p>
-          <h3 className="text-xl font-black text-white relative z-10 truncate" title={stats.highestTitle}>{stats.highestTitle}</h3>
-          <p className="text-[#E8B4BC] font-bold text-sm mt-1">{stats.highestAmount.toLocaleString()} <RiyalSign /></p>
+          <p className="mb-1 text-[9px] font-bold leading-4 text-white/70 md:text-sm">أعلى بند</p>
+          <h3 className="relative z-10 truncate text-xs font-black text-white md:text-xl" title={stats.highestTitle}>{stats.highestTitle}</h3>
+          <p className="mt-1 text-xs font-bold text-[#E8B4BC] md:text-sm">{stats.highestAmount.toLocaleString()} <RiyalSign /></p>
         </div>
       </div>
 
       <div className="grid md:grid-cols-12 gap-6">
         
         {/* نموذج الإضافة */}
-        <div className="md:col-span-4 h-fit">
+        <div className="order-2 h-fit md:order-1 md:col-span-4">
           <div className="bg-white p-6 rounded-2xl border border-[#E8B4BC]/20 shadow-sm sticky top-6">
             <h3 className="font-bold text-[#262626] mb-4 flex items-center gap-2">
               <Plus className="text-[#C6A56B]"/> تسجيل مصروف جديد
@@ -286,7 +286,7 @@ export default function Expenses() {
         </div>
 
         {/* السجل والقائمة */}
-        <div className="md:col-span-8">
+        <div className="order-1 md:order-2 md:col-span-8">
           <div className="bg-white rounded-2xl border border-[#E8B4BC]/20 shadow-sm overflow-hidden">
             
             {/* شريط الأدوات والفرز */}
