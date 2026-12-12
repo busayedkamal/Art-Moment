@@ -1494,7 +1494,7 @@ export default function Customers() {
   ), [customersData]);
 
   return (
-    <div className="w-full pb-20 space-y-6 text-[#262626]">
+    <div className="w-full space-y-3 pb-20 text-[#262626] sm:space-y-6">
 
       {/* Header */}
       <div className="flex justify-between items-start pt-1 gap-3">
@@ -1528,58 +1528,58 @@ export default function Customers() {
       </div>
 
       {/* Stats */}
-      <div className={`${isCustomerProfile ? 'hidden' : 'grid'} grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4`}>
-        <div className="bg-white border border-[#E8B4BC]/20 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-[#666666] text-xs font-bold mb-2">
-            <Users size={13} /> إجمالي العملاء
+      <div className={`${isCustomerProfile ? 'hidden' : 'grid'} grid-cols-4 gap-2 sm:gap-4 xl:grid-cols-7`}>
+        <div className="min-h-24 rounded-lg border border-[#E8B4BC]/20 bg-white p-2.5 shadow-sm sm:min-h-0 sm:p-5">
+          <div className="flex min-h-8 items-start gap-1 text-[9px] font-bold leading-4 text-[#666666] sm:mb-2 sm:min-h-0 sm:items-center sm:gap-2 sm:text-xs">
+            <Users size={12} className="mt-0.5 shrink-0 sm:mt-0" /> إجمالي العملاء
           </div>
-          <div className="text-3xl font-black text-[#262626]">{stats.totalCustomers}</div>
+          <div className="text-xl font-black text-[#262626] sm:text-3xl">{stats.totalCustomers}</div>
         </div>
-        <div className="bg-white border border-[#E8B4BC]/20 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-amber-600/80 text-xs font-bold mb-2">
-            <Crown size={13} /> كبار العملاء VIP
+        <div className="min-h-24 rounded-lg border border-[#E8B4BC]/20 bg-white p-2.5 shadow-sm sm:min-h-0 sm:p-5">
+          <div className="flex min-h-8 items-start gap-1 text-[9px] font-bold leading-4 text-amber-600/80 sm:mb-2 sm:min-h-0 sm:items-center sm:gap-2 sm:text-xs">
+            <Crown size={12} className="mt-0.5 shrink-0 sm:mt-0" /> كبار العملاء VIP
           </div>
-          <div className="text-3xl font-black text-amber-600">{stats.vipCustomers}</div>
+          <div className="text-xl font-black text-amber-600 sm:text-3xl">{stats.vipCustomers}</div>
         </div>
-        <div className="bg-white border border-[#E8B4BC]/20 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-violet-500/80 text-xs font-bold mb-2">
-            <Wallet size={13} /> رصيد النقاط
+        <div className="min-h-24 rounded-lg border border-[#E8B4BC]/20 bg-white p-2.5 shadow-sm sm:min-h-0 sm:p-5">
+          <div className="flex min-h-8 items-start gap-1 text-[9px] font-bold leading-4 text-violet-500/80 sm:mb-2 sm:min-h-0 sm:items-center sm:gap-2 sm:text-xs">
+            <Wallet size={12} className="mt-0.5 shrink-0 sm:mt-0" /> رصيد النقاط
           </div>
-          <div className="text-3xl font-black text-[#262626]">
+          <div className="text-lg font-black text-[#262626] sm:text-3xl">
             {customersData.reduce((sum, c) => sum + Number(c.rewardPoints || 0), 0).toLocaleString()}
-            <span className="text-sm font-normal text-[#666666] mr-1">نقطة</span>
+            <span className="mr-1 hidden text-sm font-normal text-[#666666] sm:inline">نقطة</span>
           </div>
         </div>
-        <div className="bg-white border border-[#E8B4BC]/20 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-blue-500/80 text-xs font-bold mb-2">
-            <ShieldCheck size={13} /> حسابات المتجر
+        <div className="min-h-24 rounded-lg border border-[#E8B4BC]/20 bg-white p-2.5 shadow-sm sm:min-h-0 sm:p-5">
+          <div className="flex min-h-8 items-start gap-1 text-[9px] font-bold leading-4 text-blue-500/80 sm:mb-2 sm:min-h-0 sm:items-center sm:gap-2 sm:text-xs">
+            <ShieldCheck size={12} className="mt-0.5 shrink-0 sm:mt-0" /> حسابات المتجر
           </div>
-          <div className="text-3xl font-black text-blue-600">{stats.storeCustomers}</div>
-          <div className="text-[10px] text-[#666666] mt-1">{stats.storeRevenue.toFixed(0)} <RiyalSign size="0.8em" /> مدفوعات</div>
+          <div className="text-xl font-black text-blue-600 sm:text-3xl">{stats.storeCustomers}</div>
+          <div className="mt-1 hidden text-[10px] text-[#666666] sm:block">{stats.storeRevenue.toFixed(0)} <RiyalSign size="0.8em" /> مدفوعات</div>
         </div>
-        <div className="bg-white border border-[#E8B4BC]/20 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-emerald-500/80 text-xs font-bold mb-2">
-            <Mail size={13} /> موافقات التسويق
+        <div className="min-h-24 rounded-lg border border-[#E8B4BC]/20 bg-white p-2.5 shadow-sm sm:min-h-0 sm:p-5">
+          <div className="flex min-h-8 items-start gap-1 text-[9px] font-bold leading-4 text-emerald-500/80 sm:mb-2 sm:min-h-0 sm:items-center sm:gap-2 sm:text-xs">
+            <Mail size={12} className="mt-0.5 shrink-0 sm:mt-0" /> موافقات التسويق
           </div>
-          <div className="text-3xl font-black text-emerald-600">{stats.marketingCustomers}</div>
-          <div className="text-[10px] text-[#666666] mt-1">جاهزون لحملات Resend</div>
+          <div className="text-xl font-black text-emerald-600 sm:text-3xl">{stats.marketingCustomers}</div>
+          <div className="mt-1 hidden text-[10px] text-[#666666] sm:block">جاهزون لحملات Resend</div>
         </div>
-        <div className="bg-gradient-to-br from-amber-500 to-amber-400 rounded-2xl p-5 shadow-lg shadow-amber-500/20">
-          <div className="flex items-center gap-2 text-white/70 text-xs font-bold mb-2">
-            <Package size={13} /> رصيد الباقات الكلي
+        <div className="min-h-24 rounded-lg bg-gradient-to-br from-amber-500 to-amber-400 p-2.5 shadow-lg shadow-amber-500/20 sm:min-h-0 sm:p-5">
+          <div className="flex min-h-8 items-start gap-1 text-[9px] font-bold leading-4 text-white/80 sm:mb-2 sm:min-h-0 sm:items-center sm:gap-2 sm:text-xs">
+            <Package size={12} className="mt-0.5 shrink-0 sm:mt-0" /> رصيد الباقات الكلي
           </div>
-          <div className="text-3xl font-black text-white">
+          <div className="text-lg font-black text-white sm:text-3xl">
             {stats.totalPackageBalance.toFixed(1)}
-            <span className="text-sm font-normal text-white/70 mr-1"><RiyalSign light /></span>
+            <span className="mr-1 text-xs font-normal text-white/70 sm:text-sm"><RiyalSign light /></span>
           </div>
-          <div className="text-[10px] text-white/60 mt-1">ربح مشحون مسبقاً</div>
+          <div className="mt-1 hidden text-[10px] text-white/70 sm:block">ربح مشحون مسبقاً</div>
         </div>
-        <div className="bg-gradient-to-br from-red-500 to-rose-400 rounded-2xl p-5 shadow-lg shadow-red-500/15">
-          <div className="flex items-center gap-2 text-white/75 text-xs font-bold mb-2">
-            <AlertTriangle size={13} /> يحتاج متابعة
+        <div className="min-h-24 rounded-lg bg-gradient-to-br from-red-500 to-rose-400 p-2.5 shadow-lg shadow-red-500/15 sm:min-h-0 sm:p-5">
+          <div className="flex min-h-8 items-start gap-1 text-[9px] font-bold leading-4 text-white/80 sm:mb-2 sm:min-h-0 sm:items-center sm:gap-2 sm:text-xs">
+            <AlertTriangle size={12} className="mt-0.5 shrink-0 sm:mt-0" /> يحتاج متابعة
           </div>
-          <div className="text-3xl font-black text-white">{stats.attentionCustomers}</div>
-          <div className="text-[10px] text-white/65 mt-1">مدفوعات، مديونية، أو استرجاع</div>
+          <div className="text-xl font-black text-white sm:text-3xl">{stats.attentionCustomers}</div>
+          <div className="mt-1 hidden text-[10px] text-white/70 sm:block">مدفوعات، مديونية، أو استرجاع</div>
         </div>
       </div>
 
