@@ -107,19 +107,8 @@ async function createInvitation(body: any) {
   ].sort((a: any, b: any) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
   if (!candidates.length) throw new Error('customer_has_no_completed_order');
 
-  const printIds = candidates.filter((order: any) => order.orderType === 'print').map((order: any) => order.id);
-  const storeIds = candidates.filter((order: any) => order.orderType === 'store').map((order: any) => order.id);
-  const reviewQueries = [];
-  if (printIds.length) reviewQueries.push(service.from('reviews').select('print_order_id, store_order_id').eq('is_verified', true).in('print_order_id', printIds));
-  if (storeIds.length) reviewQueries.push(service.from('reviews').select('print_order_id, store_order_id').eq('is_verified', true).in('store_order_id', storeIds));
-  const reviewResults = await Promise.all(reviewQueries);
-  const usedOrders = new Set<string>();
-  for (const result of reviewResults) {
-    if (result.error) throw result.error;
-    for (const review of result.data || []) usedOrders.add(review.print_order_id || review.store_order_id);
-  }
-  const order = candidates.find((candidate: any) => !usedOrders.has(candidate.id));
-  if (!order) throw new Error('verified_review_already_exists');
+  // A published review is an admin indicator, not a reason to block a fresh invitation.
+  const order = candidates[0];
 
   const token = `${crypto.randomUUID()}${crypto.randomUUID().replaceAll('-', '')}`;
   const invitation = {

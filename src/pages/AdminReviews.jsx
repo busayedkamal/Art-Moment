@@ -29,12 +29,14 @@ function VerifiedInviteModal({ onClose }) {
     let active = true;
     (async () => {
       try {
-        const [customerResult, walletResult] = await Promise.all([
+        const [customerResult, walletResult, reviewResult] = await Promise.all([
           supabase.from('customers').select('id, name, phone').order('name', { ascending: true }),
           supabase.from('wallets').select('customer_id, phone, subscription_code').not('subscription_code', 'is', null),
+          supabase.from('reviews').select('customer_id').eq('status', 'published').eq('is_verified', true).not('customer_id', 'is', null),
         ]);
         if (customerResult.error) throw customerResult.error;
         if (walletResult.error) throw walletResult.error;
+        if (reviewResult.error) throw reviewResult.error;
         const walletsByCustomer = new Map();
         const walletsByPhone = new Map();
         (walletResult.data || []).forEach((wallet) => {
@@ -42,9 +44,14 @@ function VerifiedInviteModal({ onClose }) {
           const phone = normalizeCustomerPhone(wallet.phone);
           if (phone) walletsByPhone.set(phone, wallet);
         });
+        const reviewedCustomerIds = new Set((reviewResult.data || []).map((review) => review.customer_id));
         const rows = (customerResult.data || []).map((customer) => {
           const wallet = walletsByCustomer.get(customer.id) || walletsByPhone.get(normalizeCustomerPhone(customer.phone));
-          return { ...customer, subscriptionCode: wallet?.subscription_code || '' };
+          return {
+            ...customer,
+            subscriptionCode: wallet?.subscription_code || '',
+            hasPublishedVerifiedReview: reviewedCustomerIds.has(customer.id),
+          };
         });
         if (active) setCustomers(rows);
       } catch (error) {
@@ -103,7 +110,8 @@ function VerifiedInviteModal({ onClose }) {
 
   return <div className="fixed inset-0 z-[100] grid place-items-center bg-black/55 p-3" onMouseDown={(event) => event.target === event.currentTarget && onClose()}><section className="w-full max-w-lg rounded-lg bg-white p-4 shadow-2xl sm:p-6" dir="rtl"><div className="flex items-start justify-between gap-3"><div><h2 className="text-xl font-black">إنشاء رابط تقييم موثوق</h2><p className="mt-1 text-xs leading-6 text-[#666666]">ابحث بالاسم أو رقم الاشتراك أو رقم الجوال، ثم اختر العميل الصحيح.</p></div><button type="button" onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-md border" title="إغلاق"><X size={17} /></button></div>
     <label className="relative mt-5 block"><Search size={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666]" /><input autoFocus value={query} onChange={(event) => { setQuery(event.target.value); setSelected(null); }} placeholder="الاسم أو رقم الاشتراك أو رقم الجوال" className="h-12 w-full rounded-lg border pr-10 pl-3 outline-none focus:border-[#C6A56B]" /></label>
-    <div className="mt-2 max-h-64 space-y-2 overflow-y-auto">{loading ? <div className="grid h-24 place-items-center"><Loader2 className="animate-spin text-[#C6A56B]" /></div> : query.trim() && matches.length === 0 ? <p className="rounded-lg bg-[#FAF9F7] p-4 text-center text-sm text-[#666666]">لا يوجد عميل مطابق.</p> : matches.map((customer) => <button type="button" key={customer.id} onClick={() => setSelected(customer)} className={`flex w-full items-center justify-between gap-3 rounded-lg border p-3 text-right ${selected?.id === customer.id ? 'border-[#C6A56B] bg-[#C6A56B]/10' : 'bg-white hover:bg-[#FAF9F7]'}`}><div className="min-w-0"><strong className="block truncate text-sm">{customer.name}</strong><span className="mt-1 block text-xs text-[#666666]" dir="ltr">{customer.phone || 'بدون رقم جوال'}</span></div><span className="shrink-0 rounded-md bg-[#FAF9F7] px-2 py-1 text-xs font-black">{customer.subscriptionCode || 'بدون اشتراك'}</span></button>)}</div>
+    <div className="mt-2 max-h-64 space-y-2 overflow-y-auto">{loading ? <div className="grid h-24 place-items-center"><Loader2 className="animate-spin text-[#C6A56B]" /></div> : query.trim() && matches.length === 0 ? <p className="rounded-lg bg-[#FAF9F7] p-4 text-center text-sm text-[#666666]">لا يوجد عميل مطابق.</p> : matches.map((customer) => <button type="button" key={customer.id} onClick={() => setSelected(customer)} className={`flex w-full items-center justify-between gap-3 rounded-lg border p-3 text-right ${selected?.id === customer.id ? 'border-[#C6A56B] bg-[#C6A56B]/10' : 'bg-white hover:bg-[#FAF9F7]'}`}><div className="min-w-0"><strong className="block truncate text-sm">{customer.name}</strong><span className="mt-1 block text-xs text-[#666666]" dir="ltr">{customer.phone || 'بدون رقم جوال'}</span></div><span title={customer.hasPublishedVerifiedReview ? 'سبق أن نشر العميل تقييمًا موثوقًا' : 'لم يُنشر للعميل تقييم موثوق بعد'} className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-1 text-xs font-black ${customer.hasPublishedVerifiedReview ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-transparent bg-[#FAF9F7] text-[#262626]'}`}>{customer.hasPublishedVerifiedReview && <Check size={13} />}{customer.subscriptionCode || 'بدون اشتراك'}</span></button>)}</div>
+    {query.trim() && <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#666666]"><span className="inline-block size-2 rounded-full bg-emerald-500" />الرمز الأخضر يعني أن للعميل تقييمًا موثوقًا منشورًا، ويمكن إنشاء رابط جديد له.</p>}
     {selected && <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><BadgeCheck size={18} className="shrink-0" /><span>سيُنشأ الرابط للعميل <strong>{selected.name}</strong></span></div>}
     {shareMessage && <div className="mt-4 rounded-lg border bg-[#FAF9F7] p-3"><p className="mb-3 text-xs font-black text-[#666666]">اختر منصة النشر</p><div className="grid grid-cols-2 gap-2"><a href={`https://wa.me/${normalizedSharePhone}?text=${encodedMessage}`} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 text-xs font-black text-emerald-700"><MessageCircle size={17} /> واتساب</a><a href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareMessage.replace(shareUrl, '').trim())}`} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-sky-200 bg-sky-50 text-xs font-black text-sky-700"><Send size={17} /> تيليجرام</a><a href={`sms:${normalizedSharePhone}?body=${encodedMessage}`} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border bg-white text-xs font-black text-[#262626]"><Smartphone size={17} /> رسالة نصية</a><a href={`mailto:?subject=${encodeURIComponent('دعوة لتقييم تجربتك مع لحظة فن')}&body=${encodedMessage}`} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border bg-white text-xs font-black text-[#262626]"><Mail size={17} /> البريد</a></div></div>}
     <div className="mt-5 grid grid-cols-2 gap-2"><button type="button" onClick={onClose} className="h-11 rounded-lg border text-sm font-bold">إلغاء</button><button type="button" onClick={create} disabled={!selected || saving || Boolean(shareMessage)} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#262626] px-2 text-sm font-black text-white hover:bg-[#404040] disabled:opacity-40">{saving ? <Loader2 size={17} className="animate-spin" /> : <Link2 size={17} />} إنشاء ونشر</button></div></section></div>;
