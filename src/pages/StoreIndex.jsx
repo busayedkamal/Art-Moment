@@ -375,7 +375,24 @@ export default function StoreIndex() {
         {/* Search & Filters */}
         <div className="art-panel mb-4 p-4 rounded-[1.5rem]">
           <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-            <div className="flex overflow-x-auto gap-2 w-full lg:w-auto pb-2 lg:pb-0 hide-scrollbar">
+            <label className="relative block w-full lg:hidden">
+              <span className="sr-only">{language === 'en' ? 'Product category' : 'تصنيف المنتجات'}</span>
+              <select
+                value={activeCategory}
+                onChange={(event) => setActiveCategory(event.target.value)}
+                className="art-input h-12 w-full appearance-none rounded-lg bg-white px-4 pr-4 pl-10 text-sm font-bold outline-none"
+                aria-label={language === 'en' ? 'Product category' : 'تصنيف المنتجات'}
+              >
+                {uniqueCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {getLocalizedCategoryLabel(cat, language)} ({categoryCounts[cat] || 0})
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#666666]" />
+            </label>
+
+            <div className="hidden w-auto gap-2 lg:flex">
               {uniqueCategories.map(cat => (
                 <button
                   key={cat}
