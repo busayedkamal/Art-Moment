@@ -67,6 +67,9 @@ function getDatabaseErrorCode(error: Record<string, unknown>) {
     return 'manual_order_schema_outdated';
   }
   if (/23502|23503|23505|23514|constraint/i.test(message)) {
+    if (/customers_preferred_contact_method_check|preferred_contact_method/i.test(message)) {
+      return 'invalid_contact_method';
+    }
     return 'manual_order_constraint_failed';
   }
   return 'manual_order_failed';
@@ -114,7 +117,7 @@ Deno.serve(async (req) => {
           : code === 'manual_order_failed'
           ? 500
           : 400;
-      return jsonResponse({ error: code }, status);
+      return jsonResponse({ error: code, database_code: error.code || null }, status);
     }
 
     return jsonResponse(data, 201);
