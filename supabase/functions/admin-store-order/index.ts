@@ -72,10 +72,24 @@ function getDatabaseErrorCode(error: Record<string, unknown>) {
     }
     return 'manual_order_constraint_failed';
   }
+  if (/22P02|invalid input value for enum|invalid input syntax/i.test(message)) {
+    return 'manual_order_schema_outdated';
+  }
   return 'manual_order_failed';
 }
 
+function getDiagnostic(error: unknown) {
+  const value = error && typeof error === 'object' ? error as Record<string, unknown> : {};
+  return {
+    database_code: typeof value.code === 'string' ? value.code : null,
+    database_message: typeof value.message === 'string' ? value.message.slice(0, 500) : null,
+    database_details: typeof value.details === 'string' ? value.details.slice(0, 500) : null,
+    database_hint: typeof value.hint === 'string' ? value.hint.slice(0, 500) : null,
+  };
+}
+
 Deno.serve(async (req) => {
+  const requestId = crypto.randomUUID();
   const optionsResponse = handleOptions(req);
   if (optionsResponse) return optionsResponse;
 
@@ -107,7 +121,7 @@ Deno.serve(async (req) => {
     });
 
     if (error) {
-      console.error('admin-store-order database error:', error);
+      console.error('admin-store-order database error:', requestId, error);
       const code = getDatabaseErrorCode(error as unknown as Record<string, unknown>);
       const status = ['product_unavailable', 'product_out_of_stock', 'customer_identity_conflict', 'customer_phone_exists', 'customer_email_exists']
         .includes(code)
@@ -117,12 +131,12 @@ Deno.serve(async (req) => {
           : code === 'manual_order_failed'
           ? 500
           : 400;
-      return jsonResponse({ error: code, database_code: error.code || null }, status);
+      return jsonResponse({ error: code, request_id: requestId, ...getDiagnostic(error) }, status);
     }
 
     return jsonResponse(data, 201);
   } catch (error) {
-    console.error('admin-store-order error:', error);
-    return jsonResponse({ error: 'manual_order_failed' }, 500);
+    console.error('admin-store-order error:', requestId, error);
+    return jsonResponse({ error: 'manual_order_failed', request_id: requestId, ...getDiagnostic(error) }, 500);
   }
 });

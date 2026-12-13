@@ -189,12 +189,18 @@ function buildUnifiedCustomerDirectory(storeCustomers, printOrders, wallets) {
   ));
 }
 
-async function getFunctionErrorCode(error) {
+async function getFunctionErrorDetails(error) {
   try {
     const body = await error?.context?.clone?.().json?.();
-    return body?.error || error?.message || 'manual_order_failed';
+    return {
+      code: body?.error || error?.message || 'manual_order_failed',
+      requestId: body?.request_id || '',
+      databaseCode: body?.database_code || '',
+      databaseMessage: body?.database_message || '',
+      databaseDetails: body?.database_details || '',
+    };
   } catch {
-    return error?.message || 'manual_order_failed';
+    return { code: error?.message || 'manual_order_failed' };
   }
 }
 
@@ -448,8 +454,11 @@ export default function ManualStoreOrder() {
       toast.success('تم إنشاء طلب المتجر وحجز المخزون');
     } catch (error) {
       console.error(error);
-      const code = await getFunctionErrorCode(error);
-      toast.error(ERROR_MESSAGES[code] || ERROR_MESSAGES.manual_order_failed);
+      const details = await getFunctionErrorDetails(error);
+      console.error('Manual store order diagnostic:', details);
+      const diagnosticCode = details.databaseCode || details.requestId;
+      const message = ERROR_MESSAGES[details.code] || ERROR_MESSAGES.manual_order_failed;
+      toast.error(diagnosticCode ? `${message} (${diagnosticCode})` : message);
     } finally {
       setSubmitting(false);
     }
