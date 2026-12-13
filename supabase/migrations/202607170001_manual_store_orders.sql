@@ -396,7 +396,7 @@ begin
     payment_method,
     0,
     now(),
-    order_status,
+    order_status::public.order_status_enum,
     notes_value,
     city_value,
     district_value,

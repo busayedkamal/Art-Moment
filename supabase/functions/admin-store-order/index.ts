@@ -72,7 +72,7 @@ function getDatabaseErrorCode(error: Record<string, unknown>) {
     }
     return 'manual_order_constraint_failed';
   }
-  if (/22P02|invalid input value for enum|invalid input syntax/i.test(message)) {
+  if (/22P02|42804|invalid input value for enum|invalid input syntax|is of type .*enum but expression is of type text/i.test(message)) {
     return 'manual_order_schema_outdated';
   }
   return 'manual_order_failed';
