@@ -8,21 +8,32 @@ import {
 } from 'lucide-react';
 import RiyalSign from '../components/RiyalSign';
 
+const emptyExpense = () => ({
+  title: '',
+  amount: '',
+  quantity: '',
+  unitPrice: '',
+  date: new Date().toISOString().split('T')[0],
+});
+
+const calculateExpenseTotal = (quantity, unitPrice) => {
+  const quantityNumber = Number(quantity);
+  const unitPriceNumber = Number(unitPrice);
+  if (!(quantityNumber > 0) || !(unitPriceNumber > 0)) return '';
+  return (quantityNumber * unitPriceNumber).toFixed(2);
+};
+
 export default function Expenses() {
   const [loading, setLoading] = useState(true);
   const [expenses, setExpenses] = useState([]);
   const [sortBy, setSortBy] = useState('date'); // 'date' | 'amount' | 'title'
   
   // حالة المصروف الجديد
-  const [newExpense, setNewExpense] = useState({ 
-    title: '', 
-    amount: '', 
-    date: new Date().toISOString().split('T')[0] 
-  });
+  const [newExpense, setNewExpense] = useState(emptyExpense);
 
   // حالات التعديل
   const [editingId, setEditingId] = useState(null);
-  const [editFormData, setEditFormData] = useState({ title: '', amount: '', date: '' });
+  const [editFormData, setEditFormData] = useState({ title: '', amount: '', quantity: '', unitPrice: '', date: '' });
 
   useEffect(() => {
     fetchData();
@@ -91,7 +102,16 @@ export default function Expenses() {
   // --- دوال الإضافة ---
   const handleAddExpense = async (e) => {
     e.preventDefault();
-    if (!newExpense.title || !newExpense.amount || !newExpense.date) return;
+    const hasQuantity = newExpense.quantity !== '';
+    const hasUnitPrice = newExpense.unitPrice !== '';
+    if (hasQuantity !== hasUnitPrice) {
+      toast.error('أدخل العدد وسعر الحبة معًا، أو اتركهما فارغين.');
+      return;
+    }
+    if (!newExpense.title.trim() || !newExpense.date || !(Number(newExpense.amount) > 0)) {
+      toast.error('أدخل بيان المصروف ومبلغًا صحيحًا.');
+      return;
+    }
 
     try {
       const { data, error } = await supabase
@@ -99,6 +119,8 @@ export default function Expenses() {
         .insert([{ 
           title: newExpense.title, 
           amount: Number(newExpense.amount),
+          quantity: hasQuantity ? Number(newExpense.quantity) : null,
+          unit_price: hasUnitPrice ? Number(newExpense.unitPrice) : null,
           date: newExpense.date 
         }])
         .select()
@@ -108,7 +130,7 @@ export default function Expenses() {
 
       toast.success('تم تسجيل المصروف');
       setExpenses([data, ...expenses]); 
-      setNewExpense({ title: '', amount: '', date: new Date().toISOString().split('T')[0] });
+      setNewExpense(emptyExpense());
     } catch (err) {
       toast.error('فشل الإضافة');
     }
@@ -120,22 +142,36 @@ export default function Expenses() {
     setEditFormData({ 
       title: item.title, 
       amount: item.amount, 
+      quantity: item.quantity ?? '',
+      unitPrice: item.unit_price ?? '',
       date: item.date || item.created_at.split('T')[0]
     });
   };
 
   const cancelEdit = () => {
     setEditingId(null);
-    setEditFormData({ title: '', amount: '', date: '' });
+    setEditFormData({ title: '', amount: '', quantity: '', unitPrice: '', date: '' });
   };
 
   const saveEdit = async (id) => {
+    const hasQuantity = editFormData.quantity !== '';
+    const hasUnitPrice = editFormData.unitPrice !== '';
+    if (hasQuantity !== hasUnitPrice) {
+      toast.error('أدخل العدد وسعر الحبة معًا، أو اتركهما فارغين.');
+      return;
+    }
+    if (!editFormData.title.trim() || !editFormData.date || !(Number(editFormData.amount) > 0)) {
+      toast.error('أدخل بيان المصروف ومبلغًا صحيحًا.');
+      return;
+    }
     try {
       const { error } = await supabase
         .from('expenses')
         .update({
           title: editFormData.title,
           amount: Number(editFormData.amount),
+          quantity: hasQuantity ? Number(editFormData.quantity) : null,
+          unit_price: hasUnitPrice ? Number(editFormData.unitPrice) : null,
           date: editFormData.date
         })
         .eq('id', id);
@@ -143,7 +179,14 @@ export default function Expenses() {
       if (error) throw error;
 
       const updatedExpenses = expenses.map(item => 
-        item.id === id ? { ...item, ...editFormData, amount: Number(editFormData.amount) } : item
+        item.id === id ? {
+          ...item,
+          title: editFormData.title,
+          amount: Number(editFormData.amount),
+          quantity: hasQuantity ? Number(editFormData.quantity) : null,
+          unit_price: hasUnitPrice ? Number(editFormData.unitPrice) : null,
+          date: editFormData.date,
+        } : item
       );
       setExpenses(updatedExpenses);
       setEditingId(null);
@@ -268,12 +311,57 @@ export default function Expenses() {
                   ))}
                 </datalist>
               </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#666666]">العدد (اختياري)</label>
+                  <input
+                    type="number"
+                    min="0.001"
+                    step="0.001"
+                    placeholder="مثال: 10"
+                    className="w-full rounded-xl border border-[#E8B4BC]/20 bg-[#FAF9F7] px-4 py-3 font-bold outline-none focus:border-[#E8B4BC]"
+                    value={newExpense.quantity}
+                    onChange={(e) => {
+                      const quantity = e.target.value;
+                      setNewExpense((current) => ({
+                        ...current,
+                        quantity,
+                        amount: calculateExpenseTotal(quantity, current.unitPrice),
+                      }));
+                    }}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#666666]">سعر الحبة (اختياري)</label>
+                  <input
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="0.00"
+                    className="w-full rounded-xl border border-[#E8B4BC]/20 bg-[#FAF9F7] px-4 py-3 font-bold outline-none focus:border-[#E8B4BC]"
+                    value={newExpense.unitPrice}
+                    onChange={(e) => {
+                      const unitPrice = e.target.value;
+                      setNewExpense((current) => ({
+                        ...current,
+                        unitPrice,
+                        amount: calculateExpenseTotal(current.quantity, unitPrice),
+                      }));
+                    }}
+                  />
+                </div>
+              </div>
               <div>
-                <label className="text-xs font-bold text-[#666666] block mb-1">المبلغ (<RiyalSign />)</label>
+                <label className="text-xs font-bold text-[#666666] block mb-1">
+                  {newExpense.quantity !== '' && newExpense.unitPrice !== '' ? 'الإجمالي المحسوب' : 'المبلغ'} (<RiyalSign />)
+                </label>
                 <input 
                   type="number" 
+                  min="0.01"
+                  step="0.01"
                   placeholder="0.00" 
-                  className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/20 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] font-bold text-[#262626]"
+                  readOnly={newExpense.quantity !== '' && newExpense.unitPrice !== ''}
+                  className="w-full bg-[#FAF9F7] border border-[#E8B4BC]/20 rounded-xl px-4 py-3 outline-none focus:border-[#E8B4BC] font-bold text-[#262626] read-only:bg-emerald-50 read-only:text-emerald-700"
                   value={newExpense.amount}
                   onChange={(e) => setNewExpense({...newExpense, amount: e.target.value})}
                 />
@@ -342,11 +430,46 @@ export default function Expenses() {
                           className="flex-1 w-full bg-white border border-[#E8B4BC]/40 rounded-lg px-2 py-1.5 text-sm outline-none text-[#262626]"
                           placeholder="البيان"
                         />
+                        <input
+                          type="number"
+                          min="0.001"
+                          step="0.001"
+                          value={editFormData.quantity}
+                          onChange={(e) => {
+                            const quantity = e.target.value;
+                            setEditFormData((current) => ({
+                              ...current,
+                              quantity,
+                              amount: calculateExpenseTotal(quantity, current.unitPrice),
+                            }));
+                          }}
+                          className="w-full rounded-lg border border-[#E8B4BC]/40 bg-white px-2 py-1.5 text-sm outline-none sm:w-20"
+                          placeholder="العدد"
+                        />
+                        <input
+                          type="number"
+                          min="0.01"
+                          step="0.01"
+                          value={editFormData.unitPrice}
+                          onChange={(e) => {
+                            const unitPrice = e.target.value;
+                            setEditFormData((current) => ({
+                              ...current,
+                              unitPrice,
+                              amount: calculateExpenseTotal(current.quantity, unitPrice),
+                            }));
+                          }}
+                          className="w-full rounded-lg border border-[#E8B4BC]/40 bg-white px-2 py-1.5 text-sm outline-none sm:w-24"
+                          placeholder="سعر الحبة"
+                        />
                         <input 
                           type="number" 
+                          min="0.01"
+                          step="0.01"
                           value={editFormData.amount} 
                           onChange={(e) => setEditFormData({...editFormData, amount: e.target.value})}
-                          className="w-full sm:w-24 bg-white border border-[#E8B4BC]/40 rounded-lg px-2 py-1.5 text-sm font-bold text-left outline-none text-[#262626]"
+                          readOnly={editFormData.quantity !== '' && editFormData.unitPrice !== ''}
+                          className="w-full sm:w-24 bg-white border border-[#E8B4BC]/40 rounded-lg px-2 py-1.5 text-sm font-bold text-left outline-none text-[#262626] read-only:bg-emerald-50 read-only:text-emerald-700"
                           placeholder="المبلغ"
                         />
                         <div className="flex gap-1">
@@ -366,11 +489,18 @@ export default function Expenses() {
                             <p className="text-xs text-[#666666] flex items-center gap-1 font-mono">
                               <Calendar size={10}/> {new Date(item.date || item.created_at).toLocaleDateString('en-GB')}
                             </p>
+                            {item.quantity != null && item.unit_price != null && (
+                              <p className="mt-1 text-[11px] font-bold text-[#666666]">
+                                {Number(item.quantity).toLocaleString('en-US', { maximumFractionDigits: 3 })}
+                                {' × '}
+                                {Number(item.unit_price).toFixed(2)} <RiyalSign size="0.75em" />
+                              </p>
+                            )}
                           </div>
                         </div>
                         
                         <div className="flex items-center gap-4">
-                          <span className="font-bold text-lg text-red-500">-{item.amount}</span>
+                          <span className="font-bold text-lg text-red-500">-{Number(item.amount).toFixed(2)}</span>
                           
                           <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                             <button 
