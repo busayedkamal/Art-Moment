@@ -131,17 +131,17 @@ const LANDING_COPY = {
     heroTitle: 'أجمل لحظاتك تستحق التوثيق',
     heroText: 'نحوّل لحظاتك الرقمية إلى صور مطبوعة ومنتجات تحفظها لسنوات.',
     printCta: 'اطبع صورك الآن', shopCta: 'تسوّق المستلزمات',
-    processEyebrow: 'من الجوال إلى يدك', processTitle: 'طباعة الصور في 3 خطوات',
-    processText: 'رحلة واضحة وسريعة، من اختيار المنتج حتى استلام ذكرياتك.',
+    processEyebrow: 'من الجوال إلى يدك', processTitle: 'اطلب في خطوات واضحة',
+    processText: 'مسار مختصر من اختيار المنتج حتى إشعار الجاهزية.',
     categoriesEyebrow: 'تسوّق حسب احتياجك', categoriesTitle: 'كل ما تحتاجه لذكرياتك',
-    featuredEyebrow: 'مختارات لحظة فن', featuredTitle: 'الأكثر طلباً',
+    featuredEyebrow: 'مختارات لحظة فن', featuredTitle: 'منتجات مختارة',
     featuredText: 'منتجات أحبها عملاؤنا وتعودوا على اختيارها لحفظ أجمل اللحظات.',
     whyEyebrow: 'لماذا لحظة فن؟', whyTitle: 'نهتم بالصورة قبل كل شيء',
     showcaseEyebrow: 'من داخل التجربة', showcaseTitle: 'روعة الألوان.. وفخامة الملمس',
     showcaseText: 'ألوان واضحة، ورق مختار بعناية، وتغليف يحافظ على كل صورة حتى استلامها.',
     reviewsEyebrow: 'آراء حقيقية', reviewsTitle: 'قالوا عن لحظة فن', verifiedReview: 'عميلة موثوقة',
     faqEyebrow: 'قبل أن تطبع', faqTitle: 'أسئلة تتكرر كثيراً',
-    finalCtaTitle: 'جاهز لطباعة صورك؟', finalCtaText: 'اختر المقاس، ارفع صورك، وراجع طلبك بسهولة من جوالك.',
+    finalCtaTitle: 'جاهز لطباعة صورك؟', finalCtaText: 'اطلب بسهولة عبر الموقع، وسنبلغك عند جاهزية طلبك للاستلام.',
     browseStore: 'تصفح المتجر', noProducts: 'لا توجد منتجات مختارة حالياً', addToCart: 'إضافة إلى السلة', unavailable: 'غير متوفر', inCart: 'في السلة',
     footerText: 'نوثق أجمل لحظاتك بجودة تليق بها، من طباعة الصور إلى الألبومات والإطارات المختارة بعناية.',
     importantLinks: 'روابط مهمة',
@@ -155,17 +155,17 @@ const LANDING_COPY = {
     heroTitle: 'Photos you can hold onto',
     heroText: 'We turn digital moments into beautiful prints and keepsakes made to last.',
     printCta: 'Print Your Photos', shopCta: 'Shop Supplies',
-    processEyebrow: 'From your phone to your hands', processTitle: 'Print in 3 simple steps',
-    processText: 'A clear, easy journey from choosing your product to receiving your memories.',
+    processEyebrow: 'From your phone to your hands', processTitle: 'Order in clear steps',
+    processText: 'A short path from choosing a product to the ready-for-collection notification.',
     categoriesEyebrow: 'Shop by need', categoriesTitle: 'Everything your memories need',
-    featuredEyebrow: 'Art Moment picks', featuredTitle: 'Most Loved',
+    featuredEyebrow: 'Art Moment picks', featuredTitle: 'Selected Products',
     featuredText: 'Customer favorites chosen to preserve the moments that matter most.',
     whyEyebrow: 'Why Art Moment?', whyTitle: 'The photo always comes first',
     showcaseEyebrow: 'A closer look', showcaseTitle: 'Details you can see and feel',
     showcaseText: 'Clear color, carefully selected paper, and thoughtful packaging that protects every print.',
     reviewsEyebrow: 'Real reviews', reviewsTitle: 'What customers say', verifiedReview: 'Verified customer',
     faqEyebrow: 'Before you print', faqTitle: 'Frequently asked questions',
-    finalCtaTitle: 'Ready to print your photos?', finalCtaText: 'Choose a size, upload your photos, and review the order from your phone.',
+    finalCtaTitle: 'Ready to print your photos?', finalCtaText: 'Order easily through the website, and we will notify you when it is ready for collection.',
     browseStore: 'Browse the Store', noProducts: 'No featured products right now', addToCart: 'Add to Cart', unavailable: 'Out of Stock', inCart: 'In cart',
     footerText: 'We preserve your favorite moments with thoughtful photo printing, albums, and frames made to last.',
     importantLinks: 'Important Links',
@@ -585,11 +585,13 @@ export default function LandingPage() {
           <h2 className="text-2xl sm:text-4xl font-black text-[#262626] mb-3">{copy.processTitle}</h2>
           <p className="text-sm sm:text-base text-[#666666] leading-relaxed">{copy.processText}</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-y border-[#262626]/10">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border-y border-[#262626]/10">
           {[
-            { icon: ShoppingBag, ar: 'اختر منتج الطباعة والمقاس المناسب', en: 'Choose your print product and size' },
-            { icon: ImageIcon, ar: 'ارفع صورك الأصلية وحدد العدد', en: 'Upload your original photos and set the quantity' },
-            { icon: CheckCircle, ar: 'نطبع ونغلف ونبلغك عند جاهزية الطلب', en: 'We print, package, and notify you when the order is ready' },
+            { icon: ShoppingBag, ar: 'اختر المنتج', en: 'Choose a product' },
+            { icon: ImageIcon, ar: 'ارفع صورك وحدد العدد', en: 'Upload photos and set quantity' },
+            { icon: PlusSquare, ar: 'أضف إلى السلة', en: 'Add to cart' },
+            { icon: CreditCard, ar: 'أكمل الطلب', en: 'Complete the order' },
+            { icon: CheckCircle, ar: 'استلم بعد الجاهزية', en: 'Collect when ready' },
           ].map((step, index) => (
             <div key={step.ar} className="relative px-4 py-7 sm:p-8 border-b md:border-b-0 md:border-e border-[#262626]/10 last:border-0">
               <span className="absolute top-6 end-4 text-5xl font-black text-[#666666]/15">0{index + 1}</span>
