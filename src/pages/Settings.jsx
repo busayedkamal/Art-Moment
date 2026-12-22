@@ -216,7 +216,7 @@ export default function Settings() {
   // --- دوال المخزون ---
   const handleUpdateStock = async (id, field, value) => {
     const updatedInventory = inventory.map(item => 
-      item.id === id ? { ...item, [field]: Number(value) } : item
+      item.id === id ? { ...item, [field]: Math.max(0, Math.floor(Number(value) || 0)) } : item
     );
     setInventory(updatedInventory);
     try {
@@ -604,6 +604,8 @@ export default function Settings() {
                       <label className="text-[10px] text-[#666666] block mb-1">الكمية الحالية</label>
                       <input 
                         type="number" 
+                        min="0"
+                        step="1"
                         value={item.quantity} 
                         onChange={(e) => handleUpdateStock(item.id, 'quantity', e.target.value)}
                         className={`w-full border rounded-lg px-2 py-1.5 text-center font-bold outline-none focus:ring-2 ${item.quantity <= item.threshold ? 'border-red-300 text-red-600 bg-red-50' : 'border-[#E8B4BC]/25'}`}
@@ -613,6 +615,8 @@ export default function Settings() {
                       <label className="text-[10px] text-[#666666] block mb-1">حد التنبيه</label>
                       <input 
                         type="number" 
+                        min="0"
+                        step="1"
                         value={item.threshold} 
                         onChange={(e) => handleUpdateStock(item.id, 'threshold', e.target.value)}
                         className="w-full border border-[#E8B4BC]/25 rounded-lg px-2 py-1.5 text-center bg-white outline-none focus:border-[#C6A56B]"

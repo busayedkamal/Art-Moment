@@ -800,7 +800,9 @@ export default function NewOrder() {
                 <label className="text-sm font-bold text-[#262626] block text-center flex items-center justify-center gap-2">
                   عدد 4×6 {isDynamicApplied && <Sparkles size={14} className="text-amber-400 animate-pulse" />}
                 </label>
-                <input type="number" min="0" {...register('photo4x6Qty')}
+                <input type="number" min="0" step="1" {...register('photo4x6Qty', {
+                  validate: value => !value || (Number.isInteger(Number(value)) && Number(value) >= 0) || 'أدخل عدداً صحيحاً غير سالب',
+                })}
                   className={`w-full bg-white border-2 rounded-2xl px-2 py-4 text-center font-black text-3xl shadow-sm outline-none focus:ring-4 placeholder-[#E8B4BC]/30 ${isDynamicApplied ? 'border-[#C6A56B] text-[#C6A56B] focus:ring-[#C6A56B]/20' : 'border-[#E8B4BC] text-[#262626] focus:ring-[#E8B4BC]/20'}`}
                   placeholder="0" />
                 <div className="text-center text-[10px] text-slate-400 font-medium mt-1">مخزون: {inventory.find(i => i.item_name === 'ورق 4x6')?.quantity || '-'}</div>
@@ -817,7 +819,9 @@ export default function NewOrder() {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-bold text-[#262626] block text-center">عدد A4</label>
-                <input type="number" min="0" {...register('a4Qty')}
+                <input type="number" min="0" step="1" {...register('a4Qty', {
+                  validate: value => !value || (Number.isInteger(Number(value)) && Number(value) >= 0) || 'أدخل عدداً صحيحاً غير سالب',
+                })}
                   className="w-full bg-white border-2 border-[#C6A56B] rounded-2xl px-2 py-4 text-center font-black text-3xl text-[#C6A56B] shadow-sm outline-none focus:ring-4 focus:ring-[#C6A56B]/20 placeholder-[#C6A56B]/40"
                   placeholder="0" />
                 <div className="text-center text-[10px] text-slate-400 font-medium mt-1">مخزون: {inventory.find(i => i.item_name === 'ورق A4')?.quantity || '-'}</div>

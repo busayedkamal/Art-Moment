@@ -721,7 +721,7 @@ export default function ManualStoreOrder() {
                         </div>
                         <div className="flex h-9 items-center overflow-hidden rounded-lg border border-[#E8B4BC]/20 bg-white">
                           <button type="button" onClick={() => changeQuantity(item.productId, item.quantity - 1)} className="flex h-full w-9 items-center justify-center text-[#666666] hover:bg-[#E8B4BC]/10"><Minus size={13} /></button>
-                          <input value={item.quantity} onChange={(event) => changeQuantity(item.productId, event.target.value)} type="number" min="1" max={stock ?? 999} className="h-full w-12 border-x border-[#E8B4BC]/15 bg-transparent text-center text-xs font-black outline-none" />
+                          <input value={item.quantity} onChange={(event) => changeQuantity(item.productId, event.target.value)} type="number" min="1" step="1" max={stock ?? 999} className="h-full w-12 border-x border-[#E8B4BC]/15 bg-transparent text-center text-xs font-black outline-none" />
                           <button type="button" onClick={() => changeQuantity(item.productId, item.quantity + 1)} className="flex h-full w-9 items-center justify-center text-[#666666] hover:bg-[#E8B4BC]/10"><Plus size={13} /></button>
                         </div>
                         <div className="col-span-2 flex items-center justify-between gap-3 border-t border-[#E8B4BC]/10 pt-2 sm:col-span-1 sm:border-0 sm:pt-0">

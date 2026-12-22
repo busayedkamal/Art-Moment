@@ -1522,8 +1522,10 @@ export default function OrderDetails() {
                   {isEditingProduction ? (
                     <input
                       type="number"
+                      min="0"
+                      step="1"
                       value={productionData.photo_4x6_qty}
-                      onChange={e => setProductionData({ ...productionData, photo_4x6_qty: e.target.value })}
+                      onChange={e => setProductionData({ ...productionData, photo_4x6_qty: e.target.value.split(/[.,]/)[0].replace(/\D/g, '') })}
                       className="w-full text-center"
                     />
                   ) : (
@@ -1536,7 +1538,7 @@ export default function OrderDetails() {
                   {isEditingProduction ? (
                     <input id="productionA5" type="number" min="0" step="1"
                       value={productionData.a5_qty}
-                      onChange={e => setProductionData({ ...productionData, a5_qty: e.target.value })}
+                      onChange={e => setProductionData({ ...productionData, a5_qty: e.target.value.split(/[.,]/)[0].replace(/\D/g, '') })}
                       className="w-full min-h-11 text-center" />
                   ) : (
                     <span className="font-bold text-xl">{order.a5_qty || 0}</span>
@@ -1548,8 +1550,10 @@ export default function OrderDetails() {
                   {isEditingProduction ? (
                     <input
                       type="number"
+                      min="0"
+                      step="1"
                       value={productionData.a4_qty}
-                      onChange={e => setProductionData({ ...productionData, a4_qty: e.target.value })}
+                      onChange={e => setProductionData({ ...productionData, a4_qty: e.target.value.split(/[.,]/)[0].replace(/\D/g, '') })}
                       className="w-full text-center"
                     />
                   ) : (
@@ -1565,8 +1569,10 @@ export default function OrderDetails() {
                     {isEditingProduction ? (
                       <input
                         type="number"
+                        min="0"
+                        step="1"
                         value={productionData.album_qty}
-                        onChange={e => setProductionData({ ...productionData, album_qty: e.target.value })}
+                        onChange={e => setProductionData({ ...productionData, album_qty: e.target.value.split(/[.,]/)[0].replace(/\D/g, '') })}
                         className="w-full text-center border rounded"
                       />
                     ) : (

@@ -23,6 +23,8 @@ const calculateExpenseTotal = (quantity, unitPrice) => {
   return (quantityNumber * unitPriceNumber).toFixed(2);
 };
 
+const normalizeWholeNumberInput = (value) => value.split(/[.,]/)[0].replace(/\D/g, '');
+
 export default function Expenses() {
   const [loading, setLoading] = useState(true);
   const [expenses, setExpenses] = useState([]);
@@ -316,13 +318,13 @@ export default function Expenses() {
                   <label className="mb-1 block text-xs font-bold text-[#666666]">العدد (اختياري)</label>
                   <input
                     type="number"
-                    min="0.001"
-                    step="0.001"
+                    min="1"
+                    step="1"
                     placeholder="مثال: 10"
                     className="w-full rounded-xl border border-[#E8B4BC]/20 bg-[#FAF9F7] px-4 py-3 font-bold outline-none focus:border-[#E8B4BC]"
                     value={newExpense.quantity}
                     onChange={(e) => {
-                      const quantity = e.target.value;
+                      const quantity = normalizeWholeNumberInput(e.target.value);
                       setNewExpense((current) => ({
                         ...current,
                         quantity,
@@ -432,11 +434,11 @@ export default function Expenses() {
                         />
                         <input
                           type="number"
-                          min="0.001"
-                          step="0.001"
+                          min="1"
+                          step="1"
                           value={editFormData.quantity}
                           onChange={(e) => {
-                            const quantity = e.target.value;
+                            const quantity = normalizeWholeNumberInput(e.target.value);
                             setEditFormData((current) => ({
                               ...current,
                               quantity,

@@ -933,7 +933,7 @@ export default function StoreCart() {
                   <div className="mt-4 flex flex-wrap items-center gap-3">
                     <div className="flex min-h-11 items-center border border-[#262626]/10 bg-[#FAF9F7]">
                       <button type="button" aria-label="زيادة الكمية" onClick={() => updateQty(itemKey, 1)} disabled={reachedMax} className="flex h-11 w-11 items-center justify-center disabled:opacity-25"><Plus size={15} /></button>
-                      <input type="number" min="1" max={availableStock ?? undefined} value={item.qty} onChange={e => setExactQty(itemKey, e.target.value)} onBlur={() => handleBlurQty(itemKey, item.qty)} className="w-12 bg-transparent text-center text-sm font-black outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" dir="ltr" />
+                      <input type="number" min="1" step="1" max={availableStock ?? undefined} value={item.qty} onChange={e => setExactQty(itemKey, e.target.value)} onBlur={() => handleBlurQty(itemKey, item.qty)} className="w-12 bg-transparent text-center text-sm font-black outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" dir="ltr" />
                       <button type="button" aria-label="تقليل الكمية" onClick={() => updateQty(itemKey, -1)} className="flex h-11 w-11 items-center justify-center"><Minus size={15} /></button>
                     </div>
                     <button type="button" onClick={() => requestRemoveItem(item)} className="inline-flex min-h-11 items-center gap-2 px-2 text-xs font-black text-red-500"><Trash2 size={15} /> حذف</button>

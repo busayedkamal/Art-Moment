@@ -947,7 +947,7 @@ export default function ProductManagement() {
                 <div>
                   <label className="block text-xs font-bold text-[#262626] mb-1.5">الكمية المتوفرة <span className="text-red-500">*</span></label>
                   <input
-                    type="number" min="0" dir="ltr" value={form.stockQuantity}
+                    type="number" min="0" step="1" dir="ltr" value={form.stockQuantity}
                     onChange={e => setForm(f => ({ ...f, stockQuantity: parseInt(e.target.value) || 0 }))}
                     className="w-full bg-[#FAF9F7] border border-[#C6A56B]/40 rounded-xl px-4 py-2.5 outline-none focus:border-[#C6A56B] text-center font-black text-[#C6A56B] text-lg"
                   />
