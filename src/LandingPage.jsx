@@ -110,10 +110,10 @@ const FAQS = [
     aEn: 'Use the Track Order page with the order number sent to you after confirmation.',
   },
   {
-    q: 'كم يستغرق التوصيل؟',
-    qEn: 'How long does delivery take?',
-    a: 'يستغرق التوصيل داخل الأحساء عادة 24-48 ساعة، وخارجها من 3 إلى 5 أيام عمل.',
-    aEn: 'Delivery usually takes 24-48 hours within Al Ahsa and 3-5 business days elsewhere.',
+    q: 'كيف أستلم طلبي؟',
+    qEn: 'How do I collect my order?',
+    a: 'بعد اكتمال التجهيز نرسل لك تحديثًا بحالة الطلب وتعليمات الاستلام المتاحة.',
+    aEn: 'Once preparation is complete, we send an order update with the available collection instructions.',
   },
 ];
 
@@ -125,7 +125,7 @@ const REVIEWS = [
 
 const LANDING_COPY = {
   ar: {
-    strip: ['توصيل موثوق', 'جودة طباعة', 'خدمة العملاء'],
+    strip: ['استلام منظم', 'جودة طباعة', 'خدمة العملاء'],
     navPrint: 'اطبع صورك', navStore: 'المتجر', navTrack: 'تتبع الطلب', navAbout: 'من نحن', navCart: 'السلة',
     heroEyebrow: 'طباعة صور فوتوغرافية في الأحساء',
     heroTitle: 'أجمل لحظاتك تستحق التوثيق',
@@ -138,9 +138,10 @@ const LANDING_COPY = {
     featuredText: 'منتجات أحبها عملاؤنا وتعودوا على اختيارها لحفظ أجمل اللحظات.',
     whyEyebrow: 'لماذا لحظة فن؟', whyTitle: 'نهتم بالصورة قبل كل شيء',
     showcaseEyebrow: 'من داخل التجربة', showcaseTitle: 'روعة الألوان.. وفخامة الملمس',
-    showcaseText: 'ألوان واضحة، ورق مختار بعناية، وتغليف يحافظ على كل صورة حتى تصل إليك.',
+    showcaseText: 'ألوان واضحة، ورق مختار بعناية، وتغليف يحافظ على كل صورة حتى استلامها.',
     reviewsEyebrow: 'آراء حقيقية', reviewsTitle: 'قالوا عن لحظة فن', verifiedReview: 'عميلة موثوقة',
     faqEyebrow: 'قبل أن تطبع', faqTitle: 'أسئلة تتكرر كثيراً',
+    finalCtaTitle: 'جاهز لطباعة صورك؟', finalCtaText: 'اختر المقاس، ارفع صورك، وراجع طلبك بسهولة من جوالك.',
     browseStore: 'تصفح المتجر', noProducts: 'لا توجد منتجات مختارة حالياً', addToCart: 'إضافة إلى السلة', unavailable: 'غير متوفر', inCart: 'في السلة',
     footerText: 'نوثق أجمل لحظاتك بجودة تليق بها، من طباعة الصور إلى الألبومات والإطارات المختارة بعناية.',
     importantLinks: 'روابط مهمة',
@@ -148,7 +149,7 @@ const LANDING_COPY = {
     contactUs: 'تواصل معنا', rights: 'جميع الحقوق محفوظة لمتجر لحظة فن',
   },
   en: {
-    strip: ['Fast delivery', 'Photo-quality prints', 'Customer care'],
+    strip: ['Organized pickup', 'Photo-quality prints', 'Customer care'],
     navPrint: 'Print Photos', navStore: 'Store', navTrack: 'Track Order', navAbout: 'About Us', navCart: 'Cart',
     heroEyebrow: 'Photo printing in Al Ahsa',
     heroTitle: 'Photos you can hold onto',
@@ -164,6 +165,7 @@ const LANDING_COPY = {
     showcaseText: 'Clear color, carefully selected paper, and thoughtful packaging that protects every print.',
     reviewsEyebrow: 'Real reviews', reviewsTitle: 'What customers say', verifiedReview: 'Verified customer',
     faqEyebrow: 'Before you print', faqTitle: 'Frequently asked questions',
+    finalCtaTitle: 'Ready to print your photos?', finalCtaText: 'Choose a size, upload your photos, and review the order from your phone.',
     browseStore: 'Browse the Store', noProducts: 'No featured products right now', addToCart: 'Add to Cart', unavailable: 'Out of Stock', inCart: 'In cart',
     footerText: 'We preserve your favorite moments with thoughtful photo printing, albums, and frames made to last.',
     importantLinks: 'Important Links',
@@ -450,28 +452,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ══════════════════════════════════ PRINT PROCESS ══════════════════════════════════ */}
-      <section id="print-process" className="art-shell content-auto py-12 sm:py-16 scroll-mt-28">
-        <div className="max-w-2xl mb-9 sm:mb-12">
-          <p className="text-xs font-black text-[#C6A56B] mb-2">{copy.processEyebrow}</p>
-          <h2 className="text-2xl sm:text-4xl font-black text-[#262626] mb-3">{copy.processTitle}</h2>
-          <p className="text-sm sm:text-base text-[#666666] leading-relaxed">{copy.processText}</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-y border-[#262626]/10">
-          {[
-            { icon: ShoppingBag, ar: 'اختر منتج الطباعة والمقاس المناسب', en: 'Choose your print product and size' },
-            { icon: ImageIcon, ar: 'أرسل صورك الأصلية بأعلى دقة', en: 'Send your original, high-resolution photos' },
-            { icon: Truck, ar: 'نطبع ونغلف ثم نوصّل طلبك', en: 'We print, package, and deliver your order' },
-          ].map((step, index) => (
-            <div key={step.ar} className="relative px-4 py-7 sm:p-8 border-b md:border-b-0 md:border-e border-[#262626]/10 last:border-0">
-              <span className="absolute top-6 end-4 text-5xl font-black text-[#666666]/15">0{index + 1}</span>
-              <step.icon size={28} strokeWidth={1.6} className={index === 1 ? 'text-[#E8B4BC]' : 'text-[#C6A56B]'} />
-              <h3 className="mt-5 max-w-xs font-black text-[#262626] leading-relaxed">{language === 'en' ? step.en : step.ar}</h3>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ══════════════════════════════════ CATEGORIES ══════════════════════════════════ */}
       <section id="categories" className="art-shell content-auto py-12 sm:py-16">
         <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-12">
@@ -515,13 +495,13 @@ export default function LandingPage() {
           {products.length === 0 ? (
             <div className="col-span-full text-center py-20 text-[#666666] font-bold">{copy.noProducts}</div>
           ) : (
-            products.filter(p => p.isBestSeller).slice(0, 6).map(product => {
+            products.filter(p => p.isBestSeller).slice(0, 6).map((product, productIndex) => {
               const productQty = getProductQty(product.id);
               const canAddProduct = canAddProductToCart(product, productQty);
               const productAvailable = isProductAvailable(product);
 
               return (
-              <div key={product.id} className={`art-product-card p-3 sm:p-4 lg:p-5 group flex flex-col relative overflow-hidden ${productAvailable ? '' : 'opacity-75 cursor-not-allowed'}`}>
+              <div key={product.id} className={`art-product-card p-3 sm:p-4 lg:p-5 group flex-col relative overflow-hidden ${productIndex >= 4 ? 'hidden sm:flex' : 'flex'} ${productAvailable ? '' : 'opacity-75 cursor-not-allowed'}`}>
                 <div
                   onClick={() => productAvailable && navigate(`/store/products/${product.id}`)}
                   className={`art-product-media aspect-square rounded mb-4 relative overflow-hidden flex items-center justify-center transition-transform duration-500 ${productAvailable ? 'cursor-pointer group-hover:scale-[1.02]' : 'grayscale'}`}
@@ -598,6 +578,28 @@ export default function LandingPage() {
         )}
       </main>
 
+      {/* ══════════════════════════════════ PRINT PROCESS ══════════════════════════════════ */}
+      <section id="print-process" className="art-shell content-auto py-12 sm:py-16 scroll-mt-28">
+        <div className="max-w-2xl mb-9 sm:mb-12">
+          <p className="text-xs font-black text-[#C6A56B] mb-2">{copy.processEyebrow}</p>
+          <h2 className="text-2xl sm:text-4xl font-black text-[#262626] mb-3">{copy.processTitle}</h2>
+          <p className="text-sm sm:text-base text-[#666666] leading-relaxed">{copy.processText}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-y border-[#262626]/10">
+          {[
+            { icon: ShoppingBag, ar: 'اختر منتج الطباعة والمقاس المناسب', en: 'Choose your print product and size' },
+            { icon: ImageIcon, ar: 'ارفع صورك الأصلية وحدد العدد', en: 'Upload your original photos and set the quantity' },
+            { icon: CheckCircle, ar: 'نطبع ونغلف ونبلغك عند جاهزية الطلب', en: 'We print, package, and notify you when the order is ready' },
+          ].map((step, index) => (
+            <div key={step.ar} className="relative px-4 py-7 sm:p-8 border-b md:border-b-0 md:border-e border-[#262626]/10 last:border-0">
+              <span className="absolute top-6 end-4 text-5xl font-black text-[#666666]/15">0{index + 1}</span>
+              <step.icon size={28} strokeWidth={1.6} className={index === 1 ? 'text-[#E8B4BC]' : 'text-[#C6A56B]'} />
+              <h3 className="mt-5 max-w-xs font-black text-[#262626] leading-relaxed">{language === 'en' ? step.en : step.ar}</h3>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* ══════════════════════════════════ WHY ART MOMENT ══════════════════════════════════ */}
       <section id="why" className="art-shell content-auto py-14 sm:py-20 scroll-mt-28">
         <div className="max-w-2xl mb-10 sm:mb-14">
@@ -617,30 +619,6 @@ export default function LandingPage() {
               <p className="mt-2 text-xs sm:text-sm text-[#666666] leading-relaxed">{language === 'en' ? feature.textEn : feature.textAr}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════ SHOWCASE ══════════════════════════════════ */}
-      <section className="art-shell content-auto py-10 sm:py-16">
-        <div className="art-crop-marks relative rounded-lg overflow-hidden shadow-xl border-[8px] border-white h-[390px] md:h-[520px] flex items-center justify-center group bg-[#262626]">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="none"
-            poster={printedPhotos}
-            className="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-1000 group-hover:scale-[1.02]"
-          >
-            <source src={promoVideo} type="video/mp4" />
-            {language === 'en' ? 'Your browser does not support video.' : 'متصفحك لا يدعم تشغيل الفيديو.'}
-          </video>
-          <div className="absolute inset-0 bg-[#262626]/35" />
-          <div className="relative z-10 text-center px-6 mt-auto pb-10 sm:pb-14 w-full">
-            <p className="text-xs font-black text-[#C6A56B] mb-3">{copy.showcaseEyebrow}</p>
-            <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">{copy.showcaseTitle}</h2>
-            <p className="text-sm sm:text-base text-white/80 max-w-2xl mx-auto leading-relaxed">{copy.showcaseText}</p>
-          </div>
         </div>
       </section>
 
@@ -681,6 +659,30 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ══════════════════════════════════ SHOWCASE ══════════════════════════════════ */}
+      <section className="art-shell content-auto py-10 sm:py-16">
+        <div className="art-crop-marks relative rounded-lg overflow-hidden shadow-xl border-[8px] border-white h-[390px] md:h-[520px] flex items-center justify-center group bg-[#262626]">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+            poster={printedPhotos}
+            className="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-1000 group-hover:scale-[1.02]"
+          >
+            <source src={promoVideo} type="video/mp4" />
+            {language === 'en' ? 'Your browser does not support video.' : 'متصفحك لا يدعم تشغيل الفيديو.'}
+          </video>
+          <div className="absolute inset-0 bg-[#262626]/35" />
+          <div className="relative z-10 text-center px-6 mt-auto pb-10 sm:pb-14 w-full">
+            <p className="text-xs font-black text-[#C6A56B] mb-3">{copy.showcaseEyebrow}</p>
+            <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">{copy.showcaseTitle}</h2>
+            <p className="text-sm sm:text-base text-white/80 max-w-2xl mx-auto leading-relaxed">{copy.showcaseText}</p>
+          </div>
+        </div>
+      </section>
+
       {/* ══════════════════════════════════ FAQ ══════════════════════════════════ */}
       <section id="faq" className="art-shell py-14 sm:py-20">
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16 items-start">
@@ -709,6 +711,22 @@ export default function LandingPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════ FINAL CTA ══════════════════════════════════ */}
+      <section className="art-shell pb-14 pt-4 sm:pb-20 sm:pt-8">
+        <div className="border-y border-[#262626]/10 py-10 text-center sm:py-14">
+          <h2 className="text-2xl font-black text-[#262626] sm:text-4xl">{copy.finalCtaTitle}</h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#666666] sm:text-base">{copy.finalCtaText}</p>
+          <div className="mx-auto mt-7 grid max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
+            <Link to="/print" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#262626] px-5 text-sm font-black text-white transition-colors hover:bg-[#404040]">
+              <Printer size={18} /> {copy.printCta}
+            </Link>
+            <Link to="/store" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#262626]/15 bg-white px-5 text-sm font-black text-[#262626] transition-colors hover:border-[#404040]">
+              <ShoppingBag size={18} /> {copy.browseStore}
+            </Link>
           </div>
         </div>
       </section>
