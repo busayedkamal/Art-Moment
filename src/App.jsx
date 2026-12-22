@@ -1,11 +1,12 @@
 // src/App.jsx
-import React, { lazy, Suspense } from 'react'
+import React, { lazy, Suspense, useEffect, useRef } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import AuthProvider, { useAuth } from './contexts/AuthContext'
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext'
 import DomTranslator from './components/DomTranslator'
 import SeoHead from './components/SeoHead'
+import { trackStoreEvent } from './utils/storeAnalytics'
 
 // الصفحة الرئيسية
 const LandingPage = lazy(() => import('./LandingPage.jsx'))
@@ -196,6 +197,23 @@ function SeoRoutePolicy() {
   )
 }
 
+function PublicAnalyticsTracker() {
+  const { pathname } = useLocation()
+  const lastTrackedPath = useRef('')
+
+  useEffect(() => {
+    const excluded = PRIVATE_ROUTE_PREFIXES.some((prefix) => (
+      pathname === prefix || pathname.startsWith(`${prefix}/`)
+    ))
+    if (excluded || pathname === lastTrackedPath.current) return
+
+    lastTrackedPath.current = pathname
+    trackStoreEvent('page_view', { title: document.title.slice(0, 160) })
+  }, [pathname])
+
+  return null
+}
+
 export default function App() {
   return (
     <LanguageProvider>
@@ -212,6 +230,7 @@ function LocalizedApp() {
       <AuthProvider>
         <DomTranslator />
         <SeoRoutePolicy />
+        <PublicAnalyticsTracker />
         <div id="app-language-scope" key={language}>
           <Suspense fallback={<PageLoader />}>
             <AppRoutes />

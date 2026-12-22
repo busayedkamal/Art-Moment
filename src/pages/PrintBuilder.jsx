@@ -24,6 +24,7 @@ import toast from 'react-hot-toast';
 import PublicHeader from '../components/PublicHeader';
 import { useLanguage } from '../contexts/LanguageContext';
 import { supabase } from '../lib/supabase';
+import { trackStoreEvent } from '../utils/storeAnalytics';
 
 const DRAFT_STORAGE_KEY = 'art_moment_print_draft';
 const MAX_FILE_SIZE = 35 * 1024 * 1024;
@@ -168,6 +169,10 @@ function formatMoney(value, language) {
 }
 
 export default function PrintBuilder() {
+  useEffect(() => {
+    trackStoreEvent('print_builder_started');
+  }, []);
+
   const { language, direction } = useLanguage();
   const text = copy[language] || copy.ar;
   const optionsText = optionCopy[language] || optionCopy.ar;

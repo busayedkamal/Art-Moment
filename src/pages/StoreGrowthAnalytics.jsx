@@ -1,10 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  CalendarDays,
   CheckCircle2,
+  Eye,
+  Printer,
   RefreshCw,
   ShoppingCart,
   TrendingUp,
+  Users,
   UserRoundCheck,
   WalletCards,
 } from 'lucide-react';
@@ -18,6 +22,41 @@ const FUNNEL_STAGES = [
   { key: 'checkout_started', label: 'بدء إتمام الطلب', icon: WalletCards, color: '#3B82F6' },
   { key: 'payment_completed', label: 'دفع مكتمل', icon: CheckCircle2, color: '#10B981' },
 ];
+
+const EMPTY_SITE_SUMMARY = {
+  totalPageViews: 0,
+  totalVisitors: 0,
+  todayPageViews: 0,
+  todayVisitors: 0,
+  weekPageViews: 0,
+  weekVisitors: 0,
+  monthPageViews: 0,
+  monthVisitors: 0,
+  selectedPageViews: 0,
+  selectedVisitors: 0,
+  printBuilderStarts: 0,
+  topPages: [],
+};
+
+const PAGE_LABELS = {
+  '/': 'الصفحة الرئيسية',
+  '/print': 'اطبع صورك',
+  '/store': 'المتجر',
+  '/store/cart': 'سلة التسوق',
+  '/reviews': 'تقييمات العملاء',
+  '/links': 'حسابات التواصل',
+  '/privacy': 'سياسة الخصوصية',
+  '/photo-print-sizes': 'مقاسات الطباعة',
+  '/store/albums': 'الألبومات',
+  '/store/frames': 'الإطارات',
+  '/store/photo-supplies': 'مستلزمات الصور',
+};
+
+function pageLabel(path) {
+  if (PAGE_LABELS[path]) return PAGE_LABELS[path];
+  if (path?.startsWith('/store/products/')) return 'تفاصيل منتج';
+  return path || '/';
+}
 
 function formatMoney(value) {
   return `${Number(value || 0).toFixed(2)} ر.س`;
@@ -36,13 +75,15 @@ export default function StoreGrowthAnalytics() {
   const [events, setEvents] = useState([]);
   const [carts, setCarts] = useState([]);
   const [errors, setErrors] = useState([]);
+  const [siteSummary, setSiteSummary] = useState(EMPTY_SITE_SUMMARY);
   const [loading, setLoading] = useState(true);
 
   const loadData = useCallback(async () => {
     setLoading(true);
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 
-    const [eventsResult, cartsResult, errorsResult] = await Promise.all([
+    const [summaryResult, eventsResult, cartsResult, errorsResult] = await Promise.all([
+      supabase.rpc('get_site_analytics_summary', { p_days: days }),
       supabase
         .from('store_funnel_events')
         .select('event_name, anonymous_id, created_at')
@@ -62,18 +103,19 @@ export default function StoreGrowthAnalytics() {
         .limit(50),
     ]);
 
-    const missingFoundation = [eventsResult.error, cartsResult.error, errorsResult.error]
+    const missingFoundation = [summaryResult.error, eventsResult.error, cartsResult.error, errorsResult.error]
       .some((error) => /does not exist|schema cache|relation/i.test(error?.message || ''));
 
     if (missingFoundation) {
       toast.error('شغّل ترحيل أساس نمو المتجر أولاً.');
-    } else if (eventsResult.error || cartsResult.error || errorsResult.error) {
+    } else if (summaryResult.error || eventsResult.error || cartsResult.error || errorsResult.error) {
       toast.error('تعذر تحميل لوحة نمو المتجر.');
     }
 
     setEvents(eventsResult.data || []);
     setCarts(cartsResult.data || []);
     setErrors(errorsResult.data || []);
+    setSiteSummary({ ...EMPTY_SITE_SUMMARY, ...(summaryResult.data || {}) });
     setLoading(false);
   }, [days]);
 
@@ -147,6 +189,68 @@ export default function StoreGrowthAnalytics() {
           </button>
         </div>
       </header>
+
+      <section className="border-y border-[#E8B4BC]/15 py-6">
+        <div className="mb-5">
+          <h2 className="text-lg font-black">زيارات الموقع</h2>
+          <p className="text-xs text-[#666666]">المشاهدات منفصلة عن الزوار التقريبيين الفريدين، ولا يظهر هذا العداد للعامة.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[
+            { label: 'إجمالي المشاهدات', value: siteSummary.totalPageViews, detail: `${Number(siteSummary.totalVisitors).toLocaleString('ar-SA')} زائر فريد`, icon: Eye, tone: 'text-[#262626]' },
+            { label: 'اليوم', value: siteSummary.todayPageViews, detail: `${Number(siteSummary.todayVisitors).toLocaleString('ar-SA')} زائر فريد`, icon: CalendarDays, tone: 'text-blue-600' },
+            { label: 'آخر 7 أيام', value: siteSummary.weekPageViews, detail: `${Number(siteSummary.weekVisitors).toLocaleString('ar-SA')} زائر فريد`, icon: Users, tone: 'text-emerald-600' },
+            { label: 'آخر 30 يومًا', value: siteSummary.monthPageViews, detail: `${Number(siteSummary.monthVisitors).toLocaleString('ar-SA')} زائر فريد`, icon: TrendingUp, tone: 'text-[#C6A56B]' },
+          ].map((card) => (
+            <article key={card.label} className="rounded-lg border border-[#E8B4BC]/15 bg-white p-4 shadow-sm">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="text-[11px] font-bold text-[#666666]">{card.label}</p>
+                  <p className="mt-1 text-2xl font-black">{Number(card.value).toLocaleString('ar-SA')}</p>
+                </div>
+                <card.icon size={19} className={card.tone} />
+              </div>
+              <p className="mt-2 text-[11px] text-[#666666]">{card.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-[0.7fr_1.3fr]">
+          <article className="rounded-lg border border-[#E8B4BC]/15 bg-white p-5">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold text-[#666666]">بدء أداة الطباعة</p>
+                <p className="mt-1 text-3xl font-black">{Number(siteSummary.printBuilderStarts).toLocaleString('ar-SA')}</p>
+              </div>
+              <Printer size={24} className="text-[#E8B4BC]" />
+            </div>
+            <p className="mt-3 text-xs text-[#666666]">خلال آخر {days.toLocaleString('ar-SA')} يومًا.</p>
+          </article>
+
+          <article className="overflow-hidden rounded-lg border border-[#E8B4BC]/15 bg-white">
+            <div className="border-b border-[#E8B4BC]/15 px-5 py-4">
+              <h3 className="text-sm font-black">أكثر الصفحات زيارة</h3>
+              <p className="text-[11px] text-[#666666]">خلال الفترة المختارة.</p>
+            </div>
+            {!Array.isArray(siteSummary.topPages) || siteSummary.topPages.length === 0 ? (
+              <p className="px-5 py-8 text-center text-xs font-bold text-[#666666]">ستظهر البيانات بعد بدء تسجيل الزيارات.</p>
+            ) : (
+              <div className="divide-y divide-[#E8B4BC]/10">
+                {siteSummary.topPages.slice(0, 6).map((page) => (
+                  <div key={page.path} className="grid grid-cols-[1fr_auto_auto] items-center gap-3 px-5 py-3 text-xs">
+                    <div className="min-w-0">
+                      <p className="truncate font-black">{pageLabel(page.path)}</p>
+                      <p className="truncate font-mono text-[10px] text-[#666666]" dir="ltr">{page.path}</p>
+                    </div>
+                    <span className="font-black">{Number(page.views).toLocaleString('ar-SA')} مشاهدة</span>
+                    <span className="text-[#666666]">{Number(page.visitors).toLocaleString('ar-SA')} زائر</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </article>
+        </div>
+      </section>
 
       <section className="border-y border-[#E8B4BC]/15 py-6">
         <div className="mb-5 flex items-center justify-between">
