@@ -3,7 +3,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { supabase } from '../lib/supabase';
 import toast from 'react-hot-toast';
 import {
-  TrendingDown, Wallet, Plus, Trash2,
+  TrendingDown, Wallet, Plus,
   FileText, Calendar, Edit2, Check, X, Filter, ArrowUpDown, PieChart
 } from 'lucide-react';
 import RiyalSign from '../components/RiyalSign';
@@ -198,16 +198,6 @@ export default function Expenses() {
     }
   };
 
-  const handleDelete = async (id) => {
-    if(!window.confirm('هل أنت متأكد من حذف هذا المصروف؟')) return;
-    try {
-      await supabase.from('expenses').delete().eq('id', id);
-      setExpenses(expenses.filter(e => e.id !== id));
-      toast.success('تم الحذف');
-    } catch {
-      toast.error('فشل الحذف');
-    }
-  };
 
   // --- ترتيب القائمة ---
   const sortedExpenses = useMemo(() => {
@@ -511,13 +501,6 @@ export default function Expenses() {
                               title="تعديل"
                             >
                               <Edit2 size={16}/>
-                            </button>
-                            <button 
-                              onClick={() => handleDelete(item.id)}
-                              className="p-2 text-[#666666] hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                              title="حذف"
-                            >
-                              <Trash2 size={16}/>
                             </button>
                           </div>
                         </div>

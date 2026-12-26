@@ -21,12 +21,12 @@ async function getAdmin(req: Request, supabase: ServiceClient) {
     .from('admin_users')
     .select('user_id, email');
   if (adminError) throw adminError;
-  if (!admins?.length) return data.user;
+  if (!admins?.length) return null;
 
   const email = String(data.user.email || '').toLowerCase();
   return admins.some((admin: Row) => (
     String(admin.user_id || '') === data.user.id
-    || String(admin.email || '').toLowerCase() === email
+    || (!admin.user_id && !!email && String(admin.email || '').toLowerCase() === email)
   )) ? data.user : null;
 }
 

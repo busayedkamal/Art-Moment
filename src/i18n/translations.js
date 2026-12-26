@@ -293,7 +293,6 @@ export const UI_TRANSLATIONS = {
   'هل تحتاج إلى مساعدة؟ تواصل معنا': 'Need help? Contact us',
 
   // Admin shell and shared management terms
-  'لوحة التحكم': 'Admin dashboard',
   'لوحة التحكم': 'Dashboard',
   'مهام تحتاج إجراء': 'Tasks requiring action',
   'الطلبات': 'Orders',

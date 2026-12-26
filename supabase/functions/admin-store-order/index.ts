@@ -22,9 +22,9 @@ async function getAdminActor(req: Request, supabase: ServiceClient) {
   if (adminError) throw adminError;
 
   const userEmail = String(user.email || '').toLowerCase();
-  const isAdmin = !admins?.length || admins.some((admin: Record<string, unknown>) => (
+  const isAdmin = (admins ?? []).some((admin: Record<string, unknown>) => (
     String(admin.user_id || '') === user.id
-    || String(admin.email || '').toLowerCase() === userEmail
+    || (!admin.user_id && !!userEmail && String(admin.email || '').toLowerCase() === userEmail)
   ));
 
   return isAdmin ? { id: user.id, email: userEmail } : null;

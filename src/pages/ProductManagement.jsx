@@ -132,10 +132,8 @@ export default function ProductManagement() {
   const [isLoading,      setIsLoading]      = useState(true);
   const [catFilter,      setCatFilter]      = useState('all');
   const [isModalOpen,    setIsModalOpen]    = useState(false);
-  const [isDeleteModal,  setIsDeleteModal]  = useState(false);
   const [isEdit,         setIsEdit]         = useState(false);
   const [editId,         setEditId]         = useState(null);
-  const [deleteTarget,   setDeleteTarget]   = useState(null);
   const [isSaving,       setIsSaving]       = useState(false);
   const [uploadingMain,  setUploadingMain]  = useState(false);
   const [uploadingHover, setUploadingHover] = useState(false);
@@ -295,33 +293,6 @@ export default function ProductManagement() {
     }
   };
 
-  const confirmDelete = (product) => { setDeleteTarget(product); setIsDeleteModal(true); };
-
-  const deleteProduct = async () => {
-    setIsSaving(true);
-    try {
-      const { error } = await supabase
-        .from('products')
-        .delete()
-        .eq('id', deleteTarget.id);
-      if (error) throw error;
-      await logAdminActivity({
-        action: 'product_deleted',
-        entityType: 'product',
-        entityId: deleteTarget.id,
-        entityLabel: deleteTarget.name,
-        oldValues: auditProduct(deleteTarget),
-      });
-      toast.success('تم حذف المنتج نهائياً');
-      setIsDeleteModal(false);
-      fetchProducts();
-    } catch (err) {
-      console.error(err);
-      toast.error('حدث خطأ أثناء الحذف');
-    } finally {
-      setIsSaving(false);
-    }
-  };
 
   const filtered = catFilter === 'all' ? products : products.filter(p => p.category === catFilter);
   const dynamicCategories = [...new Set(products.map(p => p.category).filter(Boolean))];
@@ -457,12 +428,6 @@ export default function ProductManagement() {
                       className={`flex-1 py-2 rounded-xl text-xs font-bold transition-colors flex justify-center items-center gap-1 ${product.inStock ? 'bg-orange-50 text-orange-600 hover:bg-orange-100' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'}`}
                     >
                       {product.inStock ? 'إيقاف' : 'إتاحة'}
-                    </button>
-                    <button
-                      onClick={() => confirmDelete(product)}
-                      className="px-3 bg-red-50 hover:bg-red-100 text-red-500 rounded-xl transition-colors flex justify-center items-center"
-                    >
-                      <Trash2 size={16} />
                     </button>
                   </div>
                 </div>
@@ -1000,31 +965,6 @@ export default function ProductManagement() {
         </div>
       )}
 
-      {/* ══ Modal تأكيد الحذف ══ */}
-      {isDeleteModal && (
-        <div className="fixed inset-0 z-50 bg-[#262626]/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center animate-in zoom-in-95 duration-200">
-            <div className="text-5xl mb-4">🗑️</div>
-            <h3 className="text-xl font-black text-[#262626] mb-2">حذف المنتج</h3>
-            <p className="text-sm text-[#666666] mb-6 leading-relaxed">
-              سيتم حذف <strong className="text-red-500">"{deleteTarget?.name}"</strong> نهائياً. هذا الإجراء لا يمكن التراجع عنه.
-            </p>
-            <div className="flex gap-3">
-              <button onClick={() => setIsDeleteModal(false)} className="flex-1 py-3 rounded-xl font-bold text-[#262626] bg-[#FAF9F7] hover:bg-gray-200 transition-colors">
-                إلغاء
-              </button>
-              <button
-                onClick={deleteProduct}
-                disabled={isSaving}
-                className="flex-1 py-3 rounded-xl font-bold text-white bg-red-500 hover:bg-red-600 shadow-md transition-colors flex justify-center items-center gap-2 disabled:opacity-70"
-              >
-                {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
-                {isSaving ? 'جاري الحذف...' : 'حذف نهائياً'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

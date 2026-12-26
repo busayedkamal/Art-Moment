@@ -40,7 +40,12 @@ const getJsonLdNodes = (html) => [...html.matchAll(/<script[^>]+type="applicatio
     }
   });
 
-const entries = (await readdir(productRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory());
+const productEntries = await readdir(productRoot, { withFileTypes: true }).catch((error) => {
+  if (error.code !== 'ENOENT') throw error;
+  console.error('Missing product SEO pages. Run npm run build with REQUIRE_PRODUCT_SEO=1 and working Supabase catalog access.');
+  return [];
+});
+const entries = productEntries.filter((entry) => entry.isDirectory());
 if (entries.length === 0) fail('Static product pages were generated');
 
 let availableCount = 0;

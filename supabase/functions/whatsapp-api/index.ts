@@ -23,9 +23,9 @@ async function getAdminActor(req: Request, supabase: ReturnType<typeof getServic
   const { data: admins, error: adminError } = await supabase.from('admin_users').select('user_id, email');
   if (adminError) throw adminError;
   const email = String(data.user.email || '').toLowerCase();
-  const allowed = !admins?.length || admins.some((admin: Record<string, unknown>) => (
+  const allowed = (admins ?? []).some((admin: Record<string, unknown>) => (
     String(admin.user_id || '') === data.user.id
-    || String(admin.email || '').toLowerCase() === email
+    || (!admin.user_id && !!email && String(admin.email || '').toLowerCase() === email)
   ));
   return allowed ? { id: data.user.id, email } : null;
 }

@@ -38,11 +38,11 @@ async function isAdminRequest(req: Request, supabase: ReturnType<typeof getServi
     .select('user_id, email');
   if (adminError) throw adminError;
 
-  if (!admins || admins.length === 0) return true;
+  if (!admins?.length) return false;
   const userEmail = String(user.email || '').toLowerCase();
   return admins.some((admin: Record<string, unknown>) => (
     String(admin.user_id || '') === user.id
-    || String(admin.email || '').toLowerCase() === userEmail
+    || (!admin.user_id && !!userEmail && String(admin.email || '').toLowerCase() === userEmail)
   ));
 }
 

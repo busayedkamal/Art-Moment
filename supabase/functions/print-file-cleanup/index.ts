@@ -25,22 +25,26 @@ Deno.serve(async (req) => {
   const supabase = getServiceClient();
   try {
     const now = new Date().toISOString();
-    const { data: settings } = await supabase
+    const { data: settings, error: settingsError } = await supabase
       .from('settings')
       .select('print_draft_retention_days')
       .limit(1)
       .maybeSingle();
+    if (settingsError) throw settingsError;
     const draftDays = Math.min(30, Math.max(1, Number(settings?.print_draft_retention_days || 7)));
     const staleDraftCutoff = new Date(Date.now() - draftDays * 86400000).toISOString();
 
-    const { data: drafts, error: draftError } = await supabase
+    const due = `purge_after.lte.${now},and(status.in.(draft,uploading,ready),created_at.lte.${staleDraftCutoff}),and(status.eq.expired,purge_reason.eq.draft_expired)`;
+    const { data: drafts, error: draftError, count } = await supabase
       .from('print_drafts')
-      .select('id, store_order_id, status, created_at, expires_at, purge_after, purge_reason')
-      .or(`purge_after.lte.${now},and(status.in.(draft,uploading,ready),created_at.lte.${staleDraftCutoff})`)
+      .select('id, store_order_id, status, created_at, expires_at, purge_after, purge_reason', { count: 'exact' })
+      .or(due)
+      .order('created_at')
       .limit(100);
     if (draftError) throw draftError;
 
     let deletedDrafts = 0;
+    let checkedFiles = 0;
     let deletedFiles = 0;
     const failures: Array<{ draftId: string; error: string }> = [];
 
@@ -51,6 +55,7 @@ Deno.serve(async (req) => {
           .select('storage_path, original_storage_path, preview_storage_path, size_bytes')
           .eq('draft_id', draft.id);
         if (filesError) throw filesError;
+        checkedFiles += (files || []).length;
 
         if (['draft', 'uploading', 'ready'].includes(String(draft.status))) {
           const { error: expireError } = await supabase
@@ -93,7 +98,14 @@ Deno.serve(async (req) => {
       }
     }
 
-    return jsonResponse({ checked: (drafts || []).length, deletedDrafts, deletedFiles, failures });
+    const summary = {
+      startedAt: now, finishedAt: new Date().toISOString(),
+      checked: (drafts || []).length, checkedFiles, deletedDrafts, deletedFiles,
+      overdueDraftsAtStart: count, failedDrafts: failures.length, failures,
+    };
+    if (failures.length) console.error('print-file-cleanup incomplete', summary);
+    else console.info('print-file-cleanup completed', summary);
+    return jsonResponse(summary, failures.length ? 500 : 200);
   } catch (error) {
     console.error('print-file-cleanup error:', error);
     return jsonResponse({ error: error instanceof Error ? error.message : 'cleanup_failed' }, 500);

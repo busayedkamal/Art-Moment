@@ -1,6 +1,7 @@
 /* global AbortSignal, Buffer, console, fetch */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 import { loadEnv } from 'vite';
 import sharp from 'sharp';
@@ -161,9 +162,11 @@ function appendStructuredData(html, nodes) {
 }
 
 async function fetchCatalogProducts() {
+  const required = process.env.REQUIRE_PRODUCT_SEO === '1';
   const supabaseUrl = env.VITE_SUPABASE_URL;
   const supabaseAnonKey = env.VITE_SUPABASE_ANON_KEY;
   if (!supabaseUrl || !supabaseAnonKey) {
+    if (required) throw new Error('Product SEO requires VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
     console.warn('SEO product rendering skipped: Supabase build variables are unavailable.');
     return [];
   }
@@ -183,8 +186,13 @@ async function fetchCatalogProducts() {
     if (!response.ok) {
       throw new Error(`Unable to load products for SEO pages (${response.status}).`);
     }
-    return response.json();
+    const products = await response.json();
+    if (required && !products.some((product) => product?.id && String(product.name || '').trim())) {
+      throw new Error('No renderable products returned for the product SEO release.');
+    }
+    return products;
   } catch (error) {
+    if (required) throw error;
     console.warn(`SEO product rendering skipped: ${error.message}`);
     return [];
   }

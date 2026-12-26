@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist/**', '.claude/**', 'node_modules/**', 'vite.config.mjs.timestamp-*.mjs']),
+  globalIgnores(['dist/**', '.claude/**', 'node_modules/**', 'vite.config.mjs.timestamp-*.mjs',
+    '.tmp-store-checkout-check.js', '.tmp-whatsapp-api-check.js', '.tmp-whatsapp-webhook-check.js']),
   js.configs.recommended,
   {
     files: ['**/*.{js,jsx}'],

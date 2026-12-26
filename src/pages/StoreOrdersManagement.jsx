@@ -5,7 +5,7 @@ import {
   Eye, Clock, CheckCircle, Package, Truck, X,
   ArrowLeft, RotateCcw, Printer, AlertCircle,
   ShoppingBag, Phone, User, StickyNote, Image as ImageIcon,
-  RefreshCw, Trash2, Edit3, Save, XCircle, Banknote, Wallet,
+  RefreshCw, Edit3, Save, XCircle, Banknote, Wallet,
   Mail, Send, History, Plus, Download
 } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -280,7 +280,6 @@ export default function StoreOrdersManagement() {
   const [itemStatusUpdatingId, setItemStatusUpdatingId] = useState(null);
   const [trackingNumber, setTrackingNumber] = useState('');
   const [courierName, setCourierName] = useState('سمسا');
-  const [isDeleting, setIsDeleting] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState({});
   const [isEditingPayment, setIsEditingPayment] = useState(false);
@@ -729,37 +728,6 @@ export default function StoreOrdersManagement() {
 
   // ── Delete Order ──────────────────────────────────────────────────────────
 
-  const handleDeleteOrder = async () => {
-    if (!window.confirm('هل أنت متأكد من حذف هذا الطلب نهائياً؟ لا يمكن التراجع عن هذه الخطوة.')) return;
-    setIsDeleting(true);
-    const toastId = toast.loading('جاري حذف الطلب...');
-    try {
-      const { error } = await supabase.from('store_orders').delete().eq('id', selectedOrder.id);
-      if (error) throw error;
-      await logAdminActivity({
-        action: 'store_order_deleted',
-        entityType: 'store_order',
-        entityId: selectedOrder.id,
-        entityLabel: `طلب #${String(selectedOrder.short_id || selectedOrder.id).slice(0, 6)}`,
-        oldValues: {
-          status: selectedOrder.status,
-          payment_status: selectedOrder.payment_status,
-          total_amount: selectedOrder.total_amount,
-          delivery_fee: selectedOrder.delivery_fee,
-          customer_name: selectedOrder.customer_name,
-          phone: selectedOrder.phone,
-        },
-      });
-      setOrders(prev => prev.filter(o => o.id !== selectedOrder.id));
-      toast.success('تم حذف الطلب بنجاح', { id: toastId });
-      closeModal();
-    } catch (err) {
-      console.error(err);
-      toast.error('حدث خطأ أثناء الحذف', { id: toastId });
-    } finally {
-      setIsDeleting(false);
-    }
-  };
 
   // ── Edit Order ────────────────────────────────────────────────────────────
 
@@ -1395,9 +1363,6 @@ export default function StoreOrdersManagement() {
                   <>
                     <button onClick={startEditing} className="p-2 text-blue-600 hover:bg-blue-50 rounded-xl transition-colors" title="تعديل الطلب">
                       <Edit3 size={18} />
-                    </button>
-                    <button onClick={handleDeleteOrder} disabled={isDeleting} className="p-2 text-red-600 hover:bg-red-50 rounded-xl transition-colors disabled:opacity-50" title="حذف الطلب">
-                      <Trash2 size={18} />
                     </button>
                   </>
                 )}

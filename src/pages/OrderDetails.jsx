@@ -4,7 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import toast from 'react-hot-toast';
 import {
-  ArrowRight, Printer, CheckCircle, Truck, Trash2,
+  ArrowRight, Printer, CheckCircle, Truck,
   Banknote, FileText, User, Download,
   MessageCircle, X, Tag, Receipt, StickyNote, Plus, Wallet, Gift, Package,
   Clock, RotateCcw, AlertCircle, Pencil, Save, Loader2
@@ -377,19 +377,12 @@ export default function OrderDetails() {
       throw new Error(`رصيد الباقات غير كافٍ. المتاح: ${availablePackageBalance.toFixed(2)}`);
     }
 
-    if (desired <= 1e-9) {
-      if (existingSpend) {
-        await supabase.from('wallet_transactions').delete().eq('id', existingSpend.id);
-        setTransactions(prev => prev.filter(t => t.id !== existingSpend.id));
-        setCustomerPackageBalance(prev => prev + prevAmount);
-      }
-      return;
-    }
+    if (!existingSpend && desired <= 1e-9) return;
 
     if (existingSpend) {
       const { data: updated, error: updErr } = await supabase
         .from('wallet_transactions')
-        .update({ amount_value: desired, created_at: new Date().toISOString() })
+        .update({ amount_value: desired })
         .eq('id', existingSpend.id)
         .select()
         .single();
@@ -881,29 +874,6 @@ export default function OrderDetails() {
     }
   };
 
-  const handleDeletePayment = async (paymentId) => {
-    if (!window.confirm('حذف؟')) return;
-    try {
-      await supabase.from('order_payments').delete().eq('id', paymentId);
-
-      const newTotalPaid = Math.max(0, roundMoney(
-        payments
-          .filter((payment) => payment.id !== paymentId)
-          .reduce((sum, payment) => sum + Number(payment.amount || 0), 0),
-      ));
-      const pointsPaid = getPrintOrderFinancials(order, transactions).pointsUsed;
-      await supabase
-        .from('orders')
-        .update({ deposit: newTotalPaid, payment_status: newTotalPaid + pointsPaid >= Number(order.total_amount || 0) ? 'paid' : 'unpaid' })
-        .eq('id', id);
-
-      setPayments(prev => prev.filter(p => p.id !== paymentId));
-      setOrder(prev => ({ ...prev, deposit: newTotalPaid, payment_status: newTotalPaid + pointsPaid >= Number(order.total_amount || 0) ? 'paid' : 'unpaid' }));
-      toast.success('تم الحذف');
-    } catch {
-      toast.error('فشل');
-    }
-  };
 
   const markAsFullyPaid = async () => {
     const currentFinancials = getPrintOrderFinancials(order, transactions);
@@ -1063,18 +1033,6 @@ export default function OrderDetails() {
     }
   };
 
-  const handleDelete = async () => {
-    if (!window.confirm('حذف نهائي؟')) return;
-    try {
-      await supabase.from('wallet_transactions').delete().eq('order_id', id);
-      await supabase.from('order_payments').delete().eq('order_id', id);
-      await supabase.from('orders').delete().eq('id', id);
-      toast.success('تم الحذف');
-      navigate('/app/orders');
-    } catch {
-      toast.error('فشل');
-    }
-  };
 
   const saveNotes = async () => {
     await supabase.from('orders').update({ notes }).eq('id', id);
@@ -1317,7 +1275,6 @@ export default function OrderDetails() {
               <button onClick={handlePrint} title="طباعة مباشرة" className="bg-[#E8B4BC]/10 text-[#262626] px-2.5 py-2 rounded-xl hover:bg-[#E8B4BC]/20 transition-colors">
                 <Printer size={16} />
               </button>
-              <button onClick={handleDelete} className="p-2.5 bg-red-50 text-red-600 rounded-xl hover:bg-red-100"><Trash2 size={17} /></button>
             </div>
           </div>
 
@@ -1929,12 +1886,6 @@ export default function OrderDetails() {
                           <span className="font-mono text-[#666666] text-[10px]">{new Date(p.payment_date).toLocaleDateString('en-GB')}</span>
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-[#262626]">{paymentAmountFormatter.format(Number(p.amount || 0))}</span>
-                            <button
-                              onClick={() => handleDeletePayment(p.id)}
-                              className="text-red-400 opacity-0 group-hover:opacity-100 transition-opacity hover:text-red-300"
-                            >
-                              <X size={11} />
-                            </button>
                           </div>
                         </div>
                       ))
